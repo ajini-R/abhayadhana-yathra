@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+# builds
+dist/
+build/
+coverage/
+# secrets: NEVER commit these
+.env
+.env.*
+!.env.example
+# uploads in development
+backend/uploads/
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# temporary design preview
+frontend/.preview
+.claude/settings.local.json

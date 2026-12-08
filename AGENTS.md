@@ -1,0 +1,60 @@
+# Abhayadhana Yathra: project rules
+
+Read this before changing anything. It holds what the owner asked for, so we never drift from it.
+
+## What this is
+A website for **Abhayadhana Yathra**, a volunteer-run community initiative in Sri Lanka (animals and people in need).
+It is a **learning project** for Ajini (CSE undergraduate). Explain things as a mentor: beginner first, then deeper, short and relevant examples.
+The founder and admin is Ajini's brother. Domain (not yet bought): abhayadhanayathra.com.
+
+## Hard requirements (never break these)
+1. **No payments of any kind.** No gateway, no bank or account details, no donation records, no fake "donate $" buttons or progress bars.
+   "How to help" says: contact us and we will share the details.
+2. **Connect donors to the admin directly** with WhatsApp (`wa.me`), Telegram (`t.me`) and email (`mailto`) buttons that open with a friendly pre-filled message.
+   Buttons stay **hidden** until the admin saves the details in Settings. Never invent contact details.
+3. **The organisation is not registered.** Never write "registered NGO", "charity number" or similar.
+4. **Two roles only:** Admin (the brother) and Visitor (public, can browse and send feedback, no accounts).
+5. **Languages:** Sinhala (si), English (en), Tamil (ta). Every visitor-facing text exists in all three. Never invent translations of the organisation's own content. Empty means "fall back to English".
+6. **Privacy:** testimonials are shown only with consent. Email, phone and name are never public. Suggestions and complaints stay private. IPs are stored only as hashes. Never put photos of people, especially children, on the site without permission.
+7. **Accessibility is required:** alt text on every image, keyboard use, visible focus, readable contrast, reduced motion respected, works on small phones.
+8. **No invented content.** No fake statistics, testimonials, photos or names. Empty states invite action. Sample data must be clearly marked `[SAMPLE]`.
+
+## Stack
+- `frontend/` React 19 + TypeScript + Vite + Tailwind 4, react-router, i18next, react-hook-form + zod, react-markdown (no raw HTML).
+- `backend/` Node + Express 5 + TypeScript, Zod validation, pg, JWT in an HTTP-only cookie, multer + sharp for photos.
+- `database/` PostgreSQL 16 SQL migrations (node-pg-migrate). Docker runs the database locally.
+- Deployment (later): Docker, Nginx, AWS EC2 + S3, Cloudflare. Not needed yet.
+
+## Commands
+```
+docker compose up -d                       # database
+cd backend  && npm run dev                 # API on :4000
+cd frontend && npm run dev                 # site on :5173
+cd backend  && npm test && npm run typecheck
+cd frontend && npm run typecheck && npm run build
+```
+
+## Code rules
+- TypeScript strict. Backend imports use `.js` extensions (NodeNext).
+- Parameterized SQL only. Validate every input with Zod. Never trust the browser.
+- Keep the generic content design: projects, plans, articles and animals share one router/config.
+- `useEffect` callbacks must use a block body. Never return a value from an effect (this caused a blank page once).
+- Comments explain *why*, for a learner. Prefer small files with one job.
+- Frontend text lives in `frontend/src/i18n/{en,si,ta}.ts`. Add a key to all three files together (the types enforce it).
+- After a change: typecheck, build, and run the tests that apply. Look at the page, not only the code.
+
+## UI/UX rules (see `.claude/skills/abhaya-ui-ux/SKILL.md` for detail)
+- Signature shapes: the **arch** (doorway) image frame and the **journey line** for plans.
+- Palette: Tea `#0F3B2F`, Sea-glass `#EDF4F0`, Turmeric `#F4B01E` (the one action colour), Lagoon `#1F7A8C` (links, focus), Ink `#10231C`, Hibiscus `#C8456B` (rarely).
+- Fonts: Young Serif for headings, Atkinson Hyperlegible Next for body, Noto Sans/Serif Sinhala and Tamil.
+- Avoid: cream + terracotta, dark + neon, identical card grids with grey shadows, all-caps labels, one-word headline accents, scattered motion.
+- One page-load animation only. Everything else moves only in response to the user.
+
+## Admin (CMS) rules
+- Lives under `/admin`, behind login, never linked from the public menu, `noindex`.
+- The admin is not technical. Plain words ("Publish", not "status = published"). Say what happened after every action. Confirm before anything permanent.
+- Content has three states: Draft, Published, Archived. Nothing is public until published.
+- Every image needs alt text before saving.
+
+## Not done yet
+Photo upload to S3, Open Graph share previews, deployment, domain purchase, native-speaker review of the si/ta drafts.

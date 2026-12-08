@@ -1,0 +1,46 @@
+// Shapes of what the backend sends. They match backend/src/modules/*.
+export type Lang = 'si' | 'en' | 'ta';
+
+export interface Media {
+  id: number;
+  kind: 'image' | 'video_embed';
+  alt: string;
+  caption: string;
+  width?: number;
+  height?: number;
+  urls?: { thumb: string; medium: string; large: string };
+  provider?: string;
+  embedUrl?: string;
+  watchUrl?: string;
+}
+
+export interface Project {
+  id: number; slug: string; publishedAt: string | null;
+  title: string; summary: string; body: string;
+  category: 'project' | 'baw_baw_yathra' | 'shelter' | 'other';
+  isFeatured: boolean; sortOrder: number;
+  cover: Media | null; gallery?: Media[];
+}
+export interface Plan {
+  id: number; slug: string; title: string; description: string;
+  planStatus: 'planned' | 'ongoing' | 'completed';
+  targetDate: string | null; cover: Media | null; gallery?: Media[];
+}
+export interface Article {
+  id: number; slug: string; publishedAt: string | null;
+  title: string; excerpt: string; body: string; cover: Media | null; gallery?: Media[];
+}
+export interface Animal {
+  id: number; slug: string; name: string; species: string; story: string;
+  careStatus: 'in_care' | 'adopted' | 'released'; cover: Media | null; gallery?: Media[];
+}
+export interface ImpactStat { id: number; label: string; value: number; suffix: string | null }
+export interface Testimonial {
+  id: number; displayName: string; displayRelationship: string | null;
+  message: string; language: Lang; publishedAt: string;
+}
+export interface SiteSettings {
+  site: { name: string; tagline: string; about: string };
+  contact: { whatsapp?: string; email?: string; telegram?: string; phone?: string };
+}
+export interface Paged<T> { data: T[]; meta: { page: number; limit: number; total: number; totalPages: number } }

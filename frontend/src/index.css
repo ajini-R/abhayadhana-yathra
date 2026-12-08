@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* Design tokens. Tailwind turns each --color-* into classes like bg-tea, text-ink, border-lagoon. */
+@theme {
+  --color-tea: #0f3b2f;
+  --color-tea-soft: #1b5443;
+  --color-glass: #edf4f0;
+  --color-glass-deep: #dbe9e2;
+  --color-turmeric: #f4b01e;
+  --color-turmeric-deep: #d99a0b;
+  --color-lagoon: #1f7a8c;
+  --color-ink: #10231c;
+  --color-muted: #4a5f56;
+  --color-hibiscus: #c8456b;
+  --color-paper: #fbfdfc;
+
+  --font-display: 'Young Serif', 'Noto Serif Sinhala', 'Noto Serif Tamil', Georgia, serif;
+  --font-body: 'Atkinson Hyperlegible Next', 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+/* Sinhala and Tamil letters are tall: give them more line height. */
+html[lang='si'] body, html[lang='ta'] body { line-height: 1.85; }
+html[lang='si'] h1, html[lang='si'] h2, html[lang='si'] h3,
+html[lang='ta'] h1, html[lang='ta'] h2, html[lang='ta'] h3 { line-height: 1.35; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--color-lagoon); outline-offset: 3px; border-radius: 6px; }
+.on-dark :focus-visible { outline-color: var(--color-turmeric); }
+
+/* The arch: our signature shape. A doorway, a refuge. Images and cards use it. */
+.arch { border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; }
+.arch-sm { border-radius: 999px 999px 0.75rem 0.75rem; overflow: hidden; }
+
+/* One orchestrated entrance on the home hero. Nothing else moves on its own. */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-rise > * { opacity: 0; animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.hero-rise > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-rise > *:nth-child(3) { animation-delay: 0.24s; }
+.hero-rise > *:nth-child(4) { animation-delay: 0.36s; }
+
+/* The journey line draws itself when the future plans come into view. */
+.journey-path { stroke-dasharray: 2000; stroke-dashoffset: 2000; transition: stroke-dashoffset 2.4s ease-out; }
+.journey-visible .journey-path { stroke-dashoffset: 0; }
+
+.prose-abhaya p { margin: 0 0 1.1em; max-width: 68ch; }
+.prose-abhaya h2 { font-size: 1.6rem; margin: 1.8em 0 0.6em; }
+.prose-abhaya h3 { font-size: 1.25rem; margin: 1.5em 0 0.5em; }
+.prose-abhaya ul { list-style: disc; padding-left: 1.4em; margin: 0 0 1.1em; }
+.prose-abhaya ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 1.1em; }
+.prose-abhaya a { color: var(--color-lagoon); text-decoration: underline; text-underline-offset: 3px; }
+.prose-abhaya blockquote { border-left: 4px solid var(--color-turmeric); padding-left: 1em; color: var(--color-muted); margin: 0 0 1.1em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-rise > * { animation: none; opacity: 1; }
+  .journey-path { transition: none; stroke-dashoffset: 0; }
+}
