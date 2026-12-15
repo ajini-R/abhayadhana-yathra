@@ -11,6 +11,12 @@ import { auditAdminRouter } from './modules/audit/audit.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { animalsConfig, articlesConfig, plansConfig, projectsConfig } from './modules/content/content.config.js';
 import { createContentRouters } from './modules/content/content.routes.js';
+import {
+  donationsAdminRouter,
+  donorPhotoPublicRouter,
+  donorsAdminRouter,
+  donorsPublicRouter,
+} from './modules/donors/donors.routes.js';
 import { feedbackAdminRouter, feedbackSubmitRouter, testimonialsRouter } from './modules/feedback/feedback.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import {
@@ -61,6 +67,8 @@ export function createApp() {
   api.use('/testimonials', testimonialsRouter);
   api.use('/settings', settingsPublicRouter);
   api.use('/feedback', feedbackSubmitRouter);
+  api.use('/donors', donorsPublicRouter); // only donors who agreed to be shown
+  api.use('/donor-photos', donorPhotoPublicRouter); // only with the donor's consent
 
   // ---------- Admin API (login required, except /auth) ----------
   const admin = Router();
@@ -77,6 +85,8 @@ export function createApp() {
   admin.use('/settings', settingsAdminRouter);
   admin.use('/audit-logs', auditAdminRouter);
   admin.use('/volunteers', volunteersAdminRouter);
+  admin.use('/donors', donorsAdminRouter);
+  admin.use('/donations', donationsAdminRouter); // recorded by the admin; the site takes no payments
   api.use('/admin', admin);
 
   // ---------- Volunteer API (approved volunteers only, except /auth and /register) ----------

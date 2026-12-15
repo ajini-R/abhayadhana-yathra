@@ -1,6 +1,6 @@
 const en = {
   brand: 'Abaya Dhana Yathra',
-  nav: { volunteer: 'Volunteer', home: 'Home', about: 'About', projects: 'Our work', shelter: 'Shelter', plans: "What's next", gallery: 'Gallery', news: 'News', stories: 'Stories', feedback: 'Share feedback', contact: 'Contact', help: 'How to help', menu: 'Menu', close: 'Close', skip: 'Skip to content', language: 'Language' },
+  nav: { donors: 'Supporters', volunteer: 'Volunteer', home: 'Home', about: 'About', projects: 'Our work', shelter: 'Shelter', plans: "What's next", gallery: 'Gallery', news: 'News', stories: 'Stories', feedback: 'Share feedback', contact: 'Contact', help: 'How to help', menu: 'Menu', close: 'Close', skip: 'Skip to content', language: 'Language' },
   hero: {
     title: 'Be the reason someone feels safe today.',
     sub: 'Abaya Dhana Yathra is a volunteer-run initiative that brings food, shelter and care to animals and people who have no one else. Every journey starts with someone like you.',
@@ -59,6 +59,18 @@ const en = {
     share: 'Share your story',
     about: 'About: {{project}}',
     from: { all: 'All stories', beneficiary: 'From people we helped', volunteer: 'From our volunteers', donor: 'From our supporters', visitor: 'From visitors' },
+  },
+  donors: {
+    title: 'Our supporters',
+    sub: 'People who gave so that others could be cared for. Shown here with their permission.',
+    emptyTitle: 'Our supporters will appear here',
+    emptyText: 'We only show a supporter when they say yes. If you have helped us and would like to be thanked here, please tell us.',
+    gave: 'Gave {{amount}}',
+    supported: 'Supported:',
+    quiet: 'Many people prefer to give quietly. We thank them in person, and they are not listed here.',
+    photoAlt: 'Photo of {{name}}',
+    helpToo: 'You can help too',
+    seeAll: 'See the people who have helped',
   },
   donate: {
     title: 'How to help',

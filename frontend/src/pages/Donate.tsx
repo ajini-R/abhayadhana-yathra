@@ -42,6 +42,7 @@ export default function Donate() {
             )}
           </div>
           <p className="mt-6 text-sm text-white/70">{t('donate.safe')}</p>
+          <Link to="/donors" className="mt-4 inline-block font-semibold text-turmeric underline underline-offset-4">{t('donors.seeAll')}</Link>
         </section>
       </div>
     </>

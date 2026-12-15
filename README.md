@@ -135,14 +135,14 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 - Volunteers: application with photo and consent, admin approval, organisation positions (roadmap Step 5)
 - Projects upgrade: progress, dates, project teams and roles, project updates (roadmap Step 6)
 - Feedback by author type: stories grouped by who wrote them, linked to projects, extra privacy for people we helped (roadmap Step 7)
+- Donors: the admin records donations made outside the site; a public Supporters page shows only what each donor agreed to (roadmap Step 8)
 
 **Next**
-1. Donors page (only with each donor's permission)
-2. Admin finance dashboard
-3. Real-time notifications (WebSockets)
-4. AI assistant answering from the site's public content
-5. Real content, then a full UI/UX redesign based on it
-6. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
+1. Admin finance dashboard
+2. Real-time notifications (WebSockets)
+3. AI assistant answering from the site's public content
+4. Real content, then a full UI/UX redesign based on it
+5. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
 
 ## Project rules for helpers
 `AGENTS.md` (also loaded through `CLAUDE.md`) holds the requirements and UI rules. `.claude/skills/` has two short guides: `abhaya-ui-ux` and `abhaya-backend`.
@@ -153,4 +153,5 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 - **Volunteer** (approved volunteers only): `/api/volunteer/*`, login at `POST /api/volunteer/auth/login`.
   - Anyone may apply: `POST /api/volunteer/register` (form with a photo). Projects: `GET /api/volunteer/projects`, `POST`/`DELETE /api/volunteer/projects/:id/join`.
 - **Project teams (public):** `GET /api/projects/:slug/team`, `GET /api/projects/:slug/updates`, `GET /api/volunteer-photos/:id` (only with the volunteer's consent).
+- **Donors (public):** `GET /api/donors`, `GET /api/donor-photos/:id` (only what each donor agreed to). Admin: `/api/admin/donors`, `/api/admin/donations` (the site never takes payments; the admin records gifts made directly).
 - Success responses look like `{ data, meta? }`; errors look like `{ error: { code, message, fields? } }`.

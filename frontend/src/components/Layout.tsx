@@ -79,7 +79,7 @@ function Header() {
       {open && (
         <div id="mobile-menu" className="border-t border-glass-deep bg-paper px-5 pb-6 pt-3 xl:hidden">
           <nav className="flex flex-col" aria-label="Mobile">
-            {[['/', 'nav.home'], ...NAV, ['/stories', 'nav.stories'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
+            {[['/', 'nav.home'], ...NAV, ['/stories', 'nav.stories'], ['/donors', 'nav.donors'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
               <NavLink key={to} to={to!} end={to === '/'} className={({ isActive }) => `border-b border-glass py-3.5 text-lg font-semibold ${isActive ? 'text-lagoon' : 'text-ink'}`}>
                 {t(key!)}
               </NavLink>
@@ -109,7 +109,7 @@ function Footer() {
         <nav aria-label="Footer">
           <p className="mb-3 font-semibold">{t('footer.explore')}</p>
           <ul className="space-y-2 text-white/85">
-            {[...NAV, ['/stories', 'nav.stories'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
+            {[...NAV, ['/stories', 'nav.stories'], ['/donors', 'nav.donors'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
               <li key={to}><Link className="hover:text-turmeric" to={to!}>{t(key!)}</Link></li>
             ))}
           </ul>

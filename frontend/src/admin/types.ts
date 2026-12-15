@@ -37,3 +37,19 @@ export interface ProjectMember {
   hasPhoto: boolean; photoConsent: boolean; role: ProjectRole; status: 'requested' | 'approved' | 'rejected';
   message: string; requestedAt: string; decidedAt: string | null; projectTitle?: string;
 }
+
+// ---------- Step 8: donors and donations (amounts are text like "5000.00", exact decimals) ----------
+export type DonationMethod = 'bank_transfer' | 'cash' | 'online_transfer' | 'other';
+export interface DonationItem {
+  id: number; amount: string; donatedOn: string; method: DonationMethod; note: string;
+  donorId: number | null; donorName: string | null; donorShownAs: string | null;
+  projectId: number | null; projectTitle: string | null;
+  recordedBy: string | null; createdAt: string; deletedAt: string | null;
+}
+export interface DonorItem {
+  id: number; name: string; publicName: string | null; phone: string | null; email: string | null; city: string | null;
+  note: string; publicMessage: string; hasPhoto: boolean;
+  isPublic: boolean; showAmount: boolean; showPhoto: boolean; consentAt: string | null; createdAt: string;
+  totalGiven: string; donationCount: number; lastDonationOn: string | null;
+  donations?: DonationItem[];
+}

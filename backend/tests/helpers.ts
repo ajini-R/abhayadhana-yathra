@@ -6,7 +6,7 @@ import { pool } from '../src/db/pool.js';
 export const app = createApp();
 
 export async function resetDb() {
-  await pool.query(`TRUNCATE feedback, entity_media, media, projects, future_plans, articles, animals,
+  await pool.query(`TRUNCATE donations, donors, feedback, entity_media, media, projects, future_plans, articles, animals,
                     impact_stats, audit_logs, site_settings, users RESTART IDENTITY CASCADE`);
 }
 

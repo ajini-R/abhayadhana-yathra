@@ -1,6 +1,6 @@
 # Abaya Dhana Yathra: Roadmap
 
-_Last updated: 15 Dec 2026 (Step 7 done)_
+_Last updated: 15 Dec 2026 (Step 8 done)_
 
 How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
 
@@ -12,8 +12,8 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 | 5 | Volunteers | ✅ Done |
 | 6 | Projects upgrade + volunteers join projects | ✅ Done |
 | 7 | Feedback by author type | ✅ Done |
-| 8 | Donors | ⏭ Next (rule change in `AGENTS.md` first) |
-| 9 | Finance dashboard | Now (rule change in `AGENTS.md` first) |
+| 8 | Donors | ✅ Done |
+| 9 | Finance dashboard | ⏭ Next |
 | 10 | Real-time notifications | Now |
 | 11 | AI assistant | Now |
 | 3 | Real content, part 1 | When content is available |
@@ -101,13 +101,17 @@ _Already existed: testimonials, suggestions and complaints; pending until modera
 
 **Done when:** each kind of feedback can be submitted, moderated and (testimonials with consent) published. ✅
 
-## Step 8: Donors
-**First:** update `AGENTS.md` rule 1. It currently says "no donation records". The new rule: still no payments on the website, but the admin may record donations made outside the site.
-- [ ] `donors`: name, phone (private), photo, `is_public`, `show_amount`
-- [ ] `donations`: amount (`NUMERIC(12,2)`), date, donor (or anonymous), project (or general fund)
-- [ ] Public **Donors** page: only donors with `is_public = true`; amounts only with `show_amount = true`
+## ✅ Step 8: Donors
+- [x] `AGENTS.md` rule 1 updated: still **no payments on the website**, but the admin may record donations made outside the site
+- [x] `donors`: name, phone, email, town, private note (all private); public name and message; photo in the private folder
+- [x] Three separate consent switches: show on the website, show the total amount, show the photo (database CHECKs: amount/photo need "public", photo needs a file, "public" needs a consent date)
+- [x] `donations`: amount `NUMERIC(12,2)`, date (not in the future), method (bank, online, cash, other), donor or anonymous, project or general fund, `recorded_by`, soft delete + restore, every change in the audit log
+- [x] Deleting a donor (privacy request) keeps their donations in the totals, now anonymous
+- [x] Admin **Donors** page: Donors tab (add, edit, consent, photo, their donations) and Donations tab (record, filters by donor/project/dates, totals, delete and bring back)
+- [x] Public **Supporters** page (`/donors`): only donors who agreed; amount and photo only with their own "yes"; links to the published projects they supported (en/si/ta)
+- [ ] Fundraising goal per project: moved to Step 9 (it belongs with budgets)
 
-**Done when:** the admin records a donation and the public page shows only what the donor agreed to.
+**Done when:** the admin records a donation and the public page shows only what the donor agreed to. ✅
 
 ## Step 9: Finance dashboard (admin only)
 - [ ] `expenses`, `expense_categories` (Food, Vet/Medicine, Transport, Shelter, Equipment, Other), `project_budget_items`

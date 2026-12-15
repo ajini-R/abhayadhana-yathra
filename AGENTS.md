@@ -8,8 +8,11 @@ It is a **learning project** for Ajini (CSE undergraduate). Explain things as a 
 The founder and admin is Ajini's brother. Domain (not yet bought): abayadhanayathra.com.
 
 ## Hard requirements (never break these)
-1. **No payments of any kind.** No gateway, no bank or account details, no donation records, no fake "donate $" buttons or progress bars.
+1. **No payments on the website.** No gateway, no bank or account details, no "donate $" buttons, no invented progress bars.
    "How to help" says: contact us and we will share the details.
+   The **admin may record donations that were made outside the site** (amount, date, donor or anonymous, project or general fund), so the organisation can be open about money.
+   Donors are private by default. A donor's name, photo, message and amounts appear on the public Donors page **only** with that donor's consent, each one separately, and the admin records when the consent was given.
+   Money records are never hard-deleted (soft delete + `recorded_by`), so totals can always be checked.
 2. **Connect donors to the admin directly** with WhatsApp (`wa.me`), Telegram (`t.me`) and email (`mailto`) buttons that open with a friendly pre-filled message.
    Buttons stay **hidden** until the admin saves the details in Settings. Never invent contact details.
 3. **The organisation is not registered.** Never write "registered NGO", "charity number" or similar.
@@ -17,7 +20,7 @@ The founder and admin is Ajini's brother. Domain (not yet bought): abayadhanayat
    All accounts live in one `users` table with `role` (admin/volunteer) and `status` (pending/approved/rejected). New rows default to a pending volunteer; an admin is always approved (database CHECK).
    The role is read from the database on every request, never trusted from the token.
 5. **Languages:** Sinhala (si), English (en), Tamil (ta). Every visitor-facing text exists in all three. Never invent translations of the organisation's own content. Empty means "fall back to English".
-6. **Privacy:** testimonials are shown only with consent. Email, phone and name are never public. Suggestions and complaints stay private. IPs are stored only as hashes. Never put photos of people, especially children, on the site without permission.
+6. **Privacy:** testimonials are shown only with consent. Email, phone and name are never public (a donor's or volunteer's name only with their consent). Suggestions and complaints stay private. IPs are stored only as hashes. Never put photos of people, especially children, on the site without permission.
 7. **Accessibility is required:** alt text on every image, keyboard use, visible focus, readable contrast, reduced motion respected, works on small phones.
 8. **No invented content.** No fake statistics, testimonials, photos or names. Empty states invite action. Sample data must be clearly marked `[SAMPLE]`.
 

@@ -55,3 +55,10 @@ export interface SiteSettings {
   contact: { whatsapp?: string; email?: string; telegram?: string; phone?: string };
 }
 export interface Paged<T> { data: T[]; meta: { page: number; limit: number; total: number; totalPages: number } }
+
+/** A supporter on the public Donors page. Everything here is shown only with their consent. */
+export interface PublicDonor {
+  id: number; name: string; message: string | null; photoUrl: string | null;
+  totalGiven: string | null; // null when they prefer not to show the amount
+  projects: { slug: string; title: string }[];
+}

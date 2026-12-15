@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users } from 'lucide-react';
+import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users, HandCoins } from 'lucide-react';
 import { useAuth } from './AuthContext';
 import { useAdminData } from './useAdminData';
 import { ToastProvider, Spinner, btn } from './ui';
@@ -10,6 +10,7 @@ const NAV = [
   { to: '/admin', label: 'Dashboard', icon: Home, end: true },
   { to: '/admin/feedback', label: 'Feedback', icon: MessageSquare, badge: 'feedback' },
   { to: '/admin/volunteers', label: 'Volunteers', icon: Users, badge: 'volunteers' },
+  { to: '/admin/donors', label: 'Donors', icon: HandCoins },
   { to: '/admin/projects', label: 'Projects', icon: FolderOpen, badge: 'projects' },
   { to: '/admin/plans', label: 'Future plans', icon: Route },
   { to: '/admin/news', label: 'News', icon: Newspaper },
