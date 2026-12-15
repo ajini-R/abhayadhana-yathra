@@ -21,3 +21,11 @@ export interface SettingsData {
   contact: { whatsapp: string | null; email: string | null; telegram: string | null; phone: string | null };
   site: { name: Tr; tagline: Tr; about: Tr };
 }
+
+export type VolunteerPosition = 'member' | 'committee_member' | 'secretary' | 'treasurer' | 'chairman';
+export interface VolunteerItem {
+  id: number; name: string; email: string; status: 'pending' | 'approved' | 'rejected';
+  phone: string; city: string; skills: string; availability: string; motivation: string; language: string;
+  position: VolunteerPosition; createdAt: string; lastLoginAt: string | null; reviewedAt: string | null;
+  hasPhoto: boolean; photoConsent: boolean;
+}

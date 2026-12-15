@@ -18,6 +18,9 @@ const Donate = lazy(() => import('./pages/Donate'));
 const Stories = lazy(() => import('./pages/Stories'));
 const Feedback = lazy(() => import('./pages/Feedback'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Volunteer = lazy(() => import('./pages/Volunteer'));
+const VolunteerLogin = lazy(() => import('./pages/VolunteerLogin'));
+const VolunteerProfile = lazy(() => import('./pages/VolunteerProfile'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const AdminRoutes = lazy(() => import('./admin/AdminRoutes'));
 
@@ -42,6 +45,9 @@ export default function App() {
               <Route path="stories" element={<Stories />} />
               <Route path="feedback" element={<Feedback />} />
               <Route path="contact" element={<Contact />} />
+              <Route path="volunteer" element={<Volunteer />} />
+              <Route path="volunteer/login" element={<VolunteerLogin />} />
+              <Route path="volunteer/me" element={<VolunteerProfile />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

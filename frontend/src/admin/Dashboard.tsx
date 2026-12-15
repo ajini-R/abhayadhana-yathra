@@ -8,6 +8,8 @@ import type { ImpactItem, Meta, SettingsData } from './types';
 export default function Dashboard() {
   const { admin } = useAuth();
   const fb = useAdminData<{ meta: Meta }>('/feedback?status=pending&limit=1');
+  const vol = useAdminData<{ meta: Meta }>('/volunteers?status=pending&limit=1');
+  const waitingVolunteers = vol.data?.meta.pending ?? 0;
   const settings = useAdminData<{ data: SettingsData }>('/settings');
   const impact = useAdminData<{ data: ImpactItem[] }>('/impact');
   const drafts = [
@@ -24,6 +26,7 @@ export default function Dashboard() {
   const noImpact = !!impact.data && impact.data.data.length === 0;
   const todo = [
     pending > 0 && { to: '/admin/feedback', text: `${pending} new message${pending > 1 ? 's' : ''} waiting`, go: 'Read them' },
+    waitingVolunteers > 0 && { to: '/admin/volunteers', text: `${waitingVolunteers} volunteer${waitingVolunteers > 1 ? 's' : ''} waiting for approval`, go: 'Review them' },
     draftTotal > 0 && { to: '/admin/projects', text: `${draftTotal} draft${draftTotal > 1 ? 's' : ''} not yet published`, go: 'Review drafts' },
     noContact && { to: '/admin/settings', text: 'No contact details yet, so the WhatsApp, Telegram and email buttons are hidden on the site', go: 'Add contact details' },
     noTagline && { to: '/admin/settings', text: 'The home page headline is still the default', go: 'Write your own' },

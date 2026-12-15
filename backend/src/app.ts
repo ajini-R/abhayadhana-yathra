@@ -17,7 +17,7 @@ import { impactAdminRouter, impactPublicRouter } from './modules/impact/impact.r
 import { galleryRouter, mediaAdminRouter } from './modules/media/media.routes.js';
 import { uploadRoot } from './modules/media/storage.js';
 import { settingsAdminRouter, settingsPublicRouter } from './modules/settings/settings.routes.js';
-import { volunteerRouter } from './modules/volunteer/volunteer.routes.js';
+import { volunteerRegisterRouter, volunteerSelfRouter, volunteersAdminRouter } from './modules/volunteer/volunteer.routes.js';
 
 export function createApp() {
   const app = express();
@@ -67,13 +67,15 @@ export function createApp() {
   admin.use('/feedback', feedbackAdminRouter);
   admin.use('/settings', settingsAdminRouter);
   admin.use('/audit-logs', auditAdminRouter);
+  admin.use('/volunteers', volunteersAdminRouter);
   api.use('/admin', admin);
 
-  // ---------- Volunteer API (approved volunteers only, except /auth) ----------
+  // ---------- Volunteer API (approved volunteers only, except /auth and /register) ----------
   const volunteer = Router();
   volunteer.use('/auth', createAuthRouter('volunteer'));
+  volunteer.use('/register', volunteerRegisterRouter); // public: anyone may apply
   volunteer.use(requireApprovedVolunteer);
-  volunteer.use('/', volunteerRouter);
+  volunteer.use('/', volunteerSelfRouter);
   api.use('/volunteer', volunteer);
 
   app.use('/api', api);

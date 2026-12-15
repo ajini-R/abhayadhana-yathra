@@ -29,6 +29,7 @@ export default function Donate() {
                 <Icon className="text-lagoon" size={32} aria-hidden="true" />
                 <h3 className="mt-4 text-2xl">{w.title}</h3>
                 <p className="mt-2 text-muted">{w.text}</p>
+                {i === 1 && <Link to="/volunteer" className="mt-4 inline-block font-semibold text-lagoon underline underline-offset-4">{t('volunteer.title')}</Link>}
               </li>
             );
           })}
