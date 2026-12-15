@@ -10,6 +10,15 @@ beforeEach(resetDb);
 afterAll(() => pool.end());
 
 describe('database rules', () => {
+  it('accounts: new rows default to a pending volunteer, and an admin is always approved', async () => {
+    const { rows } = await pool.query(
+      `INSERT INTO users (email, password_hash, name) VALUES ('new@example.com', 'x', 'New') RETURNING role, status`,
+    );
+    expect(rows[0]).toEqual({ role: 'volunteer', status: 'pending' });
+    await fails(`INSERT INTO users (email, password_hash, name, role, status) VALUES ('a@example.com', 'x', 'A', 'admin', 'pending')`);
+    await fails(`INSERT INTO users (email, password_hash, name) VALUES ('Upper@Example.com', 'x', 'U')`);
+  });
+
   it('requires an English title and a clean slug', async () => {
     await fails(`INSERT INTO projects (slug, title) VALUES ('ok-slug', '{"si":"x"}')`);
     await fails(`INSERT INTO projects (slug, title) VALUES ('Bad Slug!', '{"en":"x"}')`);

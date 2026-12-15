@@ -1,0 +1,14 @@
+# Files Docker must NOT copy into the image (smaller, faster, and no secrets inside).
+**/node_modules
+**/dist
+**/coverage
+.git
+.github
+.claude
+.env
+.env.*
+!.env.example
+backend/uploads
+frontend
+docs
+*.log

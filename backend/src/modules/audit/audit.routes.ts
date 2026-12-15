@@ -9,7 +9,7 @@ auditAdminRouter.get('/', async (req, res) => {
   const { rows } = await pool.query(
     `SELECT a.id, a.action, a.entity_type AS "entityType", a.entity_id AS "entityId", a.meta,
             a.created_at AS "createdAt", ad.name AS "adminName"
-       FROM audit_logs a LEFT JOIN admins ad ON ad.id = a.admin_id
+       FROM audit_logs a LEFT JOIN users ad ON ad.id = a.admin_id
       ORDER BY a.created_at DESC, a.id DESC
       LIMIT $1 OFFSET $2`,
     [limit, (page - 1) * limit],

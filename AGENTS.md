@@ -13,7 +13,9 @@ The founder and admin is Ajini's brother. Domain (not yet bought): abhayadhanaya
 2. **Connect donors to the admin directly** with WhatsApp (`wa.me`), Telegram (`t.me`) and email (`mailto`) buttons that open with a friendly pre-filled message.
    Buttons stay **hidden** until the admin saves the details in Settings. Never invent contact details.
 3. **The organisation is not registered.** Never write "registered NGO", "charity number" or similar.
-4. **Two roles only:** Admin (the brother) and Visitor (public, can browse and send feedback, no accounts).
+4. **Three roles:** Admin (the brother, manages everything), Volunteer (has an account, can sign in only after the admin approves it, and only reaches `/api/volunteer/*`), and Visitor (public, can browse and send feedback, no account).
+   All accounts live in one `users` table with `role` (admin/volunteer) and `status` (pending/approved/rejected). New rows default to a pending volunteer; an admin is always approved (database CHECK).
+   The role is read from the database on every request, never trusted from the token.
 5. **Languages:** Sinhala (si), English (en), Tamil (ta). Every visitor-facing text exists in all three. Never invent translations of the organisation's own content. Empty means "fall back to English".
 6. **Privacy:** testimonials are shown only with consent. Email, phone and name are never public. Suggestions and complaints stay private. IPs are stored only as hashes. Never put photos of people, especially children, on the site without permission.
 7. **Accessibility is required:** alt text on every image, keyboard use, visible focus, readable contrast, reduced motion respected, works on small phones.

@@ -45,8 +45,10 @@ async function main() {
   }
   const hash = await bcrypt.hash(password, BCRYPT_COST);
   await pool.query(
-    `INSERT INTO admins (email, password_hash, name) VALUES ($1, $2, $3)
-     ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, name = EXCLUDED.name, is_active = TRUE`,
+    // role and status are written on purpose: the table's defaults create a *pending volunteer*.
+    `INSERT INTO users (email, password_hash, name, role, status) VALUES ($1, $2, $3, 'admin', 'approved')
+     ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, name = EXCLUDED.name,
+                                       role = 'admin', status = 'approved', is_active = TRUE`,
     [email, hash, name],
   );
   console.log(`Admin account ready for ${email}`);

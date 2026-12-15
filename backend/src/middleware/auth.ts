@@ -2,25 +2,38 @@ import type { Request, RequestHandler, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { pool } from '../db/pool.js';
-import { unauthorized } from '../lib/errors.js';
+import { forbidden, unauthorized } from '../lib/errors.js';
 
 export const COOKIE_NAME = 'abhaya_token';
 const TOKEN_HOURS = 8;
 
-export interface AuthedAdmin {
+export type Role = 'admin' | 'volunteer';
+export type AccountStatus = 'pending' | 'approved' | 'rejected';
+
+/** The signed-in person, loaded fresh from the database on every request. */
+export interface AuthedUser {
   id: number;
   email: string;
   name: string;
+  role: Role;
+  status: AccountStatus;
 }
+
+/** Kept for the admin modules, which already use `req.admin`. Only set for admins. */
+export type AuthedAdmin = Pick<AuthedUser, 'id' | 'email' | 'name'>;
 
 declare module 'express-serve-static-core' {
   interface Request {
+    user?: AuthedUser;
     admin?: AuthedAdmin;
   }
 }
 
-export function setLoginCookie(res: Response, adminId: number) {
-  const token = jwt.sign({ sub: String(adminId) }, env.JWT_SECRET, {
+export function setLoginCookie(res: Response, userId: number) {
+  // The token holds ONLY the user id. The role is read from the database on every
+  // request, so when the admin changes or blocks an account it takes effect at once
+  // (a role stored inside the token would stay valid until the token expires).
+  const token = jwt.sign({ sub: String(userId) }, env.JWT_SECRET, {
     algorithm: 'HS256',
     expiresIn: `${TOKEN_HOURS}h`,
   });
@@ -37,24 +50,45 @@ export function clearLoginCookie(res: Response) {
   res.clearCookie(COOKIE_NAME, { httpOnly: true, secure: env.COOKIE_SECURE, sameSite: 'lax', path: '/' });
 }
 
-/** Blocks the request unless a valid admin is logged in. */
-export const requireAdmin: RequestHandler = async (req: Request, _res, next) => {
+/** Step 1 of every check: who is this? Throws 401 when nobody valid is signed in. */
+async function loadUser(req: Request): Promise<AuthedUser> {
   const token = req.cookies?.[COOKIE_NAME] as string | undefined;
   if (!token) throw unauthorized();
-  let adminId: number;
+  let userId: number;
   try {
     const payload = jwt.verify(token, env.JWT_SECRET, { algorithms: ['HS256'] });
-    adminId = Number((payload as jwt.JwtPayload).sub);
+    userId = Number((payload as jwt.JwtPayload).sub);
   } catch {
     throw unauthorized('Your session has expired. Please log in again.');
   }
   // Check the account still exists and is active on every request.
-  const { rows } = await pool.query<AuthedAdmin>(
-    'SELECT id, email, name FROM admins WHERE id = $1 AND is_active = TRUE',
-    [adminId],
+  const { rows } = await pool.query<AuthedUser>(
+    'SELECT id, email, name, role, status FROM users WHERE id = $1 AND is_active = TRUE',
+    [userId],
   );
-  const admin = rows[0];
-  if (!admin) throw unauthorized();
-  req.admin = admin;
-  next();
-};
+  const user = rows[0];
+  if (!user) throw unauthorized();
+  return user;
+}
+
+/**
+ * Step 2: is this person allowed here?
+ *   401 = not signed in (go to the login screen)
+ *   403 = signed in, but this area is not for you (wrong role, or not approved yet)
+ */
+function requireRole(role: Role): RequestHandler {
+  return async (req, _res, next) => {
+    const user = await loadUser(req);
+    if (user.role !== role) throw forbidden();
+    if (user.status !== 'approved') throw forbidden('Your account is not approved yet.');
+    req.user = user;
+    if (user.role === 'admin') req.admin = { id: user.id, email: user.email, name: user.name };
+    next();
+  };
+}
+
+/** Every /api/admin/* route (except login). */
+export const requireAdmin = requireRole('admin');
+
+/** Every /api/volunteer/* route (except login). Pending or rejected volunteers are blocked. */
+export const requireApprovedVolunteer = requireRole('volunteer');
