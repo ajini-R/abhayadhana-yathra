@@ -28,6 +28,9 @@ export default async function setup() {
       password: 'test',
       port,
       persistent: false,
+      // Always UTF-8, so Sinhala and Tamil text can be stored. Without this, Windows
+      // creates the database in a Windows code page and every si/ta save fails.
+      initdbFlags: ['--encoding=UTF8', '--locale=C'],
       onLog: () => {},
       onError: () => {},
     });

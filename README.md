@@ -86,3 +86,4 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 ## API in one minute
 Public: `GET /api/projects, /plans, /articles, /animals, /impact, /gallery, /testimonials, /settings/public`, `POST /api/feedback`. Add `?lang=si|en|ta`.
 Admin (login required): `/api/admin/*`, with login at `POST /api/admin/auth/login`.
+Volunteer (approved volunteers only): `/api/volunteer/*`, with login at `POST /api/volunteer/auth/login`. Volunteer pages arrive in a later step.

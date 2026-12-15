@@ -5,10 +5,10 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { env } from './config/env.js';
 import { logger } from './lib/logger.js';
-import { requireAdmin } from './middleware/auth.js';
+import { requireAdmin, requireApprovedVolunteer } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { auditAdminRouter } from './modules/audit/audit.routes.js';
-import { authRouter } from './modules/auth/auth.routes.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { animalsConfig, articlesConfig, plansConfig, projectsConfig } from './modules/content/content.config.js';
 import { createContentRouters } from './modules/content/content.routes.js';
 import { feedbackAdminRouter, feedbackSubmitRouter, testimonialsRouter } from './modules/feedback/feedback.routes.js';
@@ -17,6 +17,7 @@ import { impactAdminRouter, impactPublicRouter } from './modules/impact/impact.r
 import { galleryRouter, mediaAdminRouter } from './modules/media/media.routes.js';
 import { uploadRoot } from './modules/media/storage.js';
 import { settingsAdminRouter, settingsPublicRouter } from './modules/settings/settings.routes.js';
+import { volunteerRouter } from './modules/volunteer/volunteer.routes.js';
 
 export function createApp() {
   const app = express();
@@ -55,7 +56,7 @@ export function createApp() {
 
   // ---------- Admin API (login required, except /auth) ----------
   const admin = Router();
-  admin.use('/auth', authRouter);
+  admin.use('/auth', createAuthRouter('admin'));
   admin.use(requireAdmin);
   admin.use('/projects', projects.adminRouter);
   admin.use('/plans', plans.adminRouter);
@@ -67,6 +68,13 @@ export function createApp() {
   admin.use('/settings', settingsAdminRouter);
   admin.use('/audit-logs', auditAdminRouter);
   api.use('/admin', admin);
+
+  // ---------- Volunteer API (approved volunteers only, except /auth) ----------
+  const volunteer = Router();
+  volunteer.use('/auth', createAuthRouter('volunteer'));
+  volunteer.use(requireApprovedVolunteer);
+  volunteer.use('/', volunteerRouter);
+  api.use('/volunteer', volunteer);
 
   app.use('/api', api);
   app.use(notFoundHandler);

@@ -7,16 +7,28 @@ export const app = createApp();
 
 export async function resetDb() {
   await pool.query(`TRUNCATE feedback, entity_media, media, projects, future_plans, articles, animals,
-                    impact_stats, audit_logs, site_settings, admins RESTART IDENTITY CASCADE`);
+                    impact_stats, audit_logs, site_settings, users RESTART IDENTITY CASCADE`);
 }
 
 export async function createAdmin(email = 'founder@example.com', password = 'a-long-test-password') {
   const hash = await bcrypt.hash(password, 4);
-  const { rows } = await pool.query('INSERT INTO admins (email, password_hash, name) VALUES ($1,$2,$3) RETURNING id', [
-    email,
-    hash,
-    'Test Founder',
-  ]);
+  const { rows } = await pool.query(
+    `INSERT INTO users (email, password_hash, name, role, status) VALUES ($1,$2,$3,'admin','approved') RETURNING id`,
+    [email, hash, 'Test Founder'],
+  );
+  return { id: rows[0].id as number, email, password };
+}
+
+export async function createVolunteer(
+  status: 'pending' | 'approved' | 'rejected' = 'approved',
+  email = 'volunteer@example.com',
+  password = 'a-long-volunteer-password',
+) {
+  const hash = await bcrypt.hash(password, 4);
+  const { rows } = await pool.query(
+    `INSERT INTO users (email, password_hash, name, role, status) VALUES ($1,$2,$3,'volunteer',$4) RETURNING id`,
+    [email, hash, 'Test Volunteer', status],
+  );
   return { id: rows[0].id as number, email, password };
 }
 

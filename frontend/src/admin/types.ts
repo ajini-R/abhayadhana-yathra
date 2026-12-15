@@ -4,7 +4,7 @@ export type Tr = { en?: string; si?: string; ta?: string };
 export type Status = 'draft' | 'published' | 'archived';
 export interface AdminMedia extends Media { altText: Tr; captionText: Tr; inGallery: boolean }
 export interface Meta { page: number; limit: number; total: number; totalPages: number; pending?: number }
-export interface Admin { id: number; email: string; name: string }
+export interface Admin { id: number; email: string; name: string; role?: 'admin' }
 
 export interface FeedbackItem {
   id: number; type: 'testimonial' | 'suggestion' | 'complaint';
