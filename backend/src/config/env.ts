@@ -19,6 +19,8 @@ const schema = z.object({
     .default('false')
     .transform((v) => v === 'true'),
   UPLOAD_DIR: z.string().default('./uploads'),
+  // PRIVATE files (volunteer photos). Never served as public static files.
+  PRIVATE_UPLOAD_DIR: z.string().default('./private-uploads'),
   PUBLIC_BASE_URL: z.string().url().default('http://localhost:4000'),
   // How many reverse proxies sit in front of the API (0 in development).
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),

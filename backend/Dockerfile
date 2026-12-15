@@ -33,7 +33,8 @@ COPY --from=build /app/backend/dist ./dist
 COPY database/migrations /app/database/migrations
 
 # Never run as root inside the container. The "node" user already exists in this image.
-RUN mkdir -p /app/backend/uploads && chown -R node:node /app/backend/uploads
+RUN mkdir -p /app/backend/uploads /app/backend/private-uploads \
+ && chown -R node:node /app/backend/uploads /app/backend/private-uploads
 USER node
 
 EXPOSE 4000

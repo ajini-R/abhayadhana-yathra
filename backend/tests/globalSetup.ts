@@ -15,6 +15,7 @@ export default async function setup() {
   process.env.TRUST_PROXY = '1'; // lets tests pretend to be different visitors with X-Forwarded-For
   process.env.JWT_SECRET = 'test_secret_that_is_at_least_32_characters_long';
   process.env.UPLOAD_DIR = path.join(os.tmpdir(), 'abhaya-test-uploads');
+  process.env.PRIVATE_UPLOAD_DIR = path.join(os.tmpdir(), 'abhaya-test-private-uploads');
 
   let url = process.env.TEST_DATABASE_URL;
   if (!url) {
@@ -49,6 +50,7 @@ export default async function setup() {
   const { runMigrations } = await import('../src/db/migrate.js');
   await runMigrations(url, 'up');
   await fs.rm(process.env.UPLOAD_DIR, { recursive: true, force: true });
+  await fs.rm(process.env.PRIVATE_UPLOAD_DIR, { recursive: true, force: true });
 }
 
 export async function teardown() {

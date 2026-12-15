@@ -11,6 +11,7 @@ import Impact from './Impact';
 import Settings from './Settings';
 import Account from './Account';
 import Activity from './Activity';
+import Volunteers from './Volunteers';
 
 /** Everything under /admin. Loaded only when someone opens it, so visitors never download it. */
 export default function AdminRoutes() {
@@ -21,6 +22,7 @@ export default function AdminRoutes() {
         <Route element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="feedback" element={<FeedbackInbox />} />
+          <Route path="volunteers" element={<Volunteers />} />
           <Route path="media" element={<MediaLibrary />} />
           <Route path="impact" element={<Impact />} />
           <Route path="settings" element={<Settings />} />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink } from 'lucide-react';
+import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users } from 'lucide-react';
 import { useAuth } from './AuthContext';
 import { useAdminData } from './useAdminData';
 import { ToastProvider, Spinner, btn } from './ui';
@@ -8,7 +8,8 @@ import type { Meta } from './types';
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: Home, end: true },
-  { to: '/admin/feedback', label: 'Feedback', icon: MessageSquare, badge: true },
+  { to: '/admin/feedback', label: 'Feedback', icon: MessageSquare, badge: 'feedback' },
+  { to: '/admin/volunteers', label: 'Volunteers', icon: Users, badge: 'volunteers' },
   { to: '/admin/projects', label: 'Projects', icon: FolderOpen },
   { to: '/admin/plans', label: 'Future plans', icon: Route },
   { to: '/admin/news', label: 'News', icon: Newspaper },
@@ -22,8 +23,13 @@ const NAV = [
 
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { admin, logout } = useAuth();
-  const pending = useAdminData<{ meta: Meta }>('/feedback?status=pending&limit=1');
-  const count = pending.data?.meta.pending ?? 0;
+  const pendingFeedback = useAdminData<{ meta: Meta }>('/feedback?status=pending&limit=1');
+  const pendingVolunteers = useAdminData<{ meta: Meta }>('/volunteers?status=pending&limit=1');
+  // How many items are waiting, per menu entry that shows a badge.
+  const counts: Record<string, number> = {
+    feedback: pendingFeedback.data?.meta.pending ?? 0,
+    volunteers: pendingVolunteers.data?.meta.pending ?? 0,
+  };
   return (
     <div className="on-dark flex h-full flex-col bg-tea text-white">
       <div className="px-5 pb-4 pt-6">
@@ -38,7 +44,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 className={({ isActive }) => `flex items-center gap-3 rounded-2xl px-4 py-3 font-semibold transition-colors ${isActive ? 'bg-white text-tea' : 'text-white/90 hover:bg-white/10'}`}>
                 <Icon size={20} aria-hidden="true" />
                 <span className="flex-1">{label}</span>
-                {'badge' in rest && count > 0 && <span className="rounded-full bg-turmeric px-2.5 py-0.5 text-sm text-ink" aria-label={`${count} new`}>{count}</span>}
+                {'badge' in rest && (counts[rest.badge] ?? 0) > 0 && <span className="rounded-full bg-turmeric px-2.5 py-0.5 text-sm text-ink" aria-label={`${counts[rest.badge]} waiting`}>{counts[rest.badge]}</span>}
               </NavLink>
             </li>
           ))}

@@ -1,0 +1,169 @@
+# Abhayadhana Yathra: Roadmap
+
+_Last updated: 15 Dec 2026 (Step 5 done)_
+
+How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
+
+## Order (agreed)
+| # | Step | Status |
+|---|---|---|
+| 1 | Roles and login | ✅ Done |
+| 2a | Backend in Docker, locally | ✅ Done |
+| 5 | Volunteers | ✅ Done |
+| 6 | Projects upgrade + volunteers join projects | ⏭ Next |
+| 7 | Feedback by author type | Now |
+| 8 | Donors | Now (rule change in `AGENTS.md` first) |
+| 9 | Finance dashboard | Now (rule change in `AGENTS.md` first) |
+| 10 | Real-time notifications | Now |
+| 11 | AI assistant | Now |
+| 3 | Real content, part 1 | When content is available |
+| 4 | UI/UX design based on the real content | After Step 3 |
+| 2b | AWS + domain + private deployment | When a payment card is available |
+| 12 | Real content, part 2 | After the pages exist |
+| 13 | Final checks | |
+| 14 | Public launch | |
+
+**Why this order:** Steps 5–11 need no payment card and no real content, so they are built now with clearly marked `[SAMPLE]` data. The UI/UX is designed later from the real content (content-first design). New pages follow the existing design rules in `AGENTS.md` so the redesign stays small.
+
+## Rules for every step
+- **Migrations** go in `database/migrations/` as new numbered files with Up and Down sections. Never edit an applied migration. Migrations only **add** (`CREATE TABLE`, `ADD COLUMN`); they never drop real data.
+- **Back up the database** before running a migration on the server.
+- **Sample data** is marked `[SAMPLE]` and stays on your laptop.
+- **Develop** with `npm run dev`; **check** with the Docker container once per finished step.
+- **Content** is entered through the admin pages, never committed to Git (the repo is public). Videos are YouTube/Facebook links.
+
+---
+
+## ✅ Step 1: Roles and login
+- [x] One `users` table with `role` (admin/volunteer) and `status` (pending/approved/rejected)
+- [x] Admin login `/api/admin/auth/login`, volunteer login `/api/volunteer/auth/login`
+- [x] `requireAdmin` and `requireApprovedVolunteer` check the database on every request
+- [x] Tests for roles, wrong-role logins, pending/rejected accounts, instant blocking
+
+## ✅ Step 2a: Backend in Docker, locally
+- [x] Multi-stage `backend/Dockerfile`, non-root user, health check, migrations on start
+- [x] `docker compose --profile app up -d --build` runs database + backend
+
+---
+
+## ✅ Step 5: Volunteers
+**Goal:** people can apply to volunteer, the admin approves them, and gives them an organisation position.
+
+**Database** (new migration)
+- [x] `volunteer_profiles`: `user_id` (links to `users`), phone, city, skills, availability, a short "why I want to help", `org_position`, `created_at`
+- [x] `org_position`: Member, Committee member, Secretary, Treasurer, Chairman (default Member)
+- [x] Phone and email are **private**: never in a public route
+
+**Backend**
+- [x] `POST /api/volunteer/register` (public): creates a **pending** volunteer + profile. Rate limited, honeypot, Zod validation. Does not sign them in.
+- [x] `GET /api/admin/volunteers?status=pending|approved|rejected`: list for the admin
+- [x] `GET /api/admin/volunteers/:id`: full details
+- [x] Admin actions: approve, reject, set position. Each writes an audit log entry.
+- [x] `GET` / `PATCH /api/volunteer/me`: an approved volunteer sees and edits their own profile (not their role or position)
+- [x] Tests for all of the above, including "pending volunteer cannot sign in" and "public routes never show phone or email"
+
+**Frontend**
+- [x] Public **Become a volunteer** page with a form (English, Sinhala, Tamil keys in `i18n`)
+- [x] Volunteer **sign-in** page and a simple **My profile** page
+- [x] Admin **Volunteers** page: tabs for Waiting / Approved / Rejected, Approve and Reject buttons (with a confirmation), position dropdown
+- [x] Admin dashboard shows "N volunteers waiting for approval"
+
+**Decisions made**
+- [x] Only one Chairman, Secretary and Treasurer at a time (enforced by a partial unique index)
+- [x] Photo taken at registration, stored **privately**; shown publicly only with the volunteer's consent (they can change it any time)
+- [x] No NIC number collected (not needed; less sensitive data to protect)
+
+**Done when:** someone registers → the admin sees them under Waiting → approves → they can sign in → the admin sets their position.
+
+---
+
+## Step 6: Projects upgrade + volunteers join projects
+_Already exists: projects with draft/published/archived, categories, cover photos, gallery, animals, future plans with planned/ongoing/completed._
+- [ ] Projects get progress: `progress_status` (planned/ongoing/completed), dates, progress %, volunteers needed, fundraising goal
+- [ ] `project_members`: volunteers request to join ongoing projects; the admin approves
+- [ ] Project roles: Coordinator, Secretary, Treasurer, Member
+- [ ] Public project page shows who holds which responsibility, with photo and name **only for volunteers who gave consent**
+- [ ] Project updates (news posts per project)
+- [ ] Migration keeps existing projects (only `ADD COLUMN`)
+
+**Done when:** a volunteer joins a project, the admin approves and gives a role, and the public page shows the team.
+
+## Step 7: Feedback by author type
+_Already exists: testimonials, suggestions and complaints; pending until moderated; consent rules enforced by the database; display names._
+- [ ] Add `author_type`: visitor, beneficiary, volunteer, donor
+- [ ] Beneficiary feedback always uses a display name only (e.g. "A mother from Anuradhapura")
+- [ ] Link feedback to a project (optional)
+- [ ] Admin inbox filters by author type
+
+**Done when:** each kind of feedback can be submitted, moderated and (testimonials with consent) published.
+
+## Step 8: Donors
+**First:** update `AGENTS.md` rule 1. It currently says "no donation records". The new rule: still no payments on the website, but the admin may record donations made outside the site.
+- [ ] `donors`: name, phone (private), photo, `is_public`, `show_amount`
+- [ ] `donations`: amount (`NUMERIC(12,2)`), date, donor (or anonymous), project (or general fund)
+- [ ] Public **Donors** page: only donors with `is_public = true`; amounts only with `show_amount = true`
+
+**Done when:** the admin records a donation and the public page shows only what the donor agreed to.
+
+## Step 9: Finance dashboard (admin only)
+- [ ] `expenses`, `expense_categories` (Food, Vet/Medicine, Transport, Shelter, Equipment, Other), `project_budget_items`
+- [ ] SQL view `project_finance_summary` (totals are calculated, never stored)
+- [ ] Forms: add income and expenses (amount, date, project, category, what for, receipt photo)
+- [ ] Overview: income / expenses / balance cards, monthly chart, spending by category, goal progress, date filter
+- [ ] Project finance page: goal, raised, spent, balance, budget vs actual
+- [ ] Forecasts: daily spending rate, predicted total, amount needed per week, over-budget warnings
+- [ ] Reports: monthly and per project, CSV export
+- [ ] Soft delete + `recorded_by` on every money record
+
+**Done when:** dashboard numbers match a manual calculation on 5–10 sample records.
+
+## Step 10: Real-time notifications
+- [ ] Socket.IO on the backend
+- [ ] Admin: "New volunteer request", "New feedback"
+- [ ] Volunteer: "You were approved for project X"
+- [ ] Live project progress on public pages
+
+**Done when:** with two browser windows open, an action in one appears instantly in the other.
+
+## Step 11: AI assistant (Gemini free tier, Level 1)
+- [ ] Public chat bubble; only public data goes into the prompt (no phones, emails or finance)
+- [ ] Replies in Sinhala, Tamil or English; links to the source page
+- [ ] Says "I don't know, please contact us" when the data has no answer
+- [ ] Rate limit + friendly "too busy" message; all Gemini code in one file; key and model name in `.env`
+
+**Done when:** it answers correctly about the sample projects in all three languages and refuses questions outside the data.
+
+---
+
+## Step 3: Real content, part 1
+- [ ] Collect material in a private folder (not the repo): project notes, dates, locations, photos, videos, real feedback (with permission)
+- [ ] Turn notes into descriptions (English, Sinhala, Tamil)
+- [ ] Upload videos to YouTube; compress photos
+- [ ] Enter everything through the admin pages
+
+## Step 4: UI/UX design based on the real content
+- [ ] Review every page with the real content (desktop and phone)
+- [ ] Design foundation: colours, fonts (Sinhala and Tamil), spacing, buttons, cards, forms
+- [ ] Redesign public pages, admin pages and the new pages from Steps 5–11
+- [ ] Mobile-first and accessibility checks
+
+## Step 2b: AWS + domain + private deployment
+See the deployment plan. Needs a card that works online (a Visa/Mastercard debit card with online payments on may be enough).
+- [ ] AWS account safety: MFA, IAM user, $1 budget alert
+- [ ] EC2 `t4g.small` (Mumbai), Ubuntu 24.04 ARM, Docker, Nginx, firewall
+- [ ] Domain `abhayadhanayathra.com` + Cloudflare DNS and SSL
+- [ ] Staging password + `noindex`, daily backups, GitHub Actions auto-deploy
+
+## Step 12: Real content, part 2
+- [ ] Volunteer positions and project teams
+- [ ] Donors (with permission), past donations and expenses, budgets
+- [ ] Remove all `[SAMPLE]` data from the server
+
+## Step 13: Final checks
+- [ ] Migrations run cleanly on a fresh database
+- [ ] Backup restore tested once
+- [ ] Every page checked on phone and laptop; accessibility; speed
+
+## Step 14: Public launch
+- [ ] Remove the staging password and `noindex`
+- [ ] Final test, then share the link 🎉
