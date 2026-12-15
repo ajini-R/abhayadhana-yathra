@@ -1,14 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { api, ApiError } from '../lib/api';
-import type { Lang } from '../lib/types';
+import type { Lang, Paged, Project } from '../lib/types';
+import { useApi } from '../lib/useApi';
 import { useTitle } from '../components/Seo';
 import { PageHeader } from '../components/States';
 
 const TYPES = ['testimonial', 'suggestion', 'complaint'] as const;
+const AUTHORS = ['visitor', 'beneficiary', 'volunteer', 'donor'] as const;
 
 export default function Feedback() {
   const { t, i18n } = useTranslation();
@@ -29,18 +32,34 @@ export default function Feedback() {
       displayName: z.string().trim().max(60).optional(),
       displayRelationship: z.string().trim().max(80).optional(),
       relationshipConsent: z.boolean(),
+      authorType: z.enum(AUTHORS),
+      projectId: z.string().optional(), // the chosen <option> value ("" = not about a project)
       website: z.string().optional(), // honeypot
     })
     .superRefine((v, ctx) => {
       if (v.wantsReply && !v.email) ctx.addIssue({ code: 'custom', path: ['email'], message: t('feedback.errors.replyEmail') });
       if (v.type === 'testimonial' && v.publicationConsent && !v.displayName) ctx.addIssue({ code: 'custom', path: ['displayName'], message: t('feedback.errors.displayName') });
+      // People the charity helped are never shown under their real name (the server checks this too).
+      if (v.type === 'testimonial' && v.publicationConsent && v.authorType === 'beneficiary' && v.displayName && v.name
+        && v.displayName.trim().toLowerCase() === v.name.trim().toLowerCase()) {
+        ctx.addIssue({ code: 'custom', path: ['displayName'], message: t('feedback.errors.realName') });
+      }
     });
   type Form = z.infer<typeof schema>;
 
-  const { register, handleSubmit, watch, reset, formState: { errors, isSubmitting } } = useForm<Form>({
+  const { register, handleSubmit, watch, reset, setValue, formState: { errors, isSubmitting } } = useForm<Form>({
     resolver: zodResolver(schema),
-    defaultValues: { type: 'testimonial', wantsReply: false, publicationConsent: false, relationshipConsent: false },
+    defaultValues: { type: 'testimonial', wantsReply: false, publicationConsent: false, relationshipConsent: false, authorType: 'visitor', projectId: '' },
   });
+  // Published projects for the "Which project?" list. A link like /feedback?project=street-dogs pre-selects one.
+  const projects = useApi<Paged<Project>>('/projects?limit=50');
+  const [params] = useSearchParams();
+  const wantedSlug = params.get('project');
+  useEffect(() => {
+    const match = projects.data?.data.find((p) => p.slug === wantedSlug);
+    if (match) setValue('projectId', String(match.id));
+  }, [projects.data, wantedSlug, setValue]);
+  const authorType = watch('authorType');
   const type = watch('type');
   const consent = watch('publicationConsent');
   const message = watch('message') ?? '';
@@ -48,7 +67,8 @@ export default function Feedback() {
   const onSubmit = handleSubmit(async (v) => {
     setServerError('');
     try {
-      await api('/feedback', i18n.language as Lang, { method: 'POST', body: JSON.stringify({ ...v, language: i18n.language }) });
+      const body = { ...v, projectId: v.projectId ? Number(v.projectId) : null, language: i18n.language };
+      await api('/feedback', i18n.language as Lang, { method: 'POST', body: JSON.stringify(body) });
       setDone(true);
       reset();
     } catch (e) {
@@ -89,6 +109,28 @@ export default function Feedback() {
           <p className="mt-3 text-muted">{t(`feedback.typeHelp.${type}`)}</p>
         </fieldset>
 
+        <fieldset>
+          <legend className="font-semibold">{t('feedback.who')}</legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {AUTHORS.map((k) => (
+              <label key={k} className={`cursor-pointer rounded-full px-5 py-2.5 font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-lagoon ${authorType === k ? 'bg-tea text-white' : 'bg-glass text-tea hover:bg-glass-deep'}`}>
+                <input type="radio" value={k} className="sr-only" {...register('authorType')} />
+                {t(`feedback.authors.${k}`)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        {projects.data && projects.data.data.length > 0 && (
+          <div>
+            <label htmlFor="fb-project" className="font-semibold">{t('feedback.project')}</label>
+            <select id="fb-project" className={input} {...register('projectId')}>
+              <option value="">{t('feedback.noProject')}</option>
+              {projects.data.data.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
+            </select>
+          </div>
+        )}
+
         <div>
           <label htmlFor="message" className="font-semibold">{t('feedback.message')}</label>
           <textarea id="message" rows={6} maxLength={2000} className={input} aria-invalid={!!errors.message} {...register('message')} />
@@ -114,9 +156,10 @@ export default function Feedback() {
             {consent && (
               <>
                 <div>
-                  <label htmlFor="dn" className="font-semibold">{t('feedback.displayName')}</label>
+                  {/* People the charity helped get a gentler question and a privacy reminder. */}
+                  <label htmlFor="dn" className="font-semibold">{t(authorType === 'beneficiary' ? 'feedback.describeMe' : 'feedback.displayName')}</label>
                   <input id="dn" className={input} {...register('displayName')} />
-                  <p className="mt-1 text-sm text-muted">{t('feedback.displayNameHelp')}</p>
+                  <p className="mt-1 text-sm text-muted">{t(authorType === 'beneficiary' ? 'feedback.describeMeHelp' : 'feedback.displayNameHelp')}</p>
                   {err(errors.displayName?.message)}
                 </div>
                 <div>

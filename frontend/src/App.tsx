@@ -16,6 +16,7 @@ const News = lazy(() => import('./pages/News'));
 const NewsDetail = lazy(() => import('./pages/NewsDetail'));
 const Donate = lazy(() => import('./pages/Donate'));
 const Stories = lazy(() => import('./pages/Stories'));
+const Donors = lazy(() => import('./pages/Donors'));
 const Feedback = lazy(() => import('./pages/Feedback'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Volunteer = lazy(() => import('./pages/Volunteer'));
@@ -43,6 +44,7 @@ export default function App() {
               <Route path="news/:slug" element={<NewsDetail />} />
               <Route path="donate" element={<Donate />} />
               <Route path="stories" element={<Stories />} />
+              <Route path="donors" element={<Donors />} />
               <Route path="feedback" element={<Feedback />} />
               <Route path="contact" element={<Contact />} />
               <Route path="volunteer" element={<Volunteer />} />

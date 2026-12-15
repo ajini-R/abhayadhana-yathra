@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users } from 'lucide-react';
+import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users, HandCoins } from 'lucide-react';
 import { useAuth } from './AuthContext';
 import { useAdminData } from './useAdminData';
 import { ToastProvider, Spinner, btn } from './ui';
@@ -10,7 +10,8 @@ const NAV = [
   { to: '/admin', label: 'Dashboard', icon: Home, end: true },
   { to: '/admin/feedback', label: 'Feedback', icon: MessageSquare, badge: 'feedback' },
   { to: '/admin/volunteers', label: 'Volunteers', icon: Users, badge: 'volunteers' },
-  { to: '/admin/projects', label: 'Projects', icon: FolderOpen },
+  { to: '/admin/donors', label: 'Donors', icon: HandCoins },
+  { to: '/admin/projects', label: 'Projects', icon: FolderOpen, badge: 'projects' },
   { to: '/admin/plans', label: 'Future plans', icon: Route },
   { to: '/admin/news', label: 'News', icon: Newspaper },
   { to: '/admin/animals', label: 'Animals', icon: PawPrint },
@@ -25,10 +26,12 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { admin, logout } = useAuth();
   const pendingFeedback = useAdminData<{ meta: Meta }>('/feedback?status=pending&limit=1');
   const pendingVolunteers = useAdminData<{ meta: Meta }>('/volunteers?status=pending&limit=1');
+  const joinRequests = useAdminData<{ meta: Meta }>('/projects/member-requests');
   // How many items are waiting, per menu entry that shows a badge.
   const counts: Record<string, number> = {
     feedback: pendingFeedback.data?.meta.pending ?? 0,
     volunteers: pendingVolunteers.data?.meta.pending ?? 0,
+    projects: joinRequests.data?.meta.pending ?? 0, // volunteers asking to join a project
   };
   return (
     <div className="on-dark flex h-full flex-col bg-tea text-white">

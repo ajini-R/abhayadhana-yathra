@@ -1,6 +1,6 @@
 # Abaya Dhana Yathra: Roadmap
 
-_Last updated: 15 Dec 2026 (Step 5 done)_
+_Last updated: 15 Dec 2026 (Step 8 done)_
 
 How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
 
@@ -10,10 +10,10 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 | 1 | Roles and login | ✅ Done |
 | 2a | Backend in Docker, locally | ✅ Done |
 | 5 | Volunteers | ✅ Done |
-| 6 | Projects upgrade + volunteers join projects | ⏭ Next |
-| 7 | Feedback by author type | Now |
-| 8 | Donors | Now (rule change in `AGENTS.md` first) |
-| 9 | Finance dashboard | Now (rule change in `AGENTS.md` first) |
+| 6 | Projects upgrade + volunteers join projects | ✅ Done |
+| 7 | Feedback by author type | ✅ Done |
+| 8 | Donors | ✅ Done |
+| 9 | Finance dashboard | ⏭ Next |
 | 10 | Real-time notifications | Now |
 | 11 | AI assistant | Now |
 | 3 | Real content, part 1 | When content is available |
@@ -77,33 +77,41 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 
 ---
 
-## Step 6: Projects upgrade + volunteers join projects
-_Already exists: projects with draft/published/archived, categories, cover photos, gallery, animals, future plans with planned/ongoing/completed._
-- [ ] Projects get progress: `progress_status` (planned/ongoing/completed), dates, progress %, volunteers needed, fundraising goal
-- [ ] `project_members`: volunteers request to join ongoing projects; the admin approves
-- [ ] Project roles: Coordinator, Secretary, Treasurer, Member
-- [ ] Public project page shows who holds which responsibility, with photo and name **only for volunteers who gave consent**
-- [ ] Project updates (news posts per project)
-- [ ] Migration keeps existing projects (only `ADD COLUMN`)
+## ✅ Step 6: Projects upgrade + volunteers join projects
+- [x] Projects get progress: `progress_status` (planned / happening now / done), start and end dates, progress %, volunteers needed
+- [x] `project_members` (junction table): volunteers ask to join planned or ongoing projects from *My profile*; the admin accepts or does not accept
+- [x] Project roles: Coordinator, Secretary, Treasurer, Member (only one Coordinator, Secretary and Treasurer per project, enforced by the database)
+- [x] Admin **Team** panel in the project editor: accept, set role, add an approved volunteer directly, remove
+- [x] Public project page: status, dates, progress bar, team (photo and name **only with consent**; others counted), "Want to help?" box
+- [x] Project updates: a news post can be linked to a project and appears under "Updates" on that project's page
+- [x] Dashboard reminder and menu badge for join requests
+- [x] Migration keeps existing projects (only `ADD COLUMN` / new tables)
+- [ ] Fundraising goal: moved to Step 8/9 (needs the `AGENTS.md` rule change about money first)
 
-**Done when:** a volunteer joins a project, the admin approves and gives a role, and the public page shows the team.
+**Done when:** a volunteer joins a project, the admin approves and gives a role, and the public page shows the team. ✅
 
-## Step 7: Feedback by author type
-_Already exists: testimonials, suggestions and complaints; pending until moderated; consent rules enforced by the database; display names._
-- [ ] Add `author_type`: visitor, beneficiary, volunteer, donor
-- [ ] Beneficiary feedback always uses a display name only (e.g. "A mother from Anuradhapura")
-- [ ] Link feedback to a project (optional)
-- [ ] Admin inbox filters by author type
+## ✅ Step 7: Feedback by author type
+_Already existed: testimonials, suggestions and complaints; pending until moderated; consent rules enforced by the database; display names._
+- [x] `author_type` (WHO wrote it): visitor, beneficiary (someone the charity helped), volunteer, donor. "Who are you?" on the form.
+- [x] Beneficiary privacy: their public name can **never** be their real name (form, API and a database CHECK). Gentler question: "How should we describe you?"
+- [x] Link feedback to a project (optional); a link from a project page pre-selects it
+- [x] Public **Stories** page filters: From people we helped / volunteers / supporters / visitors
+- [x] Each project page has **What people say** (published stories about that project) and "Share your story about this project"
+- [x] Admin inbox: filter by author type, see and correct "Who wrote it?" and "About which project?"
 
-**Done when:** each kind of feedback can be submitted, moderated and (testimonials with consent) published.
+**Done when:** each kind of feedback can be submitted, moderated and (testimonials with consent) published. ✅
 
-## Step 8: Donors
-**First:** update `AGENTS.md` rule 1. It currently says "no donation records". The new rule: still no payments on the website, but the admin may record donations made outside the site.
-- [ ] `donors`: name, phone (private), photo, `is_public`, `show_amount`
-- [ ] `donations`: amount (`NUMERIC(12,2)`), date, donor (or anonymous), project (or general fund)
-- [ ] Public **Donors** page: only donors with `is_public = true`; amounts only with `show_amount = true`
+## ✅ Step 8: Donors
+- [x] `AGENTS.md` rule 1 updated: still **no payments on the website**, but the admin may record donations made outside the site
+- [x] `donors`: name, phone, email, town, private note (all private); public name and message; photo in the private folder
+- [x] Three separate consent switches: show on the website, show the total amount, show the photo (database CHECKs: amount/photo need "public", photo needs a file, "public" needs a consent date)
+- [x] `donations`: amount `NUMERIC(12,2)`, date (not in the future), method (bank, online, cash, other), donor or anonymous, project or general fund, `recorded_by`, soft delete + restore, every change in the audit log
+- [x] Deleting a donor (privacy request) keeps their donations in the totals, now anonymous
+- [x] Admin **Donors** page: Donors tab (add, edit, consent, photo, their donations) and Donations tab (record, filters by donor/project/dates, totals, delete and bring back)
+- [x] Public **Supporters** page (`/donors`): only donors who agreed; amount and photo only with their own "yes"; links to the published projects they supported (en/si/ta)
+- [ ] Fundraising goal per project: moved to Step 9 (it belongs with budgets)
 
-**Done when:** the admin records a donation and the public page shows only what the donor agreed to.
+**Done when:** the admin records a donation and the public page shows only what the donor agreed to. ✅
 
 ## Step 9: Finance dashboard (admin only)
 - [ ] `expenses`, `expense_categories` (Food, Vet/Medicine, Transport, Shelter, Equipment, Other), `project_budget_items`
