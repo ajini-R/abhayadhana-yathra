@@ -9,7 +9,7 @@ export function contactLinks(c: SiteSettings['contact'] | undefined, message: st
   const out: ContactLink[] = [];
   if (c.whatsapp) out.push({ kind: 'whatsapp', href: `https://wa.me/${c.whatsapp}?text=${text}` });
   if (c.telegram) out.push({ kind: 'telegram', href: `https://t.me/${c.telegram}` });
-  if (c.email) out.push({ kind: 'email', href: `mailto:${c.email}?subject=${encodeURIComponent('Abhayadhana Yathra')}&body=${text}` });
+  if (c.email) out.push({ kind: 'email', href: `mailto:${c.email}?subject=${encodeURIComponent('Abaya Dhana Yathra')}&body=${text}` });
   if (c.phone) out.push({ kind: 'phone', href: `tel:${c.phone.replace(/[^\d+]/g, '')}` });
   return out;
 }

@@ -1,6 +1,6 @@
-# Abhayadhana Yathra website
+# Abaya Dhana Yathra website
 
-A website that shows the work of **Abhayadhana Yathra**, a volunteer-run community initiative in Sri Lanka that helps animals and people in need, and invites people to help.
+A website that shows the work of **Abaya Dhana Yathra**, a volunteer-run community initiative in Sri Lanka that helps animals and people in need, and invites people to help.
 
 **It takes no payments.** Visitors contact the admin directly on WhatsApp, Telegram or email.
 
@@ -142,7 +142,7 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 6. Real-time notifications (WebSockets)
 7. AI assistant answering from the site's public content
 8. Real content, then a full UI/UX redesign based on it
-9. Deployment: AWS EC2, Nginx, Cloudflare, domain `abhayadhanayathra.com`
+9. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
 
 ## Project rules for helpers
 `AGENTS.md` (also loaded through `CLAUDE.md`) holds the requirements and UI rules. `.claude/skills/` has two short guides: `abhaya-ui-ux` and `abhaya-backend`.

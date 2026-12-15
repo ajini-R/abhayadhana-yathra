@@ -1,11 +1,11 @@
-# Abhayadhana Yathra: project rules
+# Abaya Dhana Yathra: project rules
 
 Read this before changing anything. It holds what the owner asked for, so we never drift from it.
 
 ## What this is
-A website for **Abhayadhana Yathra**, a volunteer-run community initiative in Sri Lanka (animals and people in need).
+A website for **Abaya Dhana Yathra**, a volunteer-run community initiative in Sri Lanka (animals and people in need).
 It is a **learning project** for Ajini (CSE undergraduate). Explain things as a mentor: beginner first, then deeper, short and relevant examples.
-The founder and admin is Ajini's brother. Domain (not yet bought): abhayadhanayathra.com.
+The founder and admin is Ajini's brother. Domain (not yet bought): abayadhanayathra.com.
 
 ## Hard requirements (never break these)
 1. **No payments of any kind.** No gateway, no bank or account details, no donation records, no fake "donate $" buttons or progress bars.

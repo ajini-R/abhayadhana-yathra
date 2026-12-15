@@ -13,7 +13,7 @@ export interface ContentKind {
 export const KINDS: Record<string, ContentKind> = {
   projects: {
     api: 'projects', route: 'projects', publicPath: '/projects', singular: 'project', plural: 'Projects',
-    intro: 'The things Abhayadhana Yathra has done and is doing. These appear on the Our work page.',
+    intro: 'The things Abaya Dhana Yathra has done and is doing. These appear on the Our work page.',
     titleKey: 'title', titleIsTranslated: true,
     tr: [
       { key: 'title', label: 'Title', max: 200, required: true },

@@ -4,5 +4,5 @@
 -- Sinhala and Tamil names are left empty for the founder to fill in (we do not guess translations).
 INSERT INTO site_settings (key, value) VALUES
   ('contact', '{"whatsapp": null, "email": null, "telegram": null, "phone": null}'::jsonb),
-  ('site',    '{"name": {"en": "Abhayadhana Yathra", "si": "", "ta": ""}, "tagline": {"en": "", "si": "", "ta": ""}, "about": {"en": "", "si": "", "ta": ""}}'::jsonb)
+  ('site',    '{"name": {"en": "Abaya Dhana Yathra", "si": "", "ta": ""}, "tagline": {"en": "", "si": "", "ta": ""}, "about": {"en": "", "si": "", "ta": ""}}'::jsonb)
 ON CONFLICT (key) DO NOTHING;

@@ -1,9 +1,9 @@
 ---
 name: abhaya-backend
-description: Use when changing the Abhayadhana Yathra API, database schema, uploads or privacy rules so security and data rules stay intact.
+description: Use when changing the Abaya Dhana Yathra API, database schema, uploads or privacy rules so security and data rules stay intact.
 ---
 
-# Abhayadhana Yathra backend
+# Abaya Dhana Yathra backend
 
 Read `AGENTS.md` first.
 

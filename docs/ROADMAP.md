@@ -1,4 +1,4 @@
-# Abhayadhana Yathra: Roadmap
+# Abaya Dhana Yathra: Roadmap
 
 _Last updated: 15 Dec 2026 (Step 5 done)_
 
@@ -151,7 +151,7 @@ _Already exists: testimonials, suggestions and complaints; pending until moderat
 See the deployment plan. Needs a card that works online (a Visa/Mastercard debit card with online payments on may be enough).
 - [ ] AWS account safety: MFA, IAM user, $1 budget alert
 - [ ] EC2 `t4g.small` (Mumbai), Ubuntu 24.04 ARM, Docker, Nginx, firewall
-- [ ] Domain `abhayadhanayathra.com` + Cloudflare DNS and SSL
+- [ ] Domain `abayadhanayathra.com` + Cloudflare DNS and SSL
 - [ ] Staging password + `noindex`, daily backups, GitHub Actions auto-deploy
 
 ## Step 12: Real content, part 2

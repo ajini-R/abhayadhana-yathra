@@ -33,7 +33,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="on-dark flex h-full flex-col bg-tea text-white">
       <div className="px-5 pb-4 pt-6">
-        <p className="font-display text-xl">Abhayadhana Yathra</p>
+        <p className="font-display text-xl">Abaya Dhana Yathra</p>
         <p className="mt-1 text-sm text-white/70">Admin area</p>
       </div>
       <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3">

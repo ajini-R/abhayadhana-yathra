@@ -1,4 +1,4 @@
-# Backend image for Abhayadhana Yathra.
+# Backend image for Abaya Dhana Yathra.
 # Build from the PROJECT ROOT (not from backend/), because the image also needs
 # database/migrations:   docker compose --profile app up -d --build
 #

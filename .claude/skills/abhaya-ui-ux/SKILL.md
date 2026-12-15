@@ -1,9 +1,9 @@
 ---
 name: abhaya-ui-ux
-description: Use when designing or changing any screen of the Abhayadhana Yathra website or its admin CMS, so the look, wording and accessibility stay consistent.
+description: Use when designing or changing any screen of the Abaya Dhana Yathra website or its admin CMS, so the look, wording and accessibility stay consistent.
 ---
 
-# Abhayadhana Yathra UI/UX
+# Abaya Dhana Yathra UI/UX
 
 Read `AGENTS.md` first. This file is the detail behind its UI/UX rules.
 
