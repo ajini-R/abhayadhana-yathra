@@ -62,8 +62,17 @@ export const projectsConfig: ContentConfig = {
     { key: 'category', column: 'category', schema: z.enum(CATEGORIES) },
     { key: 'isFeatured', column: 'is_featured', schema: z.boolean() },
     { key: 'sortOrder', column: 'sort_order', schema: sortOrder },
+    // Step 6: where the project is now. (The database also checks that the end is not before the start.)
+    { key: 'progressStatus', column: 'progress_status', schema: z.enum(PLAN_STATUSES) },
+    { key: 'startDate', column: 'start_date', schema: dateOnly },
+    { key: 'endDate', column: 'end_date', schema: dateOnly },
+    { key: 'progressPercent', column: 'progress_percent', schema: z.number().int().min(0).max(100).nullable() },
+    { key: 'volunteersNeeded', column: 'volunteers_needed', schema: z.number().int().min(0).max(1000).nullable() },
   ],
-  filters: [{ param: 'category', column: 'category', values: CATEGORIES }],
+  filters: [
+    { param: 'category', column: 'category', values: CATEGORIES },
+    { param: 'progressStatus', column: 'progress_status', values: PLAN_STATUSES },
+  ],
   searchColumns: ['title', 'summary'],
   slugFrom: titleOf,
   publicOrder: 'is_featured DESC, sort_order ASC, published_at DESC, id DESC',
@@ -97,7 +106,8 @@ export const articlesConfig: ContentConfig = {
     { key: 'excerpt', column: 'excerpt', max: 500 },
     { key: 'body', column: 'body', max: 30000 },
   ],
-  plain: [],
+  // Step 6: a news post can be an update about one project (shown on that project's page).
+  plain: [{ key: 'projectId', column: 'project_id', schema: z.number().int().positive().nullable() }],
   filters: [],
   searchColumns: ['title', 'excerpt'],
   slugFrom: titleOf,

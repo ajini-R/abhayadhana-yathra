@@ -19,8 +19,17 @@ export interface Project {
   title: string; summary: string; body: string;
   category: 'project' | 'baw_baw_yathra' | 'shelter' | 'other';
   isFeatured: boolean; sortOrder: number;
+  progressStatus: 'planned' | 'ongoing' | 'completed';
+  startDate: string | null; endDate: string | null;
+  progressPercent: number | null; volunteersNeeded: number | null;
   cover: Media | null; gallery?: Media[];
 }
+export type ProjectRole = 'member' | 'coordinator' | 'secretary' | 'treasurer';
+export interface ProjectTeam {
+  members: { id: number; name: string; role: ProjectRole; photoUrl: string }[];
+  othersCount: number; joinedCount: number; volunteersNeeded: number | null;
+}
+export interface ProjectUpdate { id: number; slug: string; title: string; excerpt: string; publishedAt: string; cover: Media | null }
 export interface Plan {
   id: number; slug: string; title: string; description: string;
   planStatus: 'planned' | 'ongoing' | 'completed';
@@ -28,7 +37,7 @@ export interface Plan {
 }
 export interface Article {
   id: number; slug: string; publishedAt: string | null;
-  title: string; excerpt: string; body: string; cover: Media | null; gallery?: Media[];
+  title: string; excerpt: string; body: string; projectId: number | null; cover: Media | null; gallery?: Media[];
 }
 export interface Animal {
   id: number; slug: string; name: string; species: string; story: string;

@@ -29,3 +29,10 @@ export interface VolunteerItem {
   position: VolunteerPosition; createdAt: string; lastLoginAt: string | null; reviewedAt: string | null;
   hasPhoto: boolean; photoConsent: boolean;
 }
+
+export type ProjectRole = 'member' | 'coordinator' | 'secretary' | 'treasurer';
+export interface ProjectMember {
+  projectId: number; userId: number; name: string; email: string; phone: string; city: string;
+  hasPhoto: boolean; photoConsent: boolean; role: ProjectRole; status: 'requested' | 'approved' | 'rejected';
+  message: string; requestedAt: string; decidedAt: string | null; projectTitle?: string;
+}

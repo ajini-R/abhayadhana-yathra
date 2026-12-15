@@ -5,6 +5,7 @@ import { adminApi, errorText } from './adminApi';
 import { KINDS, type ContentKind, type PlainDef } from './contentConfigs';
 import { MediaPicker } from './MediaPicker';
 import { MediaThumb, mediaLabel } from './MediaTools';
+import { ProjectTeam } from './ProjectTeam';
 import { useAdminData } from './useAdminData';
 import { Badge, Field, LangTabs, Notice, PageTitle, Panel, Spinner, TrField, btn, filledLangs, inputCls, useConfirm, useToast, type TabLang } from './ui';
 import type { AdminMedia, Status, Tr } from './types';
@@ -41,6 +42,17 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
   const validate = (): string => {
     for (const f of kind.tr) if (f.required && !tr[f.key]?.en?.trim()) return `Write the ${f.label.toLowerCase()} in English first. Other languages are optional.`;
     for (const f of kind.plain) if (f.required && !String(plain[f.key] ?? '').trim()) return `${f.label.replace(/\?$/, '')} is required.`;
+    for (const f of kind.plain) {
+      if (f.type !== 'number') continue;
+      const raw = String(plain[f.key] ?? '').trim();
+      if (raw === '') continue;
+      const n = Number(raw);
+      if (!Number.isInteger(n) || (f.min !== undefined && n < f.min) || (f.max !== undefined && n > f.max)) {
+        return `"${f.label.replace(/ \(.*\)$/, '')}" must be a whole number from ${f.min ?? 0} to ${f.max ?? 'any'}.`;
+      }
+    }
+    // Dates must be in order (the database checks this too).
+    if (plain.startDate && plain.endDate && String(plain.endDate) < String(plain.startDate)) return 'The end date cannot be before the start date.';
     return '';
   };
   const buildBody = (extra: Record<string, unknown> = {}) => {
@@ -48,7 +60,10 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
     for (const f of kind.tr) body[f.key] = tr[f.key];
     for (const f of kind.plain) {
       const v = plain[f.key];
-      body[f.key] = f.type === 'date' ? (v ? v : null) : f.type === 'text' ? String(v ?? '').trim() : v;
+      body[f.key] = f.type === 'date' ? (v ? v : null)
+        : f.type === 'text' ? String(v ?? '').trim()
+          : f.type === 'number' || f.type === 'project' ? (v === '' || v === null || v === undefined ? null : Number(v))
+            : v;
     }
     if (item && slug.trim() && slug !== item.slug) body.slug = slug.trim();
     return body;
@@ -136,7 +151,11 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
                     <label className="flex items-start gap-3"><input type="checkbox" checked={!!plain[f.key]} onChange={(e) => { setPlain({ ...plain, [f.key]: e.target.checked }); touch(); }} className="mt-1.5 h-5 w-5 accent-tea" />{f.label}</label>
                   ) : (
                     <Field id={`p-${f.key}`} label={f.label} help={f.help}>
-                      {f.type === 'select' ? (
+                      {f.type === 'project' ? (
+                        <ProjectSelect id={`p-${f.key}`} value={plain[f.key] as number | null} onChange={(v) => { setPlain({ ...plain, [f.key]: v }); touch(); }} />
+                      ) : f.type === 'number' ? (
+                        <input id={`p-${f.key}`} type="number" inputMode="numeric" min={f.min} max={f.max} step={1} value={String(plain[f.key] ?? '')} onChange={(e) => { setPlain({ ...plain, [f.key]: e.target.value }); touch(); }} className={inputCls} />
+                      ) : f.type === 'select' ? (
                         <select id={`p-${f.key}`} value={String(plain[f.key] ?? '')} onChange={(e) => { setPlain({ ...plain, [f.key]: e.target.value }); touch(); }} className={inputCls}>
                           {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                         </select>
@@ -150,6 +169,10 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
             </div>
           </Panel>
         )}
+
+        {kind.api === 'projects' && (item
+          ? <ProjectTeam projectId={item.id} />
+          : <Panel><h2 className="text-2xl">Team</h2><p className="mt-1 text-muted">Save the project first. Then you can add volunteers and give them roles here.</p></Panel>)}
 
         <Panel>
           <h2 className="text-2xl">Cover photo</h2>
@@ -210,6 +233,17 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
       <MediaPicker open={pick === 'gallery'} onClose={() => setPick(null)} multiple selected={gallery} title="Choose photos and videos" onChoose={(m) => { setGallery(m); touch(); }} />
       {dialog}
     </>
+  );
+}
+
+/** A dropdown of all projects (for linking a news post to one). */
+function ProjectSelect({ id, value, onChange }: { id: string; value: number | null; onChange: (v: number | null) => void }) {
+  const { data, loading } = useAdminData<{ data: { id: number; title: Tr; status: Status }[] }>('/projects?limit=50');
+  return (
+    <select id={id} value={value ?? ''} disabled={loading} onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)} className={inputCls}>
+      <option value="">Not about a project</option>
+      {data?.data.map((p) => <option key={p.id} value={p.id}>{p.title.en}{p.status !== 'published' ? ` (${p.status})` : ''}</option>)}
+    </select>
   );
 }
 

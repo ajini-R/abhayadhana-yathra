@@ -1,6 +1,6 @@
 # Abaya Dhana Yathra: Roadmap
 
-_Last updated: 15 Dec 2026 (Step 5 done)_
+_Last updated: 15 Dec 2026 (Step 6 done)_
 
 How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
 
@@ -10,8 +10,8 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 | 1 | Roles and login | ✅ Done |
 | 2a | Backend in Docker, locally | ✅ Done |
 | 5 | Volunteers | ✅ Done |
-| 6 | Projects upgrade + volunteers join projects | ⏭ Next |
-| 7 | Feedback by author type | Now |
+| 6 | Projects upgrade + volunteers join projects | ✅ Done |
+| 7 | Feedback by author type | ⏭ Next |
 | 8 | Donors | Now (rule change in `AGENTS.md` first) |
 | 9 | Finance dashboard | Now (rule change in `AGENTS.md` first) |
 | 10 | Real-time notifications | Now |
@@ -77,16 +77,18 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 
 ---
 
-## Step 6: Projects upgrade + volunteers join projects
-_Already exists: projects with draft/published/archived, categories, cover photos, gallery, animals, future plans with planned/ongoing/completed._
-- [ ] Projects get progress: `progress_status` (planned/ongoing/completed), dates, progress %, volunteers needed, fundraising goal
-- [ ] `project_members`: volunteers request to join ongoing projects; the admin approves
-- [ ] Project roles: Coordinator, Secretary, Treasurer, Member
-- [ ] Public project page shows who holds which responsibility, with photo and name **only for volunteers who gave consent**
-- [ ] Project updates (news posts per project)
-- [ ] Migration keeps existing projects (only `ADD COLUMN`)
+## ✅ Step 6: Projects upgrade + volunteers join projects
+- [x] Projects get progress: `progress_status` (planned / happening now / done), start and end dates, progress %, volunteers needed
+- [x] `project_members` (junction table): volunteers ask to join planned or ongoing projects from *My profile*; the admin accepts or does not accept
+- [x] Project roles: Coordinator, Secretary, Treasurer, Member (only one Coordinator, Secretary and Treasurer per project, enforced by the database)
+- [x] Admin **Team** panel in the project editor: accept, set role, add an approved volunteer directly, remove
+- [x] Public project page: status, dates, progress bar, team (photo and name **only with consent**; others counted), "Want to help?" box
+- [x] Project updates: a news post can be linked to a project and appears under "Updates" on that project's page
+- [x] Dashboard reminder and menu badge for join requests
+- [x] Migration keeps existing projects (only `ADD COLUMN` / new tables)
+- [ ] Fundraising goal: moved to Step 8/9 (needs the `AGENTS.md` rule change about money first)
 
-**Done when:** a volunteer joins a project, the admin approves and gives a role, and the public page shows the team.
+**Done when:** a volunteer joins a project, the admin approves and gives a role, and the public page shows the team. ✅
 
 ## Step 7: Feedback by author type
 _Already exists: testimonials, suggestions and complaints; pending until moderated; consent rules enforced by the database; display names._

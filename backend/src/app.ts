@@ -13,6 +13,12 @@ import { animalsConfig, articlesConfig, plansConfig, projectsConfig } from './mo
 import { createContentRouters } from './modules/content/content.routes.js';
 import { feedbackAdminRouter, feedbackSubmitRouter, testimonialsRouter } from './modules/feedback/feedback.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
+import {
+  projectExtrasPublicRouter,
+  projectMembersAdminRouter,
+  volunteerPhotoPublicRouter,
+  volunteerProjectsRouter,
+} from './modules/projectTeam/projectTeam.routes.js';
 import { impactAdminRouter, impactPublicRouter } from './modules/impact/impact.routes.js';
 import { galleryRouter, mediaAdminRouter } from './modules/media/media.routes.js';
 import { uploadRoot } from './modules/media/storage.js';
@@ -44,7 +50,9 @@ export function createApp() {
   // ---------- Public API ----------
   const api = Router();
   api.use('/health', healthRouter);
+  api.use('/projects', projectExtrasPublicRouter); // /:slug/team and /:slug/updates
   api.use('/projects', projects.publicRouter);
+  api.use('/volunteer-photos', volunteerPhotoPublicRouter); // only with the volunteer's consent
   api.use('/plans', plans.publicRouter);
   api.use('/articles', articles.publicRouter);
   api.use('/animals', animals.publicRouter);
@@ -58,6 +66,7 @@ export function createApp() {
   const admin = Router();
   admin.use('/auth', createAuthRouter('admin'));
   admin.use(requireAdmin);
+  admin.use('/projects', projectMembersAdminRouter); // before the generic router: /member-requests, /:id/members
   admin.use('/projects', projects.adminRouter);
   admin.use('/plans', plans.adminRouter);
   admin.use('/articles', articles.adminRouter);
@@ -75,6 +84,7 @@ export function createApp() {
   volunteer.use('/auth', createAuthRouter('volunteer'));
   volunteer.use('/register', volunteerRegisterRouter); // public: anyone may apply
   volunteer.use(requireApprovedVolunteer);
+  volunteer.use('/projects', volunteerProjectsRouter);
   volunteer.use('/', volunteerSelfRouter);
   api.use('/volunteer', volunteer);
 

@@ -1,10 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router-dom';
 import { api, apiForm, ApiError } from '../lib/api';
 import type { Lang } from '../lib/types';
 import { useTitle } from '../components/Seo';
 import { Loading, PageHeader } from '../components/States';
+import { MyProjects } from '../components/MyProjects';
 
 type Position = 'member' | 'committee_member' | 'secretary' | 'treasurer' | 'chairman';
 interface Me { id: number; name: string; email: string; phone: string; city: string; skills: string; availability: string; motivation: string; position: Position; hasPhoto: boolean; photoConsent: boolean }
@@ -28,6 +29,8 @@ export default function VolunteerProfile() {
       .then((r) => { setMe(r.data); setForm(pick(r.data)); })
       .catch(() => { setSignedOut(true); }); // 401 or 403: not signed in as an approved volunteer
   }, [lang]);
+
+  const goToLogin = useCallback(() => { setSignedOut(true); }, []);
 
   if (signedOut) return <Navigate to="/volunteer/login" replace />;
   if (!me || !form) return <Loading />;
@@ -103,11 +106,13 @@ export default function VolunteerProfile() {
 
   return (
     <>
-      <PageHeader title={t('volunteer.me.hello', { name: me.name.split(' ')[0] })} sub={t('volunteer.me.more')} />
+      <PageHeader title={t('volunteer.me.hello', { name: me.name.split(' ')[0] })} />
       <div className="mx-auto max-w-2xl px-5 py-12">
         <p className="rounded-[2rem] bg-glass p-6 text-lg">
           {t('volunteer.me.position')}: <strong>{t(`volunteer.me.positions.${me.position}`)}</strong>
         </p>
+
+        <MyProjects onSignedOut={goToLogin} />
 
         <section aria-labelledby="photo-h" className="mt-10 space-y-4">
           <h2 id="photo-h" className="text-2xl">{t('volunteer.me.photo')}</h2>

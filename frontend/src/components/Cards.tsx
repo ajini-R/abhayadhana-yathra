@@ -8,7 +8,8 @@ export function ProjectCard({ p }: { p: Project }) {
   return (
     <Link to={`/projects/${p.slug}`} className="group block">
       <Arch media={p.cover} className="transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" />
-      <h3 className="mt-5 text-2xl group-hover:text-lagoon">{p.title}</h3>
+      <p className="mt-5 text-sm font-semibold text-lagoon">{t(`plans.status.${p.progressStatus}`)}</p>
+      <h3 className="mt-1 text-2xl group-hover:text-lagoon">{p.title}</h3>
       {p.summary && <p className="mt-2 line-clamp-3 text-muted">{p.summary}</p>}
       <span className="mt-3 inline-block font-semibold text-lagoon underline underline-offset-4">{t('common.readMore')}</span>
     </Link>

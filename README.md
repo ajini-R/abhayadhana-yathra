@@ -132,17 +132,17 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 - Public website and admin CMS in three languages
 - Roles and login: Admin, Volunteer, Visitor (roadmap Step 1)
 - Backend container with Docker Compose, running locally (roadmap Step 2a)
+- Volunteers: application with photo and consent, admin approval, organisation positions (roadmap Step 5)
+- Projects upgrade: progress, dates, project teams and roles, project updates (roadmap Step 6)
 
 **Next**
-1. Volunteers: registration form, admin approval, organisation positions
-2. Projects upgrade: status, progress, teams and project roles
-3. Feedback moderation by type (visitor, beneficiary, volunteer, donor)
-4. Donors page (only with each donor's permission)
-5. Admin finance dashboard
-6. Real-time notifications (WebSockets)
-7. AI assistant answering from the site's public content
-8. Real content, then a full UI/UX redesign based on it
-9. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
+1. Feedback moderation by type (visitor, beneficiary, volunteer, donor)
+2. Donors page (only with each donor's permission)
+3. Admin finance dashboard
+4. Real-time notifications (WebSockets)
+5. AI assistant answering from the site's public content
+6. Real content, then a full UI/UX redesign based on it
+7. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
 
 ## Project rules for helpers
 `AGENTS.md` (also loaded through `CLAUDE.md`) holds the requirements and UI rules. `.claude/skills/` has two short guides: `abhaya-ui-ux` and `abhaya-backend`.
@@ -151,4 +151,6 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 - **Public:** `GET /api/projects, /plans, /articles, /animals, /impact, /gallery, /testimonials, /settings/public, /health`, `POST /api/feedback`. Add `?lang=si|en|ta`.
 - **Admin** (admin login required): `/api/admin/*`, login at `POST /api/admin/auth/login`.
 - **Volunteer** (approved volunteers only): `/api/volunteer/*`, login at `POST /api/volunteer/auth/login`.
+  - Anyone may apply: `POST /api/volunteer/register` (form with a photo). Projects: `GET /api/volunteer/projects`, `POST`/`DELETE /api/volunteer/projects/:id/join`.
+- **Project teams (public):** `GET /api/projects/:slug/team`, `GET /api/projects/:slug/updates`, `GET /api/volunteer-photos/:id` (only with the volunteer's consent).
 - Success responses look like `{ data, meta? }`; errors look like `{ error: { code, message, fields? } }`.
