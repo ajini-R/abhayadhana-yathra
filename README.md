@@ -134,15 +134,15 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 - Backend container with Docker Compose, running locally (roadmap Step 2a)
 - Volunteers: application with photo and consent, admin approval, organisation positions (roadmap Step 5)
 - Projects upgrade: progress, dates, project teams and roles, project updates (roadmap Step 6)
+- Feedback by author type: stories grouped by who wrote them, linked to projects, extra privacy for people we helped (roadmap Step 7)
 
 **Next**
-1. Feedback moderation by type (visitor, beneficiary, volunteer, donor)
-2. Donors page (only with each donor's permission)
-3. Admin finance dashboard
-4. Real-time notifications (WebSockets)
-5. AI assistant answering from the site's public content
-6. Real content, then a full UI/UX redesign based on it
-7. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
+1. Donors page (only with each donor's permission)
+2. Admin finance dashboard
+3. Real-time notifications (WebSockets)
+4. AI assistant answering from the site's public content
+5. Real content, then a full UI/UX redesign based on it
+6. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
 
 ## Project rules for helpers
 `AGENTS.md` (also loaded through `CLAUDE.md`) holds the requirements and UI rules. `.claude/skills/` has two short guides: `abhaya-ui-ux` and `abhaya-backend`.

@@ -14,6 +14,7 @@ export interface FeedbackItem {
   status: 'pending' | 'approved' | 'rejected' | 'resolved' | 'archived';
   isPublished: boolean; publishedAt: string | null; adminNote: string | null;
   createdAt: string; moderatedAt: string | null;
+  authorType: 'visitor' | 'beneficiary' | 'volunteer' | 'donor'; projectId: number | null; projectTitle: string | null;
 }
 export interface ImpactItem { id: number; label: Tr; value: number; suffix: string; sortOrder: number; isVisible: boolean }
 export interface AuditItem { id: number; action: string; entityType: string | null; entityId: number | null; createdAt: string; adminName: string | null }

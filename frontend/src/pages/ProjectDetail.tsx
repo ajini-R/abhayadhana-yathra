@@ -8,7 +8,8 @@ import { ErrorState, Loading } from '../components/States';
 import { MediaGrid } from '../components/MediaGrid';
 import { formatDay } from '../lib/date';
 import { useApi } from '../lib/useApi';
-import type { Project, ProjectTeam, ProjectUpdate } from '../lib/types';
+import type { Paged, Project, ProjectTeam, ProjectUpdate, Testimonial } from '../lib/types';
+import { StoryCard } from '../components/StoryCard';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -17,6 +18,7 @@ export default function ProjectDetail() {
   // Loaded separately, so the main story shows even if these are slow.
   const team = useApi<{ data: ProjectTeam }>(`/projects/${slug}/team`);
   const updates = useApi<{ data: ProjectUpdate[] }>(`/projects/${slug}/updates`);
+  const stories = useApi<Paged<Testimonial>>(`/testimonials?project=${slug}&limit=6`);
   const p = data?.data;
   useTitle(p?.title);
   if (loading) return <Loading />;
@@ -74,6 +76,16 @@ export default function ProjectDetail() {
           )}
         </section>
       )}
+
+      <section className="mt-14" aria-labelledby="stories-h">
+        <h2 id="stories-h" className="text-3xl">{t('project.storiesTitle')}</h2>
+        {stories.data && stories.data.data.length > 0 && (
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {stories.data.data.map((s) => <StoryCard key={s.id} s={s} showProject={false} />)}
+          </div>
+        )}
+        <Link to={`/feedback?project=${p.slug}`} className="mt-5 inline-block font-semibold text-lagoon underline underline-offset-4">{t('project.shareStory')}</Link>
+      </section>
 
       {p.progressStatus !== 'completed' && (
         <section className="mt-10 rounded-[2rem] bg-glass p-6 sm:p-8" aria-labelledby="join-h">

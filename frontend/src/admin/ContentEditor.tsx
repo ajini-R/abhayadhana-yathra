@@ -237,7 +237,7 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
 }
 
 /** A dropdown of all projects (for linking a news post to one). */
-function ProjectSelect({ id, value, onChange }: { id: string; value: number | null; onChange: (v: number | null) => void }) {
+export function ProjectSelect({ id, value, onChange }: { id: string; value: number | null; onChange: (v: number | null) => void }) {
   const { data, loading } = useAdminData<{ data: { id: number; title: Tr; status: Status }[] }>('/projects?limit=50');
   return (
     <select id={id} value={value ?? ''} disabled={loading} onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)} className={inputCls}>

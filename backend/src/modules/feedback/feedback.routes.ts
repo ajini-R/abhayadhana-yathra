@@ -4,13 +4,28 @@ import { z } from 'zod';
 import { env } from '../../config/env.js';
 import { pool } from '../../db/pool.js';
 import { badRequest, conflict, notFound } from '../../lib/errors.js';
-import { langSchema } from '../../lib/i18n.js';
+import { langSchema, pick } from '../../lib/i18n.js';
 import { escapeLike, pageMeta, pageQuery } from '../../lib/pagination.js';
+import { SLUG_REGEX } from '../../lib/slug.js';
 import { limiter } from '../../middleware/rateLimit.js';
 import { logAction } from '../audit/audit.service.js';
 
 const TYPES = ['testimonial', 'suggestion', 'complaint'] as const;
 const STATUSES = ['pending', 'approved', 'rejected', 'resolved', 'archived'] as const;
+// Step 7: WHO wrote it. (TYPES above is WHAT it is.)
+export const AUTHORS = ['visitor', 'beneficiary', 'volunteer', 'donor'] as const;
+type Author = (typeof AUTHORS)[number];
+
+/** People the charity helped must never be shown under their real name. */
+function isRealName(displayName: string | null | undefined, name: string | null | undefined) {
+  return !!displayName && !!name && displayName.trim().toLowerCase() === name.trim().toLowerCase();
+}
+const REAL_NAME_MESSAGE = 'For people we helped, please do not use the real name. Use a description such as "A mother from Anuradhapura".';
+
+async function publishedProjectExists(id: number) {
+  const { rowCount } = await pool.query(`SELECT 1 FROM projects WHERE id = $1 AND status = 'published'`, [id]);
+  return !!rowCount;
+}
 
 const emptyToUndefined = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? undefined : v);
 
@@ -29,6 +44,8 @@ const submitBody = z.object({
   displayRelationship: z.preprocess(emptyToUndefined, z.string().trim().max(80).optional()),
   publicationConsent: z.boolean().default(false),
   relationshipConsent: z.boolean().default(false),
+  authorType: z.enum(AUTHORS).default('visitor'),
+  projectId: z.number().int().positive().nullable().optional(),
   // Honeypot: real people never see or fill this field. Bots usually do.
   website: z.string().max(500).optional(),
 });
@@ -48,9 +65,17 @@ feedbackSubmitRouter.post('/', submitLimiter, async (req, res) => {
   if (b.wantsReply && !b.email) throw badRequest('Please add your email so we can reply.', { email: 'Email is required for a reply' });
 
   // NEVER trust the browser: consent only exists for testimonials, whatever was sent.
+  if (b.projectId && !(await publishedProjectExists(b.projectId))) {
+    throw badRequest('That project was not found.', { projectId: 'Choose a project from the list' });
+  }
+
   const isTestimonial = b.type === 'testimonial';
   const publicationConsent = isTestimonial && b.publicationConsent;
-  const displayName = publicationConsent ? (b.displayName ?? 'A supporter') : null;
+  const fallbackName = b.authorType === 'beneficiary' ? 'Someone we helped' : 'A supporter';
+  const displayName = publicationConsent ? (b.displayName ?? fallbackName) : null;
+  if (b.authorType === 'beneficiary' && isRealName(displayName, b.name)) {
+    throw badRequest(REAL_NAME_MESSAGE, { displayName: 'Please do not use your real name here' });
+  }
   const displayRelationship = publicationConsent ? (b.displayRelationship ?? null) : null;
   const relationshipConsent = publicationConsent && !!displayRelationship && b.relationshipConsent;
 
@@ -59,10 +84,10 @@ feedbackSubmitRouter.post('/', submitLimiter, async (req, res) => {
 
   await pool.query(
     `INSERT INTO feedback (type, name, email, phone, message, language, wants_reply, display_name,
-                           display_relationship, publication_consent, relationship_consent, ip_hash)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+                           display_relationship, publication_consent, relationship_consent, ip_hash, author_type, project_id)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
     [b.type, b.name ?? null, b.email ?? null, b.phone ?? null, b.message, b.language, b.wantsReply, displayName,
-      displayRelationship, publicationConsent, relationshipConsent, ipHash],
+      displayRelationship, publicationConsent, relationshipConsent, ipHash, b.authorType, b.projectId ?? null],
   );
   res.status(201).json({ data: { received: true } });
 });
@@ -70,24 +95,34 @@ feedbackSubmitRouter.post('/', submitLimiter, async (req, res) => {
 // ---------- Public: published testimonials ----------
 export const testimonialsRouter = Router();
 
+// Optional filters: ?author=beneficiary  and  ?project=<project slug>
 testimonialsRouter.get('/', async (req, res) => {
   const { page, limit } = pageQuery.parse(req.query);
+  const lang = langSchema.catch('en').parse(req.query.lang);
+  const params: unknown[] = [];
+  const where = [`f.is_published = TRUE`, `f.type = 'testimonial'`];
+  const author = z.enum(AUTHORS).safeParse(req.query.author);
+  if (author.success) { params.push(author.data); where.push(`f.author_type = $${params.length}`); }
+  const project = z.string().max(80).regex(SLUG_REGEX).safeParse(req.query.project);
+  if (project.success) { params.push(project.data); where.push(`p.slug = $${params.length}`); }
+  const w = where.join(' AND ');
   // Only these columns are selected. The email, name and phone are never read here,
   // so they cannot leak through this endpoint even by mistake.
+  // A link to the project is shown only while that project is published.
+  const FROM = `FROM feedback f LEFT JOIN projects p ON p.id = f.project_id AND p.status = 'published'`;
   const { rows } = await pool.query(
-    `SELECT id, display_name AS "displayName",
-            CASE WHEN relationship_consent THEN display_relationship END AS "displayRelationship",
-            message, language, published_at AS "publishedAt"
-       FROM feedback
-      WHERE is_published = TRUE AND type = 'testimonial'
-      ORDER BY published_at DESC, id DESC
-      LIMIT $1 OFFSET $2`,
-    [limit, (page - 1) * limit],
+    `SELECT f.id, f.display_name AS "displayName",
+            CASE WHEN f.relationship_consent THEN f.display_relationship END AS "displayRelationship",
+            f.message, f.language, f.published_at AS "publishedAt", f.author_type AS "authorType",
+            p.slug AS "projectSlug", p.title AS project_title
+       ${FROM} WHERE ${w}
+      ORDER BY f.published_at DESC, f.id DESC
+      LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+    [...params, limit, (page - 1) * limit],
   );
-  const { rows: c } = await pool.query<{ total: number }>(
-    "SELECT count(*)::int AS total FROM feedback WHERE is_published = TRUE AND type = 'testimonial'",
-  );
-  res.json({ data: rows, meta: pageMeta(page, limit, c[0]?.total ?? 0) });
+  const { rows: c } = await pool.query<{ total: number }>(`SELECT count(*)::int AS total ${FROM} WHERE ${w}`, params);
+  const data = rows.map(({ project_title, ...r }) => ({ ...r, projectTitle: project_title ? pick(project_title, lang) : null }));
+  res.json({ data, meta: pageMeta(page, limit, c[0]?.total ?? 0) });
 });
 
 // ---------- Admin: inbox and moderation ----------
@@ -98,7 +133,9 @@ const COLUMNS = `id, type, name, email, phone, message, language, wants_reply AS
   display_name AS "displayName", display_relationship AS "displayRelationship",
   publication_consent AS "publicationConsent", relationship_consent AS "relationshipConsent",
   status, is_published AS "isPublished", published_at AS "publishedAt", admin_note AS "adminNote",
-  created_at AS "createdAt", moderated_at AS "moderatedAt"`;
+  created_at AS "createdAt", moderated_at AS "moderatedAt",
+  author_type AS "authorType", project_id AS "projectId",
+  (SELECT title->>'en' FROM projects WHERE projects.id = feedback.project_id) AS "projectTitle"`;
 
 feedbackAdminRouter.get('/', async (req, res) => {
   const { page, limit } = pageQuery.parse(req.query);
@@ -108,6 +145,8 @@ feedbackAdminRouter.get('/', async (req, res) => {
   if (type.success) { params.push(type.data); where.push(`type = $${params.length}`); }
   const status = z.enum(STATUSES).safeParse(req.query.status);
   if (status.success) { params.push(status.data); where.push(`status = $${params.length}`); }
+  const author = z.enum(AUTHORS).safeParse(req.query.author);
+  if (author.success) { params.push(author.data); where.push(`author_type = $${params.length}`); }
   if (typeof req.query.q === 'string' && req.query.q.trim()) {
     params.push(`%${escapeLike(req.query.q.trim().slice(0, 100))}%`);
     where.push(`(message ILIKE $${params.length} OR name ILIKE $${params.length} OR email ILIKE $${params.length})`);
@@ -133,20 +172,38 @@ const patchBody = z.object({
   displayName: z.preprocess(emptyToUndefined, z.string().trim().max(60).nullable().optional()),
   displayRelationship: z.preprocess(emptyToUndefined, z.string().trim().max(80).nullable().optional()),
   adminNote: z.string().trim().max(2000).nullable().optional(),
+  // The admin can correct who wrote it and which project it is about.
+  authorType: z.enum(AUTHORS).optional(),
+  projectId: z.number().int().positive().nullable().optional(),
 });
 
 feedbackAdminRouter.patch('/:id', async (req, res) => {
   const id = idParam.parse(req.params.id);
   const b = patchBody.parse(req.body);
-  const { rows: found } = await pool.query('SELECT display_name, display_relationship, admin_note FROM feedback WHERE id = $1', [id]);
+  const { rows: found } = await pool.query(
+    'SELECT name, display_name, display_relationship, admin_note, author_type, project_id FROM feedback WHERE id = $1',
+    [id],
+  );
   const cur = found[0];
   if (!cur) throw notFound('Feedback');
-  await pool.query('UPDATE feedback SET display_name = $1, display_relationship = $2, admin_note = $3 WHERE id = $4', [
-    b.displayName === undefined ? cur.display_name : b.displayName,
-    b.displayRelationship === undefined ? cur.display_relationship : b.displayRelationship,
-    b.adminNote === undefined ? cur.admin_note : b.adminNote,
-    id,
-  ]);
+  const next = {
+    displayName: b.displayName === undefined ? cur.display_name : b.displayName,
+    displayRelationship: b.displayRelationship === undefined ? cur.display_relationship : b.displayRelationship,
+    adminNote: b.adminNote === undefined ? cur.admin_note : b.adminNote,
+    authorType: (b.authorType ?? cur.author_type) as Author,
+    projectId: b.projectId === undefined ? cur.project_id : b.projectId,
+  };
+  if (next.authorType === 'beneficiary' && isRealName(next.displayName, cur.name)) {
+    throw badRequest(REAL_NAME_MESSAGE, { displayName: 'Do not use the real name' });
+  }
+  if (b.projectId) {
+    const { rowCount } = await pool.query('SELECT 1 FROM projects WHERE id = $1', [b.projectId]);
+    if (!rowCount) throw badRequest('That project was not found.', { projectId: 'Choose a project from the list' });
+  }
+  await pool.query(
+    `UPDATE feedback SET display_name = $1, display_relationship = $2, admin_note = $3, author_type = $4, project_id = $5 WHERE id = $6`,
+    [next.displayName, next.displayRelationship, next.adminNote, next.authorType, next.projectId, id],
+  );
   await logAction(req.admin!.id, 'feedback.edited', 'feedback', id);
   const { rows } = await pool.query(`SELECT ${COLUMNS} FROM feedback WHERE id = $1`, [id]);
   res.json({ data: rows[0] });
@@ -186,8 +243,8 @@ for (const [action, setSql] of Object.entries(actions)) {
 // Approve and publish a testimonial in one step. Only allowed with the person's consent.
 feedbackAdminRouter.post('/:id/publish', async (req, res) => {
   const id = idParam.parse(req.params.id);
-  const { rows } = await pool.query<{ type: string; publication_consent: boolean; display_name: string | null }>(
-    'SELECT type, publication_consent, display_name FROM feedback WHERE id = $1',
+  const { rows } = await pool.query<{ type: string; publication_consent: boolean; display_name: string | null; name: string | null; author_type: Author }>(
+    'SELECT type, publication_consent, display_name, name, author_type FROM feedback WHERE id = $1',
     [id],
   );
   const row = rows[0];
@@ -195,6 +252,7 @@ feedbackAdminRouter.post('/:id/publish', async (req, res) => {
   if (row.type !== 'testimonial') throw badRequest('Only testimonials can be published. Suggestions and complaints stay private.');
   if (!row.publication_consent) throw conflict('This person did not give permission to publish their message.');
   if (!row.display_name?.trim()) throw badRequest('Add a display name first (for example "A supporter from Kandy").');
+  if (row.author_type === 'beneficiary' && isRealName(row.display_name, row.name)) throw badRequest(REAL_NAME_MESSAGE);
   await pool.query(
     `UPDATE feedback SET status = 'approved', is_published = TRUE, published_at = COALESCE(published_at, now()),
             moderated_at = now(), moderated_by = $2 WHERE id = $1`,

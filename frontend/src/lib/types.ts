@@ -44,9 +44,11 @@ export interface Animal {
   careStatus: 'in_care' | 'adopted' | 'released'; cover: Media | null; gallery?: Media[];
 }
 export interface ImpactStat { id: number; label: string; value: number; suffix: string | null }
+export type FeedbackAuthor = 'visitor' | 'beneficiary' | 'volunteer' | 'donor';
 export interface Testimonial {
   id: number; displayName: string; displayRelationship: string | null;
   message: string; language: Lang; publishedAt: string;
+  authorType: FeedbackAuthor; projectSlug: string | null; projectTitle: string | null;
 }
 export interface SiteSettings {
   site: { name: string; tagline: string; about: string };

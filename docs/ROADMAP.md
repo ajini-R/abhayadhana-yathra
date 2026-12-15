@@ -1,6 +1,6 @@
 # Abaya Dhana Yathra: Roadmap
 
-_Last updated: 15 Dec 2026 (Step 6 done)_
+_Last updated: 15 Dec 2026 (Step 7 done)_
 
 How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
 
@@ -11,8 +11,8 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 | 2a | Backend in Docker, locally | ✅ Done |
 | 5 | Volunteers | ✅ Done |
 | 6 | Projects upgrade + volunteers join projects | ✅ Done |
-| 7 | Feedback by author type | ⏭ Next |
-| 8 | Donors | Now (rule change in `AGENTS.md` first) |
+| 7 | Feedback by author type | ✅ Done |
+| 8 | Donors | ⏭ Next (rule change in `AGENTS.md` first) |
 | 9 | Finance dashboard | Now (rule change in `AGENTS.md` first) |
 | 10 | Real-time notifications | Now |
 | 11 | AI assistant | Now |
@@ -90,14 +90,16 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 
 **Done when:** a volunteer joins a project, the admin approves and gives a role, and the public page shows the team. ✅
 
-## Step 7: Feedback by author type
-_Already exists: testimonials, suggestions and complaints; pending until moderated; consent rules enforced by the database; display names._
-- [ ] Add `author_type`: visitor, beneficiary, volunteer, donor
-- [ ] Beneficiary feedback always uses a display name only (e.g. "A mother from Anuradhapura")
-- [ ] Link feedback to a project (optional)
-- [ ] Admin inbox filters by author type
+## ✅ Step 7: Feedback by author type
+_Already existed: testimonials, suggestions and complaints; pending until moderated; consent rules enforced by the database; display names._
+- [x] `author_type` (WHO wrote it): visitor, beneficiary (someone the charity helped), volunteer, donor. "Who are you?" on the form.
+- [x] Beneficiary privacy: their public name can **never** be their real name (form, API and a database CHECK). Gentler question: "How should we describe you?"
+- [x] Link feedback to a project (optional); a link from a project page pre-selects it
+- [x] Public **Stories** page filters: From people we helped / volunteers / supporters / visitors
+- [x] Each project page has **What people say** (published stories about that project) and "Share your story about this project"
+- [x] Admin inbox: filter by author type, see and correct "Who wrote it?" and "About which project?"
 
-**Done when:** each kind of feedback can be submitted, moderated and (testimonials with consent) published.
+**Done when:** each kind of feedback can be submitted, moderated and (testimonials with consent) published. ✅
 
 ## Step 8: Donors
 **First:** update `AGENTS.md` rule 1. It currently says "no donation records". The new rule: still no payments on the website, but the admin may record donations made outside the site.
