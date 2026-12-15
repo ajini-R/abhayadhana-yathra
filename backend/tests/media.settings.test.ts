@@ -90,9 +90,9 @@ describe('site settings and contact buttons', () => {
 
   it('serves the site name in the visitor language', async () => {
     const { agent } = await loggedInAgent();
-    await agent.put('/api/admin/settings').send({ site: { name: { en: 'Abhayadhana Yathra', si: 'සිංහල නම' } } }).expect(200);
+    await agent.put('/api/admin/settings').send({ site: { name: { en: 'Abaya Dhana Yathra', si: 'සිංහල නම' } } }).expect(200);
     expect((await request(app).get('/api/settings/public?lang=si')).body.data.site.name).toBe('සිංහල නම');
-    expect((await request(app).get('/api/settings/public?lang=ta')).body.data.site.name).toBe('Abhayadhana Yathra');
+    expect((await request(app).get('/api/settings/public?lang=ta')).body.data.site.name).toBe('Abaya Dhana Yathra');
   });
   it('stores the About text per language and falls back to English', async () => {
     const { agent } = await loggedInAgent();

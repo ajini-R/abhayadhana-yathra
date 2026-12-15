@@ -23,7 +23,7 @@ export default function Login() {
     <div className="flex min-h-screen items-center justify-center bg-tea px-4 py-10">
       <form onSubmit={submit} className="w-full max-w-md rounded-[2rem] bg-white p-8 sm:p-10">
         <h1 className="text-3xl">Admin sign in</h1>
-        <p className="mb-8 mt-2 text-muted">Abhayadhana Yathra website</p>
+        <p className="mb-8 mt-2 text-muted">Abaya Dhana Yathra website</p>
         <div className="space-y-5">
           <Field id="email" label="Email"><input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} /></Field>
           <Field id="password" label="Password"><input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} /></Field>

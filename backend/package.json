@@ -1,7 +1,7 @@
 {
   "name": "abhayadhana-backend",
   "version": "0.1.0",
-  "description": "REST API for the Abhayadhana Yathra website",
+  "description": "REST API for the Abaya Dhana Yathra website",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",

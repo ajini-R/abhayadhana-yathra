@@ -62,7 +62,7 @@ describe('admin screens contract', () => {
   it('saves settings from the form, with empty contact boxes hiding buttons', async () => {
     const { agent } = await loggedInAgent();
     await agent.put('/api/admin/settings').send({
-      site: { name: { en: 'Abhayadhana Yathra', si: '', ta: '' }, tagline: { en: 'Be the reason' }, about: { en: 'We are volunteers.' } },
+      site: { name: { en: 'Abaya Dhana Yathra', si: '', ta: '' }, tagline: { en: 'Be the reason' }, about: { en: 'We are volunteers.' } },
       contact: { whatsapp: '94771234567', telegram: '', email: '', phone: '' },
     }).expect(200);
     const pub = (await request(app).get('/api/settings/public')).body.data;

@@ -1,9 +1,9 @@
 const en = {
-  brand: 'Abhayadhana Yathra',
+  brand: 'Abaya Dhana Yathra',
   nav: { volunteer: 'Volunteer', home: 'Home', about: 'About', projects: 'Our work', shelter: 'Shelter', plans: "What's next", gallery: 'Gallery', news: 'News', stories: 'Stories', feedback: 'Share feedback', contact: 'Contact', help: 'How to help', menu: 'Menu', close: 'Close', skip: 'Skip to content', language: 'Language' },
   hero: {
     title: 'Be the reason someone feels safe today.',
-    sub: 'Abhayadhana Yathra is a volunteer-run initiative that brings food, shelter and care to animals and people who have no one else. Every journey starts with someone like you.',
+    sub: 'Abaya Dhana Yathra is a volunteer-run initiative that brings food, shelter and care to animals and people who have no one else. Every journey starts with someone like you.',
     help: 'Help us help',
     work: 'See our work',
     placeholderAlt: 'A doorway shaped frame where photos from our work will appear',
@@ -23,8 +23,8 @@ const en = {
     ctaText: 'Message us and we will tell you what is needed right now, in your own language.',
   },
   about: {
-    title: 'About Abhayadhana Yathra',
-    fallback: 'Abhayadhana Yathra is a community initiative run by volunteers. We are not a registered organisation. We are people who decided to help, and we keep a plain record of what we do here so you can see it for yourself.',
+    title: 'About Abaya Dhana Yathra',
+    fallback: 'Abaya Dhana Yathra is a community initiative run by volunteers. We are not a registered organisation. We are people who decided to help, and we keep a plain record of what we do here so you can see it for yourself.',
     honestTitle: 'How we work, honestly',
     honest: 'We are volunteers and we are not a registered organisation. For that reason this website does not take payments. If you want to help, you speak to us directly and we tell you exactly what is needed.',
   },
@@ -70,7 +70,7 @@ const en = {
     ],
     contactTitle: 'Talk to us',
     noContact: 'Our contact details will be added here very soon. Please check back, or send us a message through the feedback form.',
-    prefill: 'Hello, I found Abhayadhana Yathra online and I would like to help.',
+    prefill: 'Hello, I found Abaya Dhana Yathra online and I would like to help.',
     whatsapp: 'Message on WhatsApp',
     telegram: 'Message on Telegram',
     email: 'Send an email',
@@ -188,7 +188,7 @@ const en = {
   },
   contact: { title: 'Contact', sub: 'We would love to hear from you.' },
   common: { loading: 'Loading', error: 'We could not load this. Check your connection and try again.', retry: 'Try again', back: 'Back', readMore: 'Read more', notFound: 'This page is not here', notFoundText: 'The link may be old, or the page may have moved.', goHome: 'Go to the home page', published: 'Published', chars: 'characters' },
-  footer: { tagline: 'A volunteer-run community initiative in Sri Lanka.', notRegistered: 'We are not a registered organisation and this site never takes payments.', rights: 'Abhayadhana Yathra', explore: 'Explore', talk: 'Talk to us' },
+  footer: { tagline: 'A volunteer-run community initiative in Sri Lanka.', notRegistered: 'We are not a registered organisation and this site never takes payments.', rights: 'Abaya Dhana Yathra', explore: 'Explore', talk: 'Talk to us' },
 };
 export default en;
 export type Dict = typeof en;
