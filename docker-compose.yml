@@ -1,4 +1,7 @@
-# Development database. Run:  docker compose up -d
+# Run only the database (normal development, backend with "npm run dev"):
+#   docker compose up -d
+# Run the database AND the backend in Docker (like the real server will):
+#   docker compose --profile app up -d --build
 # The data lives in the "pgdata" volume, so it survives restarts.
 services:
   db:
@@ -16,6 +19,32 @@ services:
       timeout: 5s
       retries: 10
 
+  # The backend API in a container. Only starts with "--profile app",
+  # so "docker compose up -d" still starts just the database.
+  # Stop "npm run dev" first: both use port 4000.
+  backend:
+    build:
+      context: .                     # project root, so the image can include database/migrations
+      dockerfile: backend/Dockerfile
+    image: abhayadhana-backend
+    container_name: abhaya_backend
+    profiles: ["app"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      # Inside Docker, "localhost" means the container itself.
+      # The database is reached by its SERVICE NAME: db
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      UPLOAD_DIR: /app/backend/uploads
+    ports:
+      - "127.0.0.1:4000:4000"   # reachable only from your own PC (later: only from Nginx)
+    volumes:
+      - uploads:/app/backend/uploads   # uploaded photos survive container rebuilds
+    depends_on:
+      db:
+        condition: service_healthy
+
   # Optional web screen to look inside the database (learning tool).
   # Start with:  docker compose --profile tools up -d
   adminer:
@@ -30,3 +59,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:
