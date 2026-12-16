@@ -9,6 +9,7 @@ import { escapeLike, pageMeta, pageQuery } from '../../lib/pagination.js';
 import { SLUG_REGEX } from '../../lib/slug.js';
 import { limiter } from '../../middleware/rateLimit.js';
 import { logAction } from '../audit/audit.service.js';
+import { notifyAdmins } from '../realtime/notify.js';
 
 const TYPES = ['testimonial', 'suggestion', 'complaint'] as const;
 const STATUSES = ['pending', 'approved', 'rejected', 'resolved', 'archived'] as const;
@@ -89,6 +90,8 @@ feedbackSubmitRouter.post('/', submitLimiter, async (req, res) => {
     [b.type, b.name ?? null, b.email ?? null, b.phone ?? null, b.message, b.language, b.wantsReply, displayName,
       displayRelationship, publicationConsent, relationshipConsent, ipHash, b.authorType, b.projectId ?? null],
   );
+  // Step 10: the admin sees "new feedback" at once. No names or message text in the notification.
+  await notifyAdmins({ type: 'feedback.received', data: { kind: b.type, authorType: b.authorType }, link: '/admin/feedback' });
   res.status(201).json({ data: { received: true } });
 });
 

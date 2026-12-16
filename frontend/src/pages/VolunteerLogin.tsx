@@ -1,3 +1,4 @@
+import { authChanged } from '../lib/realtime';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
@@ -22,6 +23,7 @@ export default function VolunteerLogin() {
     setError('');
     try {
       await api('/volunteer/auth/login', i18n.language as Lang, { method: 'POST', body: JSON.stringify({ email, password }) });
+      authChanged(); // the bell appears and the live connection joins my private room
       navigate('/volunteer/me');
     } catch (err) {
       // The server sends a code; we show our own translated text for it.

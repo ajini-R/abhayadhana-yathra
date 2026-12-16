@@ -8,6 +8,7 @@ import { escapeLike, pageMeta, pageQuery } from '../../lib/pagination.js';
 import { limiter } from '../../middleware/rateLimit.js';
 import { logAction } from '../audit/audit.service.js';
 import { BCRYPT_COST } from '../auth/auth.routes.js';
+import { notifyAdmins, notifyUsers, volunteerProjectsChanged } from '../realtime/notify.js';
 import { photoPath, photoUpload, removePhoto, savePhoto } from './volunteerPhoto.js';
 
 export const POSITIONS = ['member', 'committee_member', 'secretary', 'treasurer', 'chairman'] as const;
@@ -105,6 +106,8 @@ volunteerRegisterRouter.post('/', registerLimiter, photoUpload.single('photo'), 
   } finally {
     client.release();
   }
+  // Step 10: tell the admin at once (saved + live).
+  await notifyAdmins({ type: 'volunteer.applied', data: { name: b.name }, link: '/admin/volunteers' });
   // We do NOT sign them in: they must wait for the admin's approval.
   res.status(201).json({ data: { received: true } });
 });
@@ -164,6 +167,8 @@ volunteerSelfRouter.patch('/me', async (req, res) => {
     'INSERT INTO audit_logs (admin_id, action, entity_type, entity_id) VALUES ($1, $2, $3, $4)',
     [id, 'volunteer.profile_updated', 'user', String(id)],
   );
+  // Their name or photo consent may show on project pages: refresh those pages live.
+  await volunteerProjectsChanged(id);
   const { rows } = await pool.query(`SELECT ${SELF_COLUMNS} ${FROM} AND u.id = $1`, [id]);
   res.json({ data: rows[0] });
 });
@@ -195,6 +200,7 @@ volunteerSelfRouter.post('/me/photo', photoUpload.single('photo'), async (req, r
     'INSERT INTO audit_logs (admin_id, action, entity_type, entity_id) VALUES ($1, $2, $3, $4)',
     [id, 'volunteer.photo_changed', 'user', String(id)],
   );
+  await volunteerProjectsChanged(id);
   const { rows: out } = await pool.query(`SELECT ${SELF_COLUMNS} ${FROM} AND u.id = $1`, [id]);
   res.json({ data: out[0] });
 });
@@ -255,6 +261,8 @@ volunteersAdminRouter.post('/:id/approve', async (req, res) => {
   await pool.query(`UPDATE users SET status = 'approved' WHERE id = $1 AND role = 'volunteer'`, [id]);
   await pool.query('UPDATE volunteer_profiles SET reviewed_at = now(), reviewed_by = $2 WHERE user_id = $1', [id, req.admin!.id]);
   await logAction(req.admin!.id, 'volunteer.approved', 'user', id);
+  // They cannot be online yet (they could not sign in), so the saved message waits for their first sign-in.
+  await notifyUsers([id], { type: 'volunteer.approved', link: '/volunteer/me' });
   res.json({ data: await loadForAdmin(id) });
 });
 
@@ -293,6 +301,9 @@ volunteersAdminRouter.patch('/:id/position', async (req, res) => {
     throw err;
   }
   await logAction(req.admin!.id, 'volunteer.position_changed', 'user', id, { position });
+  if (position !== v.position) {
+    await notifyUsers([id], { type: 'volunteer.position', data: { position }, link: position === 'treasurer' ? '/finance' : '/volunteer/me' });
+  }
   res.json({ data: await loadForAdmin(id) });
 });
 

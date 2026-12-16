@@ -1,3 +1,4 @@
+import VolunteerBell from './VolunteerBell';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
@@ -68,6 +69,7 @@ function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <div className="hidden md:block"><LangSwitch /></div>
+          <VolunteerBell />
           <Link to="/donate" className="hidden whitespace-nowrap rounded-full bg-turmeric px-5 py-2.5 font-semibold text-ink transition-colors hover:bg-turmeric-deep sm:inline-block">
             {t('nav.help')}
           </Link>

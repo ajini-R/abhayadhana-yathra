@@ -5,6 +5,7 @@ import { badRequest, conflict, notFound } from '../../lib/errors.js';
 import { langSchema, pick } from '../../lib/i18n.js';
 import { SLUG_REGEX } from '../../lib/slug.js';
 import { logAction } from '../audit/audit.service.js';
+import { notifyAdmins, notifyUsers, projectChanged } from '../realtime/notify.js';
 import { mediaByIds, toPublicMedia } from '../media/media.service.js';
 import { photoPath } from '../volunteer/volunteerPhoto.js';
 
@@ -152,6 +153,8 @@ volunteerProjectsRouter.post('/:id/join', async (req, res) => {
     [projectId, userId, message ?? ''],
   );
   await logAction(userId, 'project.join_requested', 'project', projectId);
+  const { rows: t } = await pool.query<{ title: string }>(`SELECT title->>'en' AS title FROM projects WHERE id = $1`, [projectId]);
+  await notifyAdmins({ type: 'project.join_requested', data: { name: req.user!.name, projectTitle: t[0]?.title ?? '' }, link: `/admin/projects/${projectId}` });
   res.status(201).json({ data: { status: 'requested' } });
 });
 
@@ -166,6 +169,7 @@ volunteerProjectsRouter.delete('/:id/join', async (req, res) => {
   );
   if (!rowCount) throw notFound('Membership');
   await logAction(userId, 'project.left', 'project', projectId);
+  await projectChanged(projectId); // the public team list changed
   res.json({ data: { ok: true } });
 });
 
@@ -226,6 +230,16 @@ async function explainTakenRole(err: unknown, projectId: number, role: ProjectRo
   throw err;
 }
 
+/**
+ * A message to one volunteer about one project. The title is stored in ALL languages,
+ * so their screen can show it in the language they use.
+ */
+async function tellMember(projectId: number, userId: number, type: 'project.join_decided' | 'project.role_changed', extra: Record<string, unknown>) {
+  const { rows } = await pool.query<{ slug: string; title: unknown }>('SELECT slug, title FROM projects WHERE id = $1', [projectId]);
+  if (!rows[0]) return;
+  await notifyUsers([userId], { type, data: { ...extra, projectTitle: rows[0].title, slug: rows[0].slug }, link: `/projects/${rows[0].slug}` });
+}
+
 // Add an approved volunteer to the team directly (for example someone who asked in person).
 const addBody = z.object({ userId: z.number().int().positive(), role: z.enum(PROJECT_ROLES).default('member') });
 
@@ -247,6 +261,8 @@ projectMembersAdminRouter.post('/:id/members', async (req, res) => {
     await explainTakenRole(err, projectId, role);
   }
   await logAction(req.admin!.id, 'project.member_added', 'project', projectId, { userId, role });
+  await tellMember(projectId, userId, 'project.join_decided', { status: 'approved', role });
+  await projectChanged(projectId);
   res.status(201).json({ data: await memberRow(projectId, userId) });
 });
 
@@ -276,6 +292,10 @@ projectMembersAdminRouter.patch('/:id/members/:userId', async (req, res) => {
   } catch (err) {
     await explainTakenRole(err, projectId, role);
   }
+  // Step 10: tell the volunteer what was decided (in their own language, on their screen).
+  if (status !== current.status) await tellMember(projectId, userId, 'project.join_decided', { status, role });
+  else if (role !== current.role && status === 'approved') await tellMember(projectId, userId, 'project.role_changed', { role });
+  await projectChanged(projectId);
   res.json({ data: await memberRow(projectId, userId) });
 });
 
@@ -285,5 +305,6 @@ projectMembersAdminRouter.delete('/:id/members/:userId', async (req, res) => {
   const { rowCount } = await pool.query('DELETE FROM project_members WHERE project_id = $1 AND user_id = $2', [projectId, userId]);
   if (!rowCount) throw notFound('Team member');
   await logAction(req.admin!.id, 'project.member_removed', 'project', projectId, { userId });
+  await projectChanged(projectId);
   res.json({ data: { ok: true } });
 });

@@ -26,6 +26,7 @@ import {
   incomeRouter,
 } from './modules/finance/finance.routes.js';
 import { financeReportsRouter } from './modules/finance/finance.reports.js';
+import { notificationsRouter } from './modules/realtime/notifications.routes.js';
 import { feedbackAdminRouter, feedbackSubmitRouter, testimonialsRouter } from './modules/feedback/feedback.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import {
@@ -119,6 +120,9 @@ export function createApp() {
   finance.use('/projects', financeProjectsRouter);
   finance.use('/', financeReportsRouter); // /summary and /reports/*
   api.use('/finance', finance);
+
+  // ---------- My notifications (any signed-in, approved person) ----------
+  api.use('/notifications', notificationsRouter);
 
   app.use('/api', api);
   app.use(notFoundHandler);

@@ -6,7 +6,23 @@ import { amountSchema, filterDate, pastDateSchema, PAYMENT_METHODS, todayInSriLa
 import { pageMeta, pageQuery } from '../../lib/pagination.js';
 import { requireFinanceAdmin } from '../../middleware/auth.js';
 import { logAction } from '../audit/audit.service.js';
+import { notifyAdmins } from '../realtime/notify.js';
 import { photoPath, photoUpload, removePhoto, savePhoto } from '../volunteer/volunteerPhoto.js';
+
+/**
+ * Step 10: when the TREASURER records, changes, deletes or restores money, the admin is told.
+ * (The admin's own changes need no message.)
+ */
+export async function treasurerDid(
+  req: import('express').Request,
+  kind: 'expense' | 'donation' | 'income',
+  action: 'recorded' | 'updated' | 'deleted' | 'restored',
+  amount: string,
+) {
+  if (req.financeRole !== 'treasurer') return;
+  const tab = kind === 'expense' ? 'expenses' : kind === 'donation' ? 'donations' : 'income';
+  await notifyAdmins({ type: 'finance.treasurer_record', data: { who: req.user!.name, kind, action, amount }, link: `/admin/finance/${tab}` });
+}
 
 /**
  * Step 9: the finance records (admin + Treasurer).
@@ -186,6 +202,7 @@ expensesRouter.post('/', async (req, res) => {
   );
   const id = rows[0]!.id;
   await logAction(req.user!.id, 'expense.recorded', 'expense', id, { amount: b.amount, by: req.financeRole });
+  await treasurerDid(req, 'expense', 'recorded', b.amount);
   res.status(201).json({ data: await loadExpense(id) });
 });
 
@@ -211,6 +228,7 @@ expensesRouter.patch('/:id', async (req, res) => {
     await pool.query(`UPDATE expenses SET ${sets.join(', ')} WHERE id = $${params.length}`, params);
   }
   await logAction(req.user!.id, 'expense.updated', 'expense', id, { changed: Object.keys(b), oldAmount: old.amount, newAmount: b.amount ?? old.amount });
+  await treasurerDid(req, 'expense', 'updated', b.amount ?? old.amount);
   res.json({ data: await loadExpense(id) });
 });
 
@@ -219,6 +237,7 @@ expensesRouter.delete('/:id', async (req, res) => {
   const old = await loadExpense(id);
   await pool.query('UPDATE expenses SET deleted_at = now(), deleted_by = $2 WHERE id = $1', [id, req.user!.id]);
   await logAction(req.user!.id, 'expense.deleted', 'expense', id, { amount: old.amount });
+  await treasurerDid(req, 'expense', 'deleted', old.amount);
   res.json({ data: { ok: true } });
 });
 
@@ -228,6 +247,7 @@ expensesRouter.post('/:id/restore', async (req, res) => {
   if (!old.deletedAt) throw badRequest('This expense is not deleted.');
   await pool.query('UPDATE expenses SET deleted_at = NULL, deleted_by = NULL WHERE id = $1', [id]);
   await logAction(req.user!.id, 'expense.restored', 'expense', id, { amount: old.amount });
+  await treasurerDid(req, 'expense', 'restored', old.amount);
   res.json({ data: await loadExpense(id) });
 });
 
@@ -340,6 +360,7 @@ incomeRouter.post('/', async (req, res) => {
     .catch(oneOpening);
   const id = rows[0]!.id;
   await logAction(req.user!.id, 'income.recorded', 'income', id, { amount: b.amount, kind: b.kind, by: req.financeRole });
+  await treasurerDid(req, 'income', 'recorded', b.amount);
   res.status(201).json({ data: await loadIncome(id) });
 });
 
@@ -365,6 +386,7 @@ incomeRouter.patch('/:id', async (req, res) => {
     await pool.query(`UPDATE other_income SET ${sets.join(', ')} WHERE id = $${params.length}`, params).catch(oneOpening);
   }
   await logAction(req.user!.id, 'income.updated', 'income', id, { changed: Object.keys(b), oldAmount: old.amount, newAmount: b.amount ?? old.amount });
+  await treasurerDid(req, 'income', 'updated', b.amount ?? old.amount);
   res.json({ data: await loadIncome(id) });
 });
 
@@ -374,6 +396,7 @@ incomeRouter.delete('/:id', async (req, res) => {
   guardOpening(req, old.kind);
   await pool.query('UPDATE other_income SET deleted_at = now(), deleted_by = $2 WHERE id = $1', [id, req.user!.id]);
   await logAction(req.user!.id, 'income.deleted', 'income', id, { amount: old.amount });
+  await treasurerDid(req, 'income', 'deleted', old.amount);
   res.json({ data: { ok: true } });
 });
 
@@ -384,6 +407,7 @@ incomeRouter.post('/:id/restore', async (req, res) => {
   if (!old.deletedAt) throw badRequest('This record is not deleted.');
   await pool.query('UPDATE other_income SET deleted_at = NULL, deleted_by = NULL WHERE id = $1', [id]).catch(oneOpening);
   await logAction(req.user!.id, 'income.restored', 'income', id, { amount: old.amount });
+  await treasurerDid(req, 'income', 'restored', old.amount);
   res.json({ data: await loadIncome(id) });
 });
 

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { authChanged } from '../lib/realtime';
 import { adminApi } from './adminApi';
 import type { Admin } from './types';
 
@@ -23,10 +24,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (email: string, password: string) => {
     const r = await adminApi<{ data: { admin: Admin } }>('/auth/login', { method: 'POST', body: { email, password } });
     setAdmin(r.data.admin);
+    authChanged(); // reconnect the live connection with the new login cookie
   }, []);
   const logout = useCallback(async () => {
     await adminApi('/auth/logout', { method: 'POST' }).catch(() => {});
     setAdmin(null);
+    authChanged();
   }, []);
 
   return <AuthCtx.Provider value={{ admin, checking, login, logout }}>{children}</AuthCtx.Provider>;

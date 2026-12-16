@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { getSocket } from '../lib/realtime';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
@@ -32,6 +33,13 @@ export function MyProjects({ onSignedOut }: { onSignedOut: () => void }) {
   }, [lang, onSignedOut, t]);
 
   useEffect(() => { void load(); }, [load]);
+  // Step 10: when a message arrives (for example "you joined" or "your role changed"), show the new state at once.
+  useEffect(() => {
+    const s = getSocket();
+    const onNotification = () => { void load(); };
+    s.on('notification', onNotification);
+    return () => { s.off('notification', onNotification); };
+  }, [load]);
 
   const act = async (fn: () => Promise<unknown>, okText: string) => {
     setBusy(true);
