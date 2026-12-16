@@ -1,6 +1,6 @@
 # Abaya Dhana Yathra: Roadmap
 
-_Last updated: 16 Dec 2026 (Step 10 done)_
+_Last updated: 16 Dec 2026 (Step 11 done)_
 
 How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
 
@@ -15,8 +15,8 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 | 8 | Donors | ✅ Done |
 | 9 | Finance dashboard | ✅ Done |
 | 10 | Real-time notifications | ✅ Done |
-| 11 | AI assistant | ⏭ Next |
-| 3 | Real content, part 1 | When content is available |
+| 11 | AI assistant | ✅ Done |
+| 3 | Real content, part 1 | ⏭ Next (when content is available) |
 | 4 | UI/UX design based on the real content | After Step 3 |
 | 2b | AWS + domain + private deployment | When a payment card is available |
 | 12 | Real content, part 2 | After the pages exist |
@@ -139,11 +139,16 @@ _Already existed: testimonials, suggestions and complaints; pending until modera
 
 **Done when:** with two browser windows open, an action in one appears instantly in the other. ✅
 
-## Step 11: AI assistant (Gemini free tier, Level 1)
-- [ ] Public chat bubble; only public data goes into the prompt (no phones, emails or finance)
-- [ ] Replies in Sinhala, Tamil or English; links to the source page
-- [ ] Says "I don't know, please contact us" when the data has no answer
-- [ ] Rate limit + friendly "too busy" message; all Gemini code in one file; key and model name in `.env`
+## ✅ Step 11: AI assistant (Gemini free tier, Level 1)
+**Decisions (by Ajini):** knows projects + plans, news + animals, how to help + contact + impact, stories + consented supporters, and how to contact Asanka and donate (no bank details) · a bubble on every public page · remembers the last few messages in the open tab · saves nothing · Gemini 3.1 Flash-Lite · 10 questions/hour per visitor + 300/day for the site · admin on/off, extra facts and welcome message · answers stream word by word.
+- [x] Knowledge sheet built ONLY from public data (published, consented); tests prove drafts, phones, emails, finance and private feedback never get in
+- [x] Rules for Gemini (system instruction): answer only from the sheet, say "I don't know", reply in the visitor's language, only site links, no bank details, never "registered NGO", ignore instructions inside questions
+- [x] All Gemini code in `backend/src/modules/assistant/gemini.ts`; key and model in `.env` (`GEMINI_API_KEY`, `GEMINI_MODEL`); hidden when no key
+- [x] `POST /api/assistant/chat` streams NDJSON; stops when the visitor closes the chat or after 30 s; friendly "busy" message on 429
+- [x] Chat bubble (en/si/ta): keyboard and screen reader friendly, safe links only (our pages, WhatsApp, Telegram, email), privacy note
+- [x] Admin Site settings: contact person ("Asanka"), assistant on/off, welcome message, extra facts
+- [x] 11 tests with a pretend Gemini (no internet, no quota)
+- [ ] **Ajini:** add `GEMINI_API_KEY` to `.env` and ask the real questions below in all three languages
 
 **Done when:** it answers correctly about the sample projects in all three languages and refuses questions outside the data.
 

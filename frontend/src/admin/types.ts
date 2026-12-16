@@ -19,7 +19,8 @@ export interface FeedbackItem {
 export interface ImpactItem { id: number; label: Tr; value: number; suffix: string; sortOrder: number; isVisible: boolean }
 export interface AuditItem { id: number; action: string; entityType: string | null; entityId: number | null; createdAt: string; adminName: string | null }
 export interface SettingsData {
-  contact: { whatsapp: string | null; email: string | null; telegram: string | null; phone: string | null };
+  contact: { whatsapp: string | null; email: string | null; telegram: string | null; phone: string | null; person: string | null };
+  assistant: { enabled: boolean; welcome: Tr; extraFacts: string }; // Step 11
   site: { name: Tr; tagline: Tr; about: Tr };
 }
 

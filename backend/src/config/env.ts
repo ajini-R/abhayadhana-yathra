@@ -24,6 +24,12 @@ const schema = z.object({
   PUBLIC_BASE_URL: z.string().url().default('http://localhost:4000'),
   // How many reverse proxies sit in front of the API (0 in development).
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  // Step 11: the AI assistant (Google Gemini). Without a key the assistant is simply hidden.
+  // The key is SECRET: it lives only here on the server, never in the browser or in Git.
+  GEMINI_API_KEY: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(10).optional()),
+  GEMINI_MODEL: z.string().default('gemini-3.1-flash-lite'),
+  ASSISTANT_HOURLY_LIMIT: z.coerce.number().int().positive().default(10), // questions per visitor per hour
+  ASSISTANT_DAILY_LIMIT: z.coerce.number().int().positive().default(300), // questions per day, whole site
   // Rate limits can be relaxed in automated tests.
   RATE_LIMIT_ENABLED: z
     .enum(['true', 'false'])

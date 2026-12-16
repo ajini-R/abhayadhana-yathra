@@ -53,6 +53,7 @@ export interface Testimonial {
 export interface SiteSettings {
   site: { name: string; tagline: string; about: string };
   contact: { whatsapp?: string; email?: string; telegram?: string; phone?: string };
+  contactPerson?: string | null; // Step 11: for example "Asanka"
 }
 export interface Paged<T> { data: T[]; meta: { page: number; limit: number; total: number; totalPages: number } }
 
