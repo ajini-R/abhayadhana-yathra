@@ -7,6 +7,7 @@ import { cleanTranslated, langSchema, optionalText, pick, requiredText, type Lan
 import { escapeLike, pageMeta, pageQuery } from '../../lib/pagination.js';
 import { SLUG_REGEX, slugify } from '../../lib/slug.js';
 import { logAction } from '../audit/audit.service.js';
+import { notifyUsers, projectChanged } from '../realtime/notify.js';
 import {
   mediaByIds,
   mediaForEntities,
@@ -15,6 +16,34 @@ import {
   type MediaRow,
 } from '../media/media.service.js';
 import type { ContentConfig } from './content.config.js';
+
+/**
+ * Step 10: after saving content, tell the people who care.
+ *  - A project changed → everyone looking at its public page refreshes it.
+ *  - A news post linked to a project was just PUBLISHED → the project's volunteers get a message,
+ *    and the project page refreshes (its "Updates" list grew).
+ */
+async function afterContentChange(entityType: ContentConfig['entityType'], id: number, becamePublished: boolean) {
+  if (entityType === 'project') return projectChanged(id);
+  if (entityType !== 'article' || !becamePublished) return;
+  const { rows } = await pool.query<{ project_id: number | null; slug: string; title: unknown; p_title: unknown; p_slug: string; p_status: string }>(
+    `SELECT a.project_id, a.slug, a.title, p.title AS p_title, p.slug AS p_slug, p.status AS p_status
+       FROM articles a LEFT JOIN projects p ON p.id = a.project_id WHERE a.id = $1`,
+    [id],
+  );
+  const a = rows[0];
+  if (!a?.project_id || a.p_status !== 'published') return;
+  const { rows: members } = await pool.query<{ user_id: number }>(
+    `SELECT user_id FROM project_members WHERE project_id = $1 AND status = 'approved'`,
+    [a.project_id],
+  );
+  await notifyUsers(members.map((m) => m.user_id), {
+    type: 'project.update',
+    data: { projectTitle: a.p_title, articleTitle: a.title, slug: a.p_slug },
+    link: `/news/${a.slug}`,
+  });
+  await projectChanged(a.project_id);
+}
 
 type Row = Record<string, unknown>;
 const STATUSES = ['draft', 'published', 'archived'] as const;
@@ -209,6 +238,7 @@ export function createContentRouters(cfg: ContentConfig) {
       await logAction(req.admin!.id, `${cfg.entityType}.created`, cfg.entityType, newId, { slug }, db);
       return newId;
     });
+    await afterContentChange(cfg.entityType, id, status === 'published');
     const { rows } = await pool.query<Row>(`SELECT * FROM ${cfg.table} WHERE id = $1`, [id]);
     res.status(201).json({ data: toAdmin(cfg, rows[0]!, await coverMap(rows)) });
   });
@@ -216,7 +246,7 @@ export function createContentRouters(cfg: ContentConfig) {
   adminRouter.patch('/:id', async (req, res) => {
     const id = idParam.parse(req.params.id);
     const body = update.parse(req.body) as Row;
-    await withTransaction(async (db) => {
+    const becamePublished = await withTransaction(async (db) => {
       const { rows } = await db.query<Row>(`SELECT * FROM ${cfg.table} WHERE id = $1 FOR UPDATE`, [id]);
       const current = rows[0];
       if (!current) throw notFound(cfg.label);
@@ -241,7 +271,9 @@ export function createContentRouters(cfg: ContentConfig) {
       }
       if (body.mediaIds) await setGallery(cfg, id, body.mediaIds as number[], db);
       await logAction(req.admin!.id, `${cfg.entityType}.updated`, cfg.entityType, id, { fields: Object.keys(body) }, db);
+      return body.status === 'published' && current.status !== 'published';
     });
+    await afterContentChange(cfg.entityType, id, becamePublished);
     const { rows } = await pool.query<Row>(`SELECT * FROM ${cfg.table} WHERE id = $1`, [id]);
     const gallery = (await mediaForEntities(cfg.entityType, [id])).get(id) ?? [];
     res.json({ data: toAdmin(cfg, rows[0]!, await coverMap(rows), gallery) });
@@ -251,6 +283,7 @@ export function createContentRouters(cfg: ContentConfig) {
   for (const [action, status] of [['publish', 'published'], ['unpublish', 'draft'], ['archive', 'archived']] as const) {
     adminRouter.post(`/:id/${action}`, async (req, res) => {
       const id = idParam.parse(req.params.id);
+      const { rows: before } = await pool.query<{ status: string }>(`SELECT status FROM ${cfg.table} WHERE id = $1`, [id]);
       const { rowCount } = await pool.query(
         `UPDATE ${cfg.table} SET status = $1::content_status,
                 published_at = CASE WHEN $1::text = 'published' THEN COALESCE(published_at, now()) ELSE published_at END
@@ -259,6 +292,7 @@ export function createContentRouters(cfg: ContentConfig) {
       );
       if (!rowCount) throw notFound(cfg.label);
       await logAction(req.admin!.id, `${cfg.entityType}.${action}`, cfg.entityType, id);
+      await afterContentChange(cfg.entityType, id, status === 'published' && before[0]?.status !== 'published');
       const { rows } = await pool.query<Row>(`SELECT * FROM ${cfg.table} WHERE id = $1`, [id]);
       res.json({ data: toAdmin(cfg, rows[0]!, await coverMap(rows)) });
     });

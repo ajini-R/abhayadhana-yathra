@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -7,6 +8,7 @@ import { useTitle } from '../components/Seo';
 import { ErrorState, Loading } from '../components/States';
 import { MediaGrid } from '../components/MediaGrid';
 import { formatDay } from '../lib/date';
+import { useProjectLive } from '../lib/realtime';
 import { useApi } from '../lib/useApi';
 import type { Paged, Project, ProjectTeam, ProjectUpdate, Testimonial } from '../lib/types';
 import { StoryCard } from '../components/StoryCard';
@@ -14,14 +16,26 @@ import { StoryCard } from '../components/StoryCard';
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { t, i18n } = useTranslation();
-  const { data, loading, error } = useApi<{ data: Project }>(`/projects/${slug}`);
+  const project = useApi<{ data: Project }>(`/projects/${slug}`);
+  const { data, loading, error } = project;
   // Loaded separately, so the main story shows even if these are slow.
   const team = useApi<{ data: ProjectTeam }>(`/projects/${slug}/team`);
   const updates = useApi<{ data: ProjectUpdate[] }>(`/projects/${slug}/updates`);
+  // Step 10: when the admin changes this project (progress, team, a new update), reload it live.
+  // The message only says "this project changed"; the data comes from the normal public API.
+  const { reload: reloadProject } = project;
+  const { reload: reloadTeam } = team;
+  const { reload: reloadUpdates } = updates;
+  const onLive = useCallback(() => {
+    reloadProject();
+    reloadTeam();
+    reloadUpdates();
+  }, [reloadProject, reloadTeam, reloadUpdates]);
+  useProjectLive(slug, onLive);
   const stories = useApi<Paged<Testimonial>>(`/testimonials?project=${slug}&limit=6`);
   const p = data?.data;
   useTitle(p?.title);
-  if (loading) return <Loading />;
+  if (loading && !data) return <Loading />; // on a live reload, keep showing the page
   if (error || !p) return <ErrorState />;
 
   const lang = i18n.language;

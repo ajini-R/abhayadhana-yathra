@@ -1,3 +1,4 @@
+import { authChanged } from '../lib/realtime';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate } from 'react-router-dom';
@@ -91,6 +92,7 @@ export default function VolunteerProfile() {
 
   const signOut = async () => {
     await api('/volunteer/auth/logout', lang, { method: 'POST' }).catch(() => {});
+    authChanged();
     setSignedOut(true);
   };
 

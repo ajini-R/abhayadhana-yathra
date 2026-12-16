@@ -130,3 +130,11 @@ export const requireFinanceAdmin: RequestHandler = (req, _res, next) => {
   if (req.financeRole !== 'admin') throw forbidden('Only the admin can change this.');
   next();
 };
+
+/** Step 10: any signed-in, approved person (admin or volunteer). Used for "my notifications". */
+export const requireSignedIn: RequestHandler = async (req, _res, next) => {
+  const user = await loadUser(req);
+  if (user.status !== 'approved') throw forbidden('Your account is not approved yet.');
+  req.user = user;
+  next();
+};

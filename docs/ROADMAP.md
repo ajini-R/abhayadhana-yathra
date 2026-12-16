@@ -1,6 +1,6 @@
 # Abaya Dhana Yathra: Roadmap
 
-_Last updated: 15 Dec 2026 (Step 9 done)_
+_Last updated: 16 Dec 2026 (Step 10 done)_
 
 How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
 
@@ -14,8 +14,8 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 | 7 | Feedback by author type | ✅ Done |
 | 8 | Donors | ✅ Done |
 | 9 | Finance dashboard | ✅ Done |
-| 10 | Real-time notifications | ⏭ Next |
-| 11 | AI assistant | Now |
+| 10 | Real-time notifications | ✅ Done |
+| 11 | AI assistant | ⏭ Next |
 | 3 | Real content, part 1 | When content is available |
 | 4 | UI/UX design based on the real content | After Step 3 |
 | 2b | AWS + domain + private deployment | When a payment card is available |
@@ -126,13 +126,18 @@ _Already existed: testimonials, suggestions and complaints; pending until modera
 
 **Done when:** dashboard numbers match a manual calculation on 5–10 sample records. ✅
 
-## Step 10: Real-time notifications
-- [ ] Socket.IO on the backend
-- [ ] Admin: "New volunteer request", "New feedback"
-- [ ] Volunteer: "You were approved for project X"
-- [ ] Live project progress on public pages
+## ✅ Step 10: Real-time notifications
+**Decisions (by Ajini):** saved + live (a bell with a list) · admin: new volunteer, new feedback, join request, the Treasurer's money records · volunteer: approved, position changed, join request decided / role changed, new update on my project · public project pages update live.
+- [x] Socket.IO on the same port as the API; Vite forwards `/socket.io` (with `ws: true`)
+- [x] Secure rooms: `user:<id>` is joined by the SERVER after checking the login cookie; visitors can only join `project:<slug>` (max 5); a WebSocket from another website's page is refused (Origin check)
+- [x] `notifications` table: one row per person; stores the TYPE and details, not the text, so each person reads it in their own language; only links inside the site (database CHECK)
+- [x] `/api/notifications`: list + unread count, mark one / all as read (only your own)
+- [x] Admin bell + live toast; the sidebar "waiting" badges update without a reload
+- [x] Volunteer bell in the public header (en/si/ta) + a live pop-up; *My projects* refreshes on a new message
+- [x] Public project page reloads progress, team and updates live (the message holds only the slug; data comes from the public API)
+- [x] Tests with real WebSocket connections (12 new tests)
 
-**Done when:** with two browser windows open, an action in one appears instantly in the other.
+**Done when:** with two browser windows open, an action in one appears instantly in the other. ✅
 
 ## Step 11: AI assistant (Gemini free tier, Level 1)
 - [ ] Public chat bubble; only public data goes into the prompt (no phones, emails or finance)
@@ -160,6 +165,7 @@ _Already existed: testimonials, suggestions and complaints; pending until modera
 See the deployment plan. Needs a card that works online (a Visa/Mastercard debit card with online payments on may be enough).
 - [ ] AWS account safety: MFA, IAM user, $1 budget alert
 - [ ] EC2 `t4g.small` (Mumbai), Ubuntu 24.04 ARM, Docker, Nginx, firewall
+- [ ] Nginx: pass WebSockets for `/socket.io/` (`proxy_http_version 1.1`, `Upgrade` and `Connection "upgrade"` headers); Cloudflare supports WebSockets by default
 - [ ] Domain `abayadhanayathra.com` + Cloudflare DNS and SSL
 - [ ] Staging password + `noindex`, daily backups, GitHub Actions auto-deploy
 

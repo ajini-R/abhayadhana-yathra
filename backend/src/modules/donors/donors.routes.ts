@@ -6,6 +6,7 @@ import { langSchema, pick } from '../../lib/i18n.js';
 import { escapeLike, pageMeta, pageQuery } from '../../lib/pagination.js';
 import { amountSchema, PAYMENT_METHODS as METHODS, pastDateSchema as dateSchema } from '../../lib/money.js';
 import { logAction } from '../audit/audit.service.js';
+import { treasurerDid } from '../finance/finance.routes.js';
 // Donor photos use the same PRIVATE photo folder and checks as volunteer photos.
 import { photoPath, photoUpload, removePhoto, savePhoto } from '../volunteer/volunteerPhoto.js';
 
@@ -363,6 +364,7 @@ donationsAdminRouter.post('/', async (req, res) => {
   );
   const id = rows[0]!.id;
   await logAction(req.user!.id, 'donation.recorded', 'donation', id, { amount: b.amount, donorId: b.donorId ?? null, projectId: b.projectId ?? null });
+  await treasurerDid(req, 'donation', 'recorded', b.amount);
   res.status(201).json({ data: await loadDonation(id) });
 });
 
@@ -386,6 +388,7 @@ donationsAdminRouter.patch('/:id', async (req, res) => {
   }
   // The audit log keeps the old amount, so a changed number can always be traced.
   await logAction(req.user!.id, 'donation.updated', 'donation', id, { changed: Object.keys(b), oldAmount: old.amount, newAmount: b.amount ?? old.amount });
+  await treasurerDid(req, 'donation', 'updated', b.amount ?? old.amount);
   res.json({ data: await loadDonation(id) });
 });
 
@@ -395,6 +398,7 @@ donationsAdminRouter.delete('/:id', async (req, res) => {
   const old = await loadDonation(id);
   await pool.query('UPDATE donations SET deleted_at = now(), deleted_by = $2 WHERE id = $1', [id, req.user!.id]);
   await logAction(req.user!.id, 'donation.deleted', 'donation', id, { amount: old.amount });
+  await treasurerDid(req, 'donation', 'deleted', old.amount);
   res.json({ data: { ok: true } });
 });
 
@@ -404,5 +408,6 @@ donationsAdminRouter.post('/:id/restore', async (req, res) => {
   if (!old.deletedAt) throw badRequest('This donation is not deleted.');
   await pool.query('UPDATE donations SET deleted_at = NULL, deleted_by = NULL WHERE id = $1', [id]);
   await logAction(req.user!.id, 'donation.restored', 'donation', id, { amount: old.amount });
+  await treasurerDid(req, 'donation', 'restored', old.amount);
   res.json({ data: await loadDonation(id) });
 });

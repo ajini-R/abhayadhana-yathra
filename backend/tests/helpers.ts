@@ -6,7 +6,7 @@ import { pool } from '../src/db/pool.js';
 export const app = createApp();
 
 export async function resetDb() {
-  await pool.query(`TRUNCATE expenses, other_income, project_budget_items, donations, donors, feedback, entity_media, media, projects, future_plans, articles, animals,
+  await pool.query(`TRUNCATE notifications, expenses, other_income, project_budget_items, donations, donors, feedback, entity_media, media, projects, future_plans, articles, animals,
                     impact_stats, audit_logs, site_settings, users RESTART IDENTITY CASCADE`);
   // Categories come from the migration: put back the original six after each test.
   await pool.query(`TRUNCATE expense_categories RESTART IDENTITY CASCADE`);

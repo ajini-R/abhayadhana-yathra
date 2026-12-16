@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users, HandCoins, Wallet } from 'lucide-react';
 import { useAuth } from './AuthContext';
+import AdminBell from './AdminBell';
 import { useAdminData } from './useAdminData';
 import { ToastProvider, Spinner, btn } from './ui';
 import type { Meta } from './types';
@@ -28,6 +29,12 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pendingFeedback = useAdminData<{ meta: Meta }>('/feedback?status=pending&limit=1');
   const pendingVolunteers = useAdminData<{ meta: Meta }>('/volunteers?status=pending&limit=1');
   const joinRequests = useAdminData<{ meta: Meta }>('/projects/member-requests');
+  // Step 10: when a notification arrives, reload the "waiting" badges at once (no page reload needed).
+  const refreshBadges = useCallback(() => {
+    pendingFeedback.reload();
+    pendingVolunteers.reload();
+    joinRequests.reload();
+  }, [pendingFeedback.reload, pendingVolunteers.reload, joinRequests.reload]);
   // How many items are waiting, per menu entry that shows a badge.
   const counts: Record<string, number> = {
     feedback: pendingFeedback.data?.meta.pending ?? 0,
@@ -37,8 +44,13 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="on-dark flex h-full flex-col bg-tea text-white">
       <div className="px-5 pb-4 pt-6">
-        <p className="font-display text-xl">Abaya Dhana Yathra</p>
-        <p className="mt-1 text-sm text-white/70">Admin area</p>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="font-display text-xl">Abaya Dhana Yathra</p>
+            <p className="mt-1 text-sm text-white/70">Admin area</p>
+          </div>
+          <AdminBell onAny={refreshBadges} />
+        </div>
       </div>
       <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3">
         <ul className="space-y-1">

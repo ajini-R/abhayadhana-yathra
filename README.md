@@ -137,12 +137,12 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 - Feedback by author type: stories grouped by who wrote them, linked to projects, extra privacy for people we helped (roadmap Step 7)
 - Donors: the admin records donations made outside the site; a public Supporters page shows only what each donor agreed to (roadmap Step 8)
 - Finance dashboard: expenses with private receipts, other income and opening balance, project goals and budgets, charts, forecasts, CSV/PDF/printable reports; for the admin and the Treasurer only (roadmap Step 9)
+- Real-time notifications (Socket.IO): a bell for the admin and for volunteers, live pop-ups, live badges, and public project pages that update without reloading (roadmap Step 10)
 
 **Next**
-1. Real-time notifications (WebSockets)
-2. AI assistant answering from the site's public content
-3. Real content, then a full UI/UX redesign based on it
-4. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
+1. AI assistant answering from the site's public content
+2. Real content, then a full UI/UX redesign based on it
+3. Deployment: AWS EC2, Nginx, Cloudflare, domain `abayadhanayathra.com`
 
 ## Project rules for helpers
 `AGENTS.md` (also loaded through `CLAUDE.md`) holds the requirements and UI rules. `.claude/skills/` has two short guides: `abhaya-ui-ux` and `abhaya-backend`.
@@ -155,4 +155,5 @@ Open http://localhost:5173/admin and sign in with the email and password you mad
 - **Project teams (public):** `GET /api/projects/:slug/team`, `GET /api/projects/:slug/updates`, `GET /api/volunteer-photos/:id` (only with the volunteer's consent).
 - **Donors (public):** `GET /api/donors`, `GET /api/donor-photos/:id` (only what each donor agreed to). Admin: `/api/admin/donors`, `/api/admin/donations` (the site never takes payments; the admin records gifts made directly).
 - **Finance** (admin + the Treasurer only, never public): `/api/finance/*` — `summary`, `expenses` (+ `/:id/receipt`), `income`, `donations`, `categories`, `projects` (+ `/:id/budget`), `reports/transactions(.csv)`, `reports/report.pdf`. The Treasurer opens it at `/finance`, the admin at `/admin/finance`.
+- **Notifications:** `GET /api/notifications`, `POST /api/notifications/:id/read`, `POST /api/notifications/read-all` (signed-in people, own messages only). Live messages use Socket.IO on the same port (`/socket.io`); behind Nginx, that path needs the WebSocket `Upgrade` headers.
 - Success responses look like `{ data, meta? }`; errors look like `{ error: { code, message, fields? } }`.
