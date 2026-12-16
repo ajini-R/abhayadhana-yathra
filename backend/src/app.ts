@@ -27,6 +27,7 @@ import {
 } from './modules/finance/finance.routes.js';
 import { financeReportsRouter } from './modules/finance/finance.reports.js';
 import { notificationsRouter } from './modules/realtime/notifications.routes.js';
+import { assistantRouter } from './modules/assistant/assistant.routes.js';
 import { feedbackAdminRouter, feedbackSubmitRouter, testimonialsRouter } from './modules/feedback/feedback.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import {
@@ -79,6 +80,7 @@ export function createApp() {
   api.use('/feedback', feedbackSubmitRouter);
   api.use('/donors', donorsPublicRouter); // only donors who agreed to be shown
   api.use('/donor-photos', donorPhotoPublicRouter); // only with the donor's consent
+  api.use('/assistant', assistantRouter); // Step 11: AI assistant (public data only, nothing saved)
 
   // ---------- Admin API (login required, except /auth) ----------
   const admin = Router();

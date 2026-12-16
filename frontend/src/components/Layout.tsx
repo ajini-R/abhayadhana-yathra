@@ -1,4 +1,5 @@
 import VolunteerBell from './VolunteerBell';
+import AssistantChat from './AssistantChat';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
@@ -141,6 +142,7 @@ export function Layout() {
       <Header />
       <main id="main"><Outlet /></main>
       <Footer />
+      <AssistantChat />
     </>
   );
 }
