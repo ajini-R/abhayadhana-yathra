@@ -1,6 +1,6 @@
 # Abaya Dhana Yathra: Roadmap
 
-_Last updated: 15 Dec 2026 (Step 8 done)_
+_Last updated: 15 Dec 2026 (Step 9 done)_
 
 How to use this: work top to bottom. One Git branch per step. A step is finished when its **Done when** line is true and `npm test` passes. Tick the boxes as you go (in VS Code: change `[ ]` to `[x]`).
 
@@ -13,8 +13,8 @@ How to use this: work top to bottom. One Git branch per step. A step is finished
 | 6 | Projects upgrade + volunteers join projects | ✅ Done |
 | 7 | Feedback by author type | ✅ Done |
 | 8 | Donors | ✅ Done |
-| 9 | Finance dashboard | ⏭ Next |
-| 10 | Real-time notifications | Now |
+| 9 | Finance dashboard | ✅ Done |
+| 10 | Real-time notifications | ⏭ Next |
 | 11 | AI assistant | Now |
 | 3 | Real content, part 1 | When content is available |
 | 4 | UI/UX design based on the real content | After Step 3 |
@@ -113,17 +113,18 @@ _Already existed: testimonials, suggestions and complaints; pending until modera
 
 **Done when:** the admin records a donation and the public page shows only what the donor agreed to. ✅
 
-## Step 9: Finance dashboard (admin only)
-- [ ] `expenses`, `expense_categories` (Food, Vet/Medicine, Transport, Shelter, Equipment, Other), `project_budget_items`
-- [ ] SQL view `project_finance_summary` (totals are calculated, never stored)
-- [ ] Forms: add income and expenses (amount, date, project, category, what for, receipt photo)
-- [ ] Overview: income / expenses / balance cards, monthly chart, spending by category, goal progress, date filter
-- [ ] Project finance page: goal, raised, spent, balance, budget vs actual
-- [ ] Forecasts: daily spending rate, predicted total, amount needed per week, over-budget warnings
-- [ ] Reports: monthly and per project, CSV export
-- [ ] Soft delete + `recorded_by` on every money record
+## ✅ Step 9: Finance dashboard (admin + Treasurer)
+**Decisions (by Ajini):** finance is **admin + Treasurer only, never public** · the Treasurer records expenses, donations and other income and sees donor names only · budgets, goals, categories and the opening balance are admin-only · goal + budget per category · editable categories · opening balance + other income · CSV, printable page and real PDF · receipts optional with a reminder · charts with Recharts.
+- [x] `requireFinance`: admin, or the approved volunteer whose position is Treasurer (checked in the database every request; losing the position removes access at once)
+- [x] `expenses` (soft delete, `recorded_by`, private receipt photo at 1600px), editable `expense_categories` (hide, never delete), `other_income` with one `opening_balance`, `projects.fundraising_goal`, `project_budget_items`
+- [x] SQL view `project_finance_summary` (totals are calculated, never stored)
+- [x] Overview: income / expenses / difference / money in hand, monthly chart, spending by category, "Needs attention" (missing receipts, budgets almost used or over)
+- [x] Project finance: goal, raised, spent, balance, budget vs actual, "Rs X per week needed until the end date"
+- [x] Forecast: average spending per day (last 30 days) and how many days the money lasts
+- [x] Reports: CSV (safe against Excel formulas, UTF-8 for Sinhala/Tamil), printable page, real PDF with Sinhala and Tamil fonts
+- [x] Tests check the numbers against a calculation by hand
 
-**Done when:** dashboard numbers match a manual calculation on 5–10 sample records.
+**Done when:** dashboard numbers match a manual calculation on 5–10 sample records. ✅
 
 ## Step 10: Real-time notifications
 - [ ] Socket.IO on the backend

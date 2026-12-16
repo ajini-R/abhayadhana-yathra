@@ -92,3 +92,41 @@ export const requireAdmin = requireRole('admin');
 
 /** Every /api/volunteer/* route (except login). Pending or rejected volunteers are blocked. */
 export const requireApprovedVolunteer = requireRole('volunteer');
+
+/**
+ * Step 9: the finance area (/api/finance/*) is open to TWO kinds of people:
+ *   - the admin, and
+ *   - the approved volunteer whose organisation position is "Treasurer".
+ * Like every check here, it reads the database on every request: when the admin gives the
+ * Treasurer position to someone else, the old Treasurer loses access at once.
+ */
+export type FinanceRole = 'admin' | 'treasurer';
+declare module 'express-serve-static-core' {
+  interface Request {
+    financeRole?: FinanceRole;
+  }
+}
+
+export const requireFinance: RequestHandler = async (req, _res, next) => {
+  const user = await loadUser(req);
+  if (user.status !== 'approved') throw forbidden('Your account is not approved yet.');
+  if (user.role === 'admin') {
+    req.financeRole = 'admin';
+    req.admin = { id: user.id, email: user.email, name: user.name };
+  } else {
+    const { rowCount } = await pool.query(
+      `SELECT 1 FROM volunteer_profiles WHERE user_id = $1 AND org_position = 'treasurer'`,
+      [user.id],
+    );
+    if (!rowCount) throw forbidden('Only the admin and the Treasurer can use the finance pages.');
+    req.financeRole = 'treasurer';
+  }
+  req.user = user;
+  next();
+};
+
+/** Inside the finance area: parts only the admin may change (budgets, goals, categories, opening balance). */
+export const requireFinanceAdmin: RequestHandler = (req, _res, next) => {
+  if (req.financeRole !== 'admin') throw forbidden('Only the admin can change this.');
+  next();
+};

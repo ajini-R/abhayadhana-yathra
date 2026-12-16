@@ -6,8 +6,12 @@ import { pool } from '../src/db/pool.js';
 export const app = createApp();
 
 export async function resetDb() {
-  await pool.query(`TRUNCATE donations, donors, feedback, entity_media, media, projects, future_plans, articles, animals,
+  await pool.query(`TRUNCATE expenses, other_income, project_budget_items, donations, donors, feedback, entity_media, media, projects, future_plans, articles, animals,
                     impact_stats, audit_logs, site_settings, users RESTART IDENTITY CASCADE`);
+  // Categories come from the migration: put back the original six after each test.
+  await pool.query(`TRUNCATE expense_categories RESTART IDENTITY CASCADE`);
+  await pool.query(`INSERT INTO expense_categories (name, sort_order) VALUES
+    ('Food', 1), ('Vet / Medicine', 2), ('Transport', 3), ('Shelter', 4), ('Equipment', 5), ('Other', 6)`);
 }
 
 export async function createAdmin(email = 'founder@example.com', password = 'a-long-test-password') {

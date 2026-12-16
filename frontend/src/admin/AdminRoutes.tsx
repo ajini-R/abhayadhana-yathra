@@ -13,6 +13,7 @@ import Account from './Account';
 import Activity from './Activity';
 import Volunteers from './Volunteers';
 import Donors from './Donors';
+import AdminFinance from './AdminFinance';
 
 /** Everything under /admin. Loaded only when someone opens it, so visitors never download it. */
 export default function AdminRoutes() {
@@ -25,6 +26,7 @@ export default function AdminRoutes() {
           <Route path="feedback" element={<FeedbackInbox />} />
           <Route path="volunteers" element={<Volunteers />} />
           <Route path="donors" element={<Donors />} />
+          <Route path="finance/*" element={<AdminFinance />} />
           <Route path="media" element={<MediaLibrary />} />
           <Route path="impact" element={<Impact />} />
           <Route path="settings" element={<Settings />} />

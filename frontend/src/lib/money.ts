@@ -10,7 +10,9 @@ export function formatRupees(amount: string | number | null | undefined, lang = 
   if (amount === null || amount === undefined || amount === '') return '';
   const n = Number(amount);
   if (!Number.isFinite(n)) return '';
-  const cents = Math.round(n * 100) % 100 !== 0;
-  const text = n.toLocaleString(LOCALES[lang] ?? 'en-LK', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
-  return `Rs ${text}`;
+  const abs = Math.abs(n);
+  const cents = Math.round(abs * 100) % 100 !== 0;
+  const text = abs.toLocaleString(LOCALES[lang] ?? 'en-LK', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+  // A negative amount (for example a balance below zero) is written "−Rs 7,000", with a real minus sign.
+  return `${n < 0 ? '−' : ''}Rs ${text}`;
 }

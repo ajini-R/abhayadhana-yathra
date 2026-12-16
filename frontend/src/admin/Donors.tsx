@@ -4,8 +4,9 @@ import { formatRupees } from '../lib/money';
 import { ApiError } from '../lib/api';
 import { adminApi, errorText } from './adminApi';
 import { useAdminData } from './useAdminData';
+import { financeApi, useFinanceData } from '../finance/financeApi';
 import { Field, Modal, Notice, PageTitle, Spinner, btn, inputCls, useConfirm, useToast } from './ui';
-import type { DonationItem, DonationMethod, DonorItem, Meta, Tr } from './types';
+import type { DonationItem, DonationMethod, DonorItem, Meta } from './types';
 
 /**
  * Step 8: the admin records donations that were made OUTSIDE the website (the site takes no payments).
@@ -175,8 +176,9 @@ type DonationDraft = { donorId: number | null; projectId: number | null; amount:
 
 function DonationForm({ donation, fixedDonor, onSaved }: { donation: DonationItem | null; fixedDonor?: DonorItem; onSaved: () => void }) {
   const toast = useToast();
-  const donors = useAdminData<{ data: { id: number; name: string; publicName: string | null }[] }>(fixedDonor ? null : '/donors/options');
-  const projects = useAdminData<{ data: { id: number; title: Tr; status: string }[] }>('/projects?limit=50');
+  // Finance routes, so the Treasurer can use this form too (donor NAMES only).
+  const donors = useFinanceData<{ data: { id: number; name: string; publicName: string | null }[] }>(fixedDonor ? null : '/options/donors');
+  const projects = useFinanceData<{ data: { id: number; title: string; status: string }[] }>('/projects');
   const [f, setF] = useState<DonationDraft>(() => donation
     ? { donorId: donation.donorId, projectId: donation.projectId, amount: donation.amount, donatedOn: donation.donatedOn, method: donation.method, note: donation.note }
     : { donorId: fixedDonor?.id ?? null, projectId: null, amount: '', donatedOn: today(), method: 'bank_transfer', note: '' });
@@ -194,8 +196,8 @@ function DonationForm({ donation, fixedDonor, onSaved }: { donation: DonationIte
     setBusy(true); setError(''); setErrors({});
     try {
       const body = { ...f, amount };
-      if (donation) await adminApi(`/donations/${donation.id}`, { method: 'PATCH', body });
-      else await adminApi('/donations', { method: 'POST', body });
+      if (donation) await financeApi(`/donations/${donation.id}`, { method: 'PATCH', body });
+      else await financeApi('/donations', { method: 'POST', body });
       toast(donation ? 'Donation saved' : `Donation of ${rs(amount)} recorded`);
       onSaved();
     } catch (err) { setErrors(fieldErrors(err)); setError(errorText(err)); } finally { setBusy(false); }
@@ -224,7 +226,7 @@ function DonationForm({ donation, fixedDonor, onSaved }: { donation: DonationIte
         <Field id="g-project" label="For which project?" error={errors.projectId}>
           <select id="g-project" value={f.projectId ?? ''} disabled={projects.loading} onChange={(e) => set('projectId', e.target.value ? Number(e.target.value) : null)} className={inputCls}>
             <option value="">General fund (not one project)</option>
-            {projects.data?.data.map((p) => <option key={p.id} value={p.id}>{p.title.en}{p.status !== 'published' ? ` (${p.status})` : ''}</option>)}
+            {projects.data?.data.map((p) => <option key={p.id} value={p.id}>{p.title}{p.status !== 'published' ? ` (${p.status})` : ''}</option>)}
           </select>
         </Field>
         <Field id="g-method" label="How was it given?" error={errors.method}>
@@ -253,10 +255,10 @@ function DonationRows({ rows, showDonor, deleted, onEdit, onChanged }: {
   const [error, setError] = useState('');
   const remove = async (d: DonationItem) => {
     if (!(await confirm({ title: `Delete the donation of ${rs(d.amount)}?`, text: 'It is removed from all totals. The record is kept hidden, so you can bring it back with “Show deleted”.', yes: 'Delete', danger: true }))) return;
-    try { await adminApi(`/donations/${d.id}`, { method: 'DELETE' }); toast('Donation deleted. You can bring it back from “Show deleted”.'); onChanged(); } catch (e) { setError(errorText(e)); }
+    try { await financeApi(`/donations/${d.id}`, { method: 'DELETE' }); toast('Donation deleted. You can bring it back from “Show deleted”.'); onChanged(); } catch (e) { setError(errorText(e)); }
   };
   const restore = async (d: DonationItem) => {
-    try { await adminApi(`/donations/${d.id}/restore`, { method: 'POST' }); toast('Donation brought back'); onChanged(); } catch (e) { setError(errorText(e)); }
+    try { await financeApi(`/donations/${d.id}/restore`, { method: 'POST' }); toast('Donation brought back'); onChanged(); } catch (e) { setError(errorText(e)); }
   };
   return (
     <>
@@ -389,7 +391,8 @@ function DonorsTab() {
   );
 }
 
-function DonationsTab() {
+/** Used on the admin Donors page and in the finance area (admin and Treasurer). */
+export function DonationsTab() {
   const [donor, setDonor] = useState('');
   const [project, setProject] = useState('');
   const [from, setFrom] = useState('');
@@ -397,15 +400,15 @@ function DonationsTab() {
   const [deleted, setDeleted] = useState(false);
   const [page, setPage] = useState(1);
   const [edit, setEdit] = useState<DonationItem | 'new' | null>(null);
-  const donors = useAdminData<{ data: { id: number; name: string }[] }>('/donors/options');
-  const projects = useAdminData<{ data: { id: number; title: Tr }[] }>('/projects?limit=50');
+  const donors = useFinanceData<{ data: { id: number; name: string }[] }>('/options/donors');
+  const projects = useFinanceData<{ data: { id: number; title: string }[] }>('/projects');
   const qs = new URLSearchParams({ limit: '20', page: String(page) });
   if (donor) qs.set('donor', donor);
   if (project) qs.set('project', project);
   if (from) qs.set('from', from);
   if (to) qs.set('to', to);
   if (deleted) qs.set('deleted', 'yes');
-  const { data, loading, error, reload } = useAdminData<{ data: DonationItem[]; meta: Meta & { totalAmount: string } }>(`/donations?${qs.toString()}`);
+  const { data, loading, error, reload } = useFinanceData<{ data: DonationItem[]; meta: Meta & { totalAmount: string } }>(`/donations?${qs.toString()}`);
   const filter = (fn: () => void) => { fn(); setPage(1); };
 
   return (
@@ -428,7 +431,7 @@ function DonationsTab() {
           <select id="f-project" value={project} onChange={(e) => filter(() => setProject(e.target.value))} className={inputCls}>
             <option value="">All</option>
             <option value="general">General fund only</option>
-            {projects.data?.data.map((p) => <option key={p.id} value={p.id}>{p.title.en}</option>)}
+            {projects.data?.data.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
           </select>
         </Field>
         <Field id="f-from" label="From"><input id="f-from" type="date" value={from} onChange={(e) => filter(() => setFrom(e.target.value))} className={inputCls} /></Field>

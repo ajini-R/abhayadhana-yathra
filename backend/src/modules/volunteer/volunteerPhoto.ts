@@ -26,8 +26,11 @@ function safePath(key: string): string {
   return full;
 }
 
-/** Check that the upload is a real photo, then save one clean 600px WebP copy. Returns its key. */
-export async function savePhoto(file: Buffer): Promise<string> {
+/**
+ * Check that the upload is a real photo, then save one clean WebP copy. Returns its key.
+ * 600px is enough for a face; receipts use a bigger size (1600px) so the small print stays readable.
+ */
+export async function savePhoto(file: Buffer, maxSize = 600): Promise<string> {
   // sharp reads the real file contents, so a renamed .php or an SVG with a script is refused.
   let format: string | undefined;
   try {
@@ -41,7 +44,7 @@ export async function savePhoto(file: Buffer): Promise<string> {
   // rotate() fixes phone-photo orientation; re-encoding removes EXIF data such as GPS location.
   const data = await sharp(file, { limitInputPixels: 50_000_000 })
     .rotate()
-    .resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true })
+    .resize({ width: maxSize, height: maxSize, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 80 })
     .toBuffer();
   const key = `${randomUUID()}.webp`;

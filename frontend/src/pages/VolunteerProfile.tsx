@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { api, apiForm, ApiError } from '../lib/api';
 import type { Lang } from '../lib/types';
 import { useTitle } from '../components/Seo';
@@ -111,6 +111,13 @@ export default function VolunteerProfile() {
         <p className="rounded-[2rem] bg-glass p-6 text-lg">
           {t('volunteer.me.position')}: <strong>{t(`volunteer.me.positions.${me.position}`)}</strong>
         </p>
+        {/* Step 9: the Treasurer keeps the organisation's money records. The server checks the position again. */}
+        {me.position === 'treasurer' && (
+          <p className="mt-4 rounded-[2rem] bg-tea p-6 text-white on-dark">
+            {t('volunteer.me.financeText')}{' '}
+            <Link to="/finance" className="font-semibold text-turmeric underline underline-offset-4">{t('volunteer.me.financeLink')}</Link>
+          </p>
+        )}
 
         <MyProjects onSignedOut={goToLogin} />
 
