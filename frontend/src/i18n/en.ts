@@ -205,6 +205,8 @@ const en = {
       apply: 'Apply here',
     },
     me: {
+      financeText: 'As the Treasurer, you can record the money that comes in and goes out.',
+      financeLink: 'Open the finance pages',
       title: 'My volunteer profile',
       hello: 'Hello, {{name}}',
       position: 'Your position',

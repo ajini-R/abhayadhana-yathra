@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { todayInSriLanka } from '../src/modules/donors/donors.routes.js';
+import { todayInSriLanka } from '../src/lib/money.js';
 import { app, createVolunteer, loggedInAgent, newIp, pool, request, resetDb } from './helpers.js';
 
 beforeEach(resetDb);

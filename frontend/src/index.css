@@ -65,3 +65,12 @@ p { text-wrap: pretty; }
   .hero-rise > * { animation: none; opacity: 1; }
   .journey-path { transition: none; stroke-dashoffset: 0; }
 }
+
+/* Step 9: printing a finance report shows only the report, not menus or buttons. */
+@media print {
+  .no-print, body header, body footer { display: none !important; }
+  .print-area { padding: 0 !important; }
+  .print-block { display: block !important; }          /* the admin layout without its sidebar column */
+  .print-area table { min-width: 0 !important; }
+  .print-area .overflow-x-auto { overflow: visible !important; }
+}

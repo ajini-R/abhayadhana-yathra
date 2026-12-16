@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users, HandCoins } from 'lucide-react';
+import { BarChart3, FolderOpen, Home, Image, KeyRound, Menu, MessageSquare, PawPrint, Route, Settings, History, Newspaper, X, ExternalLink, Users, HandCoins, Wallet } from 'lucide-react';
 import { useAuth } from './AuthContext';
 import { useAdminData } from './useAdminData';
 import { ToastProvider, Spinner, btn } from './ui';
@@ -11,6 +11,7 @@ const NAV = [
   { to: '/admin/feedback', label: 'Feedback', icon: MessageSquare, badge: 'feedback' },
   { to: '/admin/volunteers', label: 'Volunteers', icon: Users, badge: 'volunteers' },
   { to: '/admin/donors', label: 'Donors', icon: HandCoins },
+  { to: '/admin/finance', label: 'Finance', icon: Wallet },
   { to: '/admin/projects', label: 'Projects', icon: FolderOpen, badge: 'projects' },
   { to: '/admin/plans', label: 'Future plans', icon: Route },
   { to: '/admin/news', label: 'News', icon: Newspaper },
@@ -83,9 +84,9 @@ export default function AdminLayout() {
   if (!admin) return <Navigate to="/admin/login" replace state={{ from: pathname }} />;
   return (
     <ToastProvider>
-      <div className="min-h-screen bg-glass lg:grid lg:grid-cols-[17rem_1fr]">
-        <aside className="sticky top-0 hidden h-screen lg:block"><Sidebar /></aside>
-        <div className="sticky top-0 z-30 flex items-center justify-between bg-tea px-4 py-3 text-white lg:hidden">
+      <div className="print-block min-h-screen bg-glass lg:grid lg:grid-cols-[17rem_1fr]">
+        <aside className="no-print sticky top-0 hidden h-screen lg:block"><Sidebar /></aside>
+        <div className="no-print sticky top-0 z-30 flex items-center justify-between bg-tea px-4 py-3 text-white lg:hidden">
           <span className="font-display text-lg">Admin</span>
           <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="admin-drawer" aria-label={open ? 'Close menu' : 'Open menu'} className="rounded-full p-2 hover:bg-white/10">{open ? <X /> : <Menu />}</button>
         </div>

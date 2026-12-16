@@ -4,6 +4,7 @@ import { pool } from '../../db/pool.js';
 import { badRequest, notFound } from '../../lib/errors.js';
 import { langSchema, pick } from '../../lib/i18n.js';
 import { escapeLike, pageMeta, pageQuery } from '../../lib/pagination.js';
+import { amountSchema, PAYMENT_METHODS as METHODS, pastDateSchema as dateSchema } from '../../lib/money.js';
 import { logAction } from '../audit/audit.service.js';
 // Donor photos use the same PRIVATE photo folder and checks as volunteer photos.
 import { photoPath, photoUpload, removePhoto, savePhoto } from '../volunteer/volunteerPhoto.js';
@@ -19,32 +20,9 @@ import { photoPath, photoUpload, removePhoto, savePhoto } from '../volunteer/vol
  */
 
 const idParam = z.coerce.number().int().positive();
-export const METHODS = ['bank_transfer', 'cash', 'online_transfer', 'other'] as const;
 
 const emptyToNull = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? null : v);
 const optionalText = (max: number) => z.preprocess(emptyToNull, z.string().trim().max(max).nullable().optional());
-
-/** Today's date in Sri Lanka as "YYYY-MM-DD" (the server itself may run in another time zone). */
-export function todayInSriLanka(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date());
-}
-
-/**
- * Money arrives as text like "5000" or "5000.50" and is sent to PostgreSQL as TEXT.
- * Why not a JavaScript number? Numbers are binary floats: 0.1 + 0.2 = 0.30000000000000004.
- * NUMERIC(12,2) in the database does the exact decimal maths.
- */
-const amountSchema = z
-  .union([z.string(), z.number()])
-  .transform((v) => String(v).trim().replace(/,/g, ''))
-  .refine((v) => /^\d{1,10}(\.\d{1,2})?$/.test(v), 'Enter an amount in rupees, like 5000 or 5000.50')
-  .refine((v) => Number(v) > 0, 'The amount must be more than 0');
-
-const dateSchema = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose a date')
-  .refine((d) => !Number.isNaN(Date.parse(d)), 'Choose a real date')
-  .refine((d) => d <= todayInSriLanka(), 'The date cannot be in the future');
 
 // =====================================================================
 // Public: the Donors page   GET /api/donors
@@ -300,6 +278,7 @@ donorsAdminRouter.delete('/:id/photo', async (req, res) => {
 // =====================================================================
 // Admin: donations   /api/admin/donations
 // =====================================================================
+// Used by the admin (/api/admin/donations) and, from Step 9, by the Treasurer (/api/finance/donations).
 export const donationsAdminRouter = Router();
 
 const DONATION_COLUMNS = `x.id, x.amount::text AS amount, x.donated_on AS "donatedOn", x.method, x.note,
@@ -380,10 +359,10 @@ donationsAdminRouter.post('/', async (req, res) => {
   const { rows } = await pool.query<{ id: number }>(
     `INSERT INTO donations (donor_id, project_id, amount, donated_on, method, note, recorded_by)
      VALUES ($1,$2,$3::numeric,$4,$5,$6,$7) RETURNING id`,
-    [b.donorId ?? null, b.projectId ?? null, b.amount, b.donatedOn, b.method, b.note ?? '', req.admin!.id],
+    [b.donorId ?? null, b.projectId ?? null, b.amount, b.donatedOn, b.method, b.note ?? '', req.user!.id],
   );
   const id = rows[0]!.id;
-  await logAction(req.admin!.id, 'donation.recorded', 'donation', id, { amount: b.amount, donorId: b.donorId ?? null, projectId: b.projectId ?? null });
+  await logAction(req.user!.id, 'donation.recorded', 'donation', id, { amount: b.amount, donorId: b.donorId ?? null, projectId: b.projectId ?? null });
   res.status(201).json({ data: await loadDonation(id) });
 });
 
@@ -406,7 +385,7 @@ donationsAdminRouter.patch('/:id', async (req, res) => {
     await pool.query(`UPDATE donations SET ${sets.join(', ')} WHERE id = $${params.length}`, params);
   }
   // The audit log keeps the old amount, so a changed number can always be traced.
-  await logAction(req.admin!.id, 'donation.updated', 'donation', id, { changed: Object.keys(b), oldAmount: old.amount, newAmount: b.amount ?? old.amount });
+  await logAction(req.user!.id, 'donation.updated', 'donation', id, { changed: Object.keys(b), oldAmount: old.amount, newAmount: b.amount ?? old.amount });
   res.json({ data: await loadDonation(id) });
 });
 
@@ -414,8 +393,8 @@ donationsAdminRouter.patch('/:id', async (req, res) => {
 donationsAdminRouter.delete('/:id', async (req, res) => {
   const id = idParam.parse(req.params.id);
   const old = await loadDonation(id);
-  await pool.query('UPDATE donations SET deleted_at = now(), deleted_by = $2 WHERE id = $1', [id, req.admin!.id]);
-  await logAction(req.admin!.id, 'donation.deleted', 'donation', id, { amount: old.amount });
+  await pool.query('UPDATE donations SET deleted_at = now(), deleted_by = $2 WHERE id = $1', [id, req.user!.id]);
+  await logAction(req.user!.id, 'donation.deleted', 'donation', id, { amount: old.amount });
   res.json({ data: { ok: true } });
 });
 
@@ -424,6 +403,6 @@ donationsAdminRouter.post('/:id/restore', async (req, res) => {
   const old = await loadDonation(id, true);
   if (!old.deletedAt) throw badRequest('This donation is not deleted.');
   await pool.query('UPDATE donations SET deleted_at = NULL, deleted_by = NULL WHERE id = $1', [id]);
-  await logAction(req.admin!.id, 'donation.restored', 'donation', id, { amount: old.amount });
+  await logAction(req.user!.id, 'donation.restored', 'donation', id, { amount: old.amount });
   res.json({ data: await loadDonation(id) });
 });

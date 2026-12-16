@@ -5,7 +5,7 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { env } from './config/env.js';
 import { logger } from './lib/logger.js';
-import { requireAdmin, requireApprovedVolunteer } from './middleware/auth.js';
+import { requireAdmin, requireApprovedVolunteer, requireFinance } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { auditAdminRouter } from './modules/audit/audit.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
@@ -17,6 +17,15 @@ import {
   donorsAdminRouter,
   donorsPublicRouter,
 } from './modules/donors/donors.routes.js';
+import {
+  categoriesRouter,
+  expensesRouter,
+  financeMeRouter,
+  financeOptionsRouter,
+  financeProjectsRouter,
+  incomeRouter,
+} from './modules/finance/finance.routes.js';
+import { financeReportsRouter } from './modules/finance/finance.reports.js';
 import { feedbackAdminRouter, feedbackSubmitRouter, testimonialsRouter } from './modules/feedback/feedback.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import {
@@ -97,6 +106,19 @@ export function createApp() {
   volunteer.use('/projects', volunteerProjectsRouter);
   volunteer.use('/', volunteerSelfRouter);
   api.use('/volunteer', volunteer);
+
+  // ---------- Finance API (admin + the Treasurer; never public) ----------
+  const finance = Router();
+  finance.use(requireFinance);
+  finance.use('/me', financeMeRouter);
+  finance.use('/options', financeOptionsRouter);
+  finance.use('/categories', categoriesRouter);
+  finance.use('/expenses', expensesRouter);
+  finance.use('/income', incomeRouter);
+  finance.use('/donations', donationsAdminRouter); // the same donation routes the admin uses
+  finance.use('/projects', financeProjectsRouter);
+  finance.use('/', financeReportsRouter); // /summary and /reports/*
+  api.use('/finance', finance);
 
   app.use('/api', api);
   app.use(notFoundHandler);
