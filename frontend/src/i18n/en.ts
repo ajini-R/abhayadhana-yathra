@@ -41,6 +41,8 @@ const en = {
     filters: { all: 'All', in_care: 'In our care', adopted: 'Adopted', released: 'Released' },
     status: { in_care: 'In our care', adopted: 'Adopted', released: 'Back in the wild' },
     empty: 'We have not added any animals yet.',
+    sanctuaryKicker: 'Our sanctuary land',
+    sanctuaryLink: 'Read about the sanctuary',
   },
   plans: {
     title: "What's next",
