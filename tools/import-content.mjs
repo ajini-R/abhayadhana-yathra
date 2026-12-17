@@ -18,6 +18,7 @@
  * Usage (Node 20+):
  *   node tools/import-content.mjs --site http://localhost:4000 --content "D:\Music\abaya media\website-content"
  *   options: --dry-run (only show what would happen)   --draft (import pages as drafts)
+ *            --update-pages (rewrite pages that already exist; this overwrites edits made in admin)
  * You are asked for the admin email and password. The password is never shown or saved.
  * (For automatic runs you may set ADMIN_EMAIL and ADMIN_PASSWORD in the terminal instead.)
  */
@@ -35,6 +36,7 @@ const SITE = (opt('--site') || 'http://localhost:4000').replace(/\/+$/, '');
 const CONTENT = opt('--content');
 const DRY = args.includes('--dry-run');
 const DRAFT = args.includes('--draft');
+const UPDATE_PAGES = args.includes('--update-pages'); // rewrite existing pages from programmes.json (overwrites edits made in admin)
 if (!CONTENT) {
   console.error('Missing --content "<path to website-content>"');
   process.exit(1);
@@ -218,6 +220,11 @@ for (const pr of programmes) {
     mediaIds,
   };
   const id = state.projects[pr.slug] || existing.get(pr.slug);
+  if (id && !UPDATE_PAGES) {
+    // The page already exists: keep the admin's own edits (text, photos, Publish) untouched.
+    state.projects[pr.slug] = id;
+    continue;
+  }
   if (id) {
     await api('PATCH', `/api/admin/projects/${id}`, body);
     state.projects[pr.slug] = id;
@@ -244,12 +251,13 @@ const knownDonors = new Map((await api('GET', '/api/admin/donors/options')).data
 for (const [i, d] of finance.donations.entries()) {
   const key = `${d.project}|${d.donor}|${d.amount}|${d.date}|${i}`;
   if (state.donations[key]) continue;
-  let donorId = state.donors[d.donor] || knownDonors.get(d.donor);
-  if (!donorId) {
+  // donor null = the statement does not say who gave it -> recorded as anonymous
+  let donorId = d.donor ? state.donors[d.donor] || knownDonors.get(d.donor) : null;
+  if (d.donor && !donorId) {
     const r = await api('POST', '/api/admin/donors', { name: d.donor, note: 'Imported from the 2020 statements.', isPublic: false });
     donorId = r.data.id;
   }
-  state.donors[d.donor] = donorId;
+  if (d.donor) state.donors[d.donor] = donorId;
   const r = await api('POST', '/api/admin/donations', {
     donorId,
     projectId: state.projects[d.project],
@@ -273,7 +281,7 @@ for (const [i, e] of finance.expenses.entries()) {
     spentOn: e.date,
     categoryId: state.categories[e.category] || cats.get(e.category),
     projectId: state.projects[e.project],
-    description: e.description,
+    description: e.note && `${e.description}. ${e.note}`.length <= 300 ? `${e.description}. ${e.note}` : e.description,
     method: e.method,
   });
   state.expenses[key] = r.data.id;
@@ -281,5 +289,24 @@ for (const [i, e] of finance.expenses.entries()) {
 }
 await save();
 console.log(`  ${Object.keys(state.expenses).length} expenses`);
+
+step('Finance: other income');
+state.income ??= {};
+for (const [i, inc] of (finance.income ?? []).entries()) {
+  const key = `${inc.project}|${inc.source}|${inc.amount}|${inc.date}|${i}`;
+  if (state.income[key]) continue;
+  const r = await api('POST', '/api/finance/income', {
+    kind: inc.kind,
+    amount: String(inc.amount),
+    receivedOn: inc.date,
+    source: inc.source,
+    projectId: state.projects[inc.project],
+    method: inc.method,
+    note: inc.note,
+  });
+  state.income[key] = r.data.id;
+  await save();
+}
+console.log(`  ${Object.keys(state.income).length} other income`);
 
 console.log(`\nDone. Open ${SITE.replace(':4000', ':5173')}/projects to see the pages, and the admin Finance page for the money records.`);
