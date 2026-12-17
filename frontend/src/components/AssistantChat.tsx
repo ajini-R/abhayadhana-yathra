@@ -3,6 +3,8 @@ import { MessageCircle, Send, X } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
+import { socialUrls } from '../lib/social';
+import { useSite } from '../lib/SiteContext';
 
 /**
  * Step 11: the "Ask us" AI assistant on public pages.
@@ -16,19 +18,22 @@ import { Link, useLocation } from 'react-router-dom';
 interface Msg { role: 'user' | 'model'; text: string; error?: boolean }
 
 /** Links in answers: our own pages, WhatsApp, Telegram and email only. Anything else becomes plain text. */
-function SafeLink({ href, children }: { href?: string; children?: ReactNode }) {
+function SafeLink({ href, children, allowed }: { href?: string; children?: ReactNode; allowed: Set<string> }) {
   if (href?.startsWith('/') && !href.startsWith('//')) return <Link to={href} className="font-semibold text-sky underline underline-offset-2">{children}</Link>;
-  if (href && /^(https:\/\/(wa\.me|t\.me)\/|mailto:)/.test(href)) {
+  // Contact links, plus ONLY the exact social links the admin set (never any other web address).
+  if (href && (/^(https:\/\/(wa\.me|t\.me)\/|mailto:)/.test(href) || allowed.has(href))) {
     return <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky underline underline-offset-2">{children}</a>;
   }
   return <span>{children}</span>;
 }
 
 function Answer({ text }: { text: string }) {
+  const site = useSite();
+  const allowed = socialUrls(site);
   return (
     <div className="space-y-2 [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc">
       {/* react-markdown never renders raw HTML, so an answer cannot inject scripts. Images are dropped. */}
-      <ReactMarkdown components={{ a: SafeLink, img: () => null }}>{text}</ReactMarkdown>
+      <ReactMarkdown components={{ a: (p) => <SafeLink href={p.href} allowed={allowed}>{p.children}</SafeLink>, img: () => null }}>{text}</ReactMarkdown>
     </div>
   );
 }

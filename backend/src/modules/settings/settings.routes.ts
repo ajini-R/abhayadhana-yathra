@@ -22,6 +22,58 @@ const contactSchema = z.object({
   person: nullable(z.string().trim().min(2).max(60)),
 });
 
+// "Follow us" links. Each box accepts only its own site, over https, so a typo or a
+// copy-pasted scam link cannot end up on the website. Tracking parts (?mibextid=…, ?si=…) are removed.
+export const SOCIAL_KEYS = ['facebookPage', 'facebookGroup', 'youtube', 'founderFacebook', 'tiktok', 'instagram'] as const;
+export type SocialKey = (typeof SOCIAL_KEYS)[number];
+const SOCIAL_HOSTS: Record<SocialKey, string[]> = {
+  facebookPage: ['facebook.com', 'fb.com'],
+  facebookGroup: ['facebook.com'],
+  youtube: ['youtube.com'],
+  founderFacebook: ['facebook.com', 'fb.com'],
+  tiktok: ['tiktok.com'],
+  instagram: ['instagram.com'],
+};
+const SOCIAL_LABELS: Record<SocialKey, string> = {
+  facebookPage: 'Facebook page', facebookGroup: 'Facebook group', youtube: 'YouTube channel',
+  founderFacebook: 'personal Facebook', tiktok: 'TikTok', instagram: 'Instagram',
+};
+
+/** Clean a pasted profile link: https only, the right site, no query string or #part. */
+export function cleanSocialUrl(key: SocialKey, input: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase().replace(/^(www|m|web)\./, '');
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  if (url.username || url.password || url.port) return null;
+  if (!SOCIAL_HOSTS[key].includes(host)) return null;
+  const path = url.pathname.replace(/\/+$/, '');
+  if (path.length < 2) return null; // only the home page of the site, not a profile
+  if (key === 'facebookGroup' && !/^\/groups\/[\w.-]+$/.test(path)) return null;
+  return `https://www.${host}${path}`;
+}
+
+const socialUrl = (key: SocialKey) =>
+  nullable(
+    z
+      .string()
+      .trim()
+      .max(300)
+      .transform((v, ctx) => {
+        const clean = cleanSocialUrl(key, v);
+        if (!clean) {
+          ctx.addIssue({ code: 'custom', message: `${SOCIAL_LABELS[key]}: paste the full link, for example https://www.${SOCIAL_HOSTS[key][0]}/${key === 'facebookGroup' ? 'groups/…' : '…'}` });
+          return z.NEVER;
+        }
+        return clean;
+      }),
+  );
+const socialSchema = z.object(Object.fromEntries(SOCIAL_KEYS.map((k) => [k, socialUrl(k)])) as Record<SocialKey, ReturnType<typeof socialUrl>>);
+
 // Step 11: the AI assistant's settings.
 const assistantSchema = z.object({
   enabled: z.boolean(),
@@ -39,29 +91,32 @@ const updateSchema = z.object({
     })
     .optional(),
   assistant: assistantSchema.partial().optional(),
+  social: socialSchema.partial().optional(),
 });
 
 type Contact = Record<'whatsapp' | 'email' | 'telegram' | 'phone' | 'person', string | null>;
 type Site = { name: Translated; tagline: Translated; about: Translated };
 export type AssistantSettings = { enabled: boolean; welcome: Translated; extraFacts: string };
+export type Social = Record<SocialKey, string | null>;
 
 export async function loadSettings() {
   const { rows } = await pool.query<{ key: string; value: unknown }>(
-    "SELECT key, value FROM site_settings WHERE key IN ('contact', 'site', 'assistant')",
+    "SELECT key, value FROM site_settings WHERE key IN ('contact', 'site', 'assistant', 'social')",
   );
   const map = new Map(rows.map((r) => [r.key, r.value]));
   const contact = { whatsapp: null, email: null, telegram: null, phone: null, person: null, ...(map.get('contact') as object) } as Contact;
   const site = { name: {}, tagline: {}, about: {}, ...(map.get('site') as object) } as Site;
   // The assistant is ON by default; it only works once a Gemini key is set on the server.
   const assistant = { enabled: true, welcome: {}, extraFacts: '', ...(map.get('assistant') as object) } as AssistantSettings;
-  return { contact, site, assistant };
+  const social = { ...Object.fromEntries(SOCIAL_KEYS.map((k) => [k, null])), ...(map.get('social') as object) } as Social;
+  return { contact, site, assistant, social };
 }
 const load = loadSettings;
 
 export const settingsPublicRouter = Router();
 settingsPublicRouter.get('/public', async (req, res) => {
   const lang = langSchema.catch('en').parse(req.query.lang);
-  const { contact, site } = await load();
+  const { contact, site, social } = await load();
   // Only channels that are set are returned; the website hides buttons for the rest.
   const { person, ...rest } = contact;
   const channels = Object.fromEntries(Object.entries(rest).filter(([, v]) => v)) as Partial<Contact>;
@@ -70,6 +125,7 @@ settingsPublicRouter.get('/public', async (req, res) => {
       site: { name: pick(site.name, lang), tagline: pick(site.tagline, lang), about: pick(site.about, lang) },
       contact: channels,
       contactPerson: person,
+      social: Object.fromEntries(Object.entries(social).filter(([, v]) => v)) as Partial<Social>,
     },
   });
 });
@@ -110,6 +166,14 @@ settingsAdminRouter.put('/', async (req, res) => {
     };
     await pool.query(
       `INSERT INTO site_settings (key, value, updated_by) VALUES ('assistant', $1, $2)
+       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by`,
+      [JSON.stringify(merged), req.admin!.id],
+    );
+  }
+  if (b.social) {
+    const merged = { ...current.social, ...b.social };
+    await pool.query(
+      `INSERT INTO site_settings (key, value, updated_by) VALUES ('social', $1, $2)
        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by`,
       [JSON.stringify(merged), req.admin!.id],
     );
