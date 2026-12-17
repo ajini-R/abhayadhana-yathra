@@ -45,7 +45,7 @@ export async function buildKnowledge(lang: Lang): Promise<string> {
   const hit = cache.find((c) => c.lang === lang && Date.now() - c.at < CACHE_MS);
   if (hit) return hit.text;
 
-  const { contact, site, assistant } = await loadSettings();
+  const { contact, site, assistant, social } = await loadSettings();
   const parts: string[] = [];
   const add = (heading: string, lines: string[]) => {
     if (lines.length) parts.push(`## ${heading}\n${lines.join('\n')}`);
@@ -75,6 +75,18 @@ export async function buildKnowledge(lang: Lang): Promise<string> {
     'Volunteering: apply on /volunteer; the admin approves new volunteers.',
     'Feedback, suggestions or a story: /feedback',
   ]);
+
+  // ---------- Social media (public links set by the admin) ----------
+  const founder = contact.person || 'the founder';
+  const socialLines: Array<[string, string | null]> = [
+    ['Facebook page', social.facebookPage],
+    ['Facebook group', social.facebookGroup],
+    ['YouTube channel (videos of the projects)', social.youtube],
+    [`${founder} on Facebook`, social.founderFacebook],
+    [`${founder} on TikTok`, social.tiktok],
+    [`${founder} on Instagram`, social.instagram],
+  ];
+  add('Follow us', socialLines.filter(([, url]) => url).map(([label, url]) => `${label}: ${url}`));
 
   // ---------- Projects (published only) ----------
   const { rows: projects } = await pool.query(

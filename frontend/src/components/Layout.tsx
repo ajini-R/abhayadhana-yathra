@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { LANGS } from '../i18n';
 import { useSite } from '../lib/SiteContext';
 import { ContactButtons } from './ContactButtons';
+import { FollowUs } from './FollowUs';
 
 const NAV = [
   ['/about', 'nav.about'],
@@ -120,6 +121,7 @@ function Footer() {
           <p className="mb-3 font-semibold">{t('footer.talk')}</p>
           <ContactButtons variant="dark" />
           <Link to="/donate" className="mt-4 inline-block font-semibold text-gold underline underline-offset-4">{t('nav.help')}</Link>
+          <div className="mt-8"><FollowUs variant="dark" /></div>
         </div>
       </div>
       <div className="border-t border-white/15 py-5 text-center text-sm text-white/60">© {new Date().getFullYear()} {t('footer.rights')}</div>

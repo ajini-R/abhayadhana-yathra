@@ -279,6 +279,7 @@ const en = {
     },
   },
   contact: { title: 'Contact', sub: 'We would love to hear from you.' },
+  follow: { title: 'Follow us', sub: 'See videos and news from our work.', facebookPage: 'Facebook page', facebookGroup: 'Facebook group', youtube: 'YouTube', personOn: '{{name}} on {{site}}', founder: 'Our founder', newTab: '(opens in a new tab)' },
   common: { loading: 'Loading', error: 'We could not load this. Check your connection and try again.', retry: 'Try again', back: 'Back', readMore: 'Read more', notFound: 'This page is not here', notFoundText: 'The link may be old, or the page may have moved.', goHome: 'Go to the home page', published: 'Published', chars: 'characters' },
   footer: { tagline: 'A volunteer-run community initiative in Sri Lanka.', notRegistered: 'We are not a registered organisation and this site never takes payments.', rights: 'Abaya Dhana Yathra', explore: 'Explore', talk: 'Talk to us' },
 };

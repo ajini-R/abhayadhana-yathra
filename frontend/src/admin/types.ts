@@ -21,6 +21,7 @@ export interface AuditItem { id: number; action: string; entityType: string | nu
 export interface SettingsData {
   contact: { whatsapp: string | null; email: string | null; telegram: string | null; phone: string | null; person: string | null };
   assistant: { enabled: boolean; welcome: Tr; extraFacts: string }; // Step 11
+  social: Record<'facebookPage' | 'facebookGroup' | 'youtube' | 'founderFacebook' | 'tiktok' | 'instagram', string | null>;
   site: { name: Tr; tagline: Tr; about: Tr };
 }
 

@@ -155,9 +155,12 @@ _Already existed: testimonials, suggestions and complaints; pending until modera
 ---
 
 ## Step 3: Real content, part 1
-- [ ] Collect material in a private folder (not the repo): project notes, dates, locations, photos, videos, real feedback (with permission)
-- [ ] Turn notes into descriptions (English, Sinhala, Tamil)
-- [ ] Upload videos to YouTube; compress photos
+- [x] Collect material in a private folder (not the repo): `D:\Music\abaya media` reviewed (9 programme folders, 2020–2022)
+- [x] Real logo, browser tab icons and colours taken from the logo (navy and gold)
+- [x] Match the YouTube channel's 480 videos to the 15 official programmes (videos are embedded, never downloaded)
+- [x] "Follow us" links (organisation Facebook page and group, YouTube; founder's Facebook, TikTok, Instagram), edited in admin Settings
+- [ ] Turn notes into descriptions for all 15 programmes (English, Sinhala, Tamil); choose photos and 1–3 videos each
+- [ ] Enter past project totals in Finance (totals only, no donor names)
 - [ ] Enter everything through the admin pages
 
 ## Step 4: UI/UX design based on the real content
