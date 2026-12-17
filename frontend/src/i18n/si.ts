@@ -43,6 +43,8 @@ const si: Dict = {
     filters: { all: 'සියල්ල', in_care: 'අපේ රැකවරණයේ', adopted: 'හදාගත්', released: 'නිදහස් කළ' },
     status: { in_care: 'අපේ රැකවරණයේ', adopted: 'හදාගෙන ඇත', released: 'ස්වභාවික පරිසරයට' },
     empty: 'අපි තවම සතුන් එක් කර නැත.',
+    sanctuaryKicker: 'අපේ අභය භූමිය',
+    sanctuaryLink: 'අභය භූමිය ගැන කියවන්න',
   },
   plans: {
     title: 'ඊළඟට',
