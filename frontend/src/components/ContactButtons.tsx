@@ -14,8 +14,8 @@ export function ContactButtons({ variant = 'light' }: { variant?: 'light' | 'dar
   const base = 'inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 font-semibold transition-colors';
   const tone =
     variant === 'dark'
-      ? 'bg-turmeric text-ink hover:bg-white'
-      : 'bg-tea text-white hover:bg-tea-soft';
+      ? 'bg-gold text-ink hover:bg-white'
+      : 'bg-navy text-white hover:bg-navy-soft';
   return (
     <ul className="flex flex-wrap gap-3">
       {links.map((l) => {

@@ -25,7 +25,7 @@ export default function ContentList() {
         <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
           {([['', 'All'], ['draft', 'Drafts'], ['published', 'Published'], ['archived', 'Archived']] as const).map(([v, l]) => (
             <button key={v} aria-pressed={status === v} onClick={() => { setStatus(v); setPage(1); }}
-              className={`rounded-full px-5 py-2.5 font-semibold ${status === v ? 'bg-tea text-white' : 'bg-white text-tea hover:bg-glass-deep'}`}>{l}</button>
+              className={`rounded-full px-5 py-2.5 font-semibold ${status === v ? 'bg-navy text-white' : 'bg-white text-navy hover:bg-mist-deep'}`}>{l}</button>
           ))}
         </div>
         <label className="min-w-[12rem] flex-1"><span className="sr-only">Search</span>
@@ -35,12 +35,12 @@ export default function ContentList() {
       {loading && <Spinner />}
       {error && <Notice kind="error">{error}</Notice>}
       {data && (data.data.length === 0 ? <Notice>{q || status ? 'Nothing matches. Try a different filter.' : kind.emptyText}</Notice> : (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((r) => (
             <li key={r.id}>
-              <Link to={`/admin/${kind.route}/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 hover:bg-glass">
+              <Link to={`/admin/${kind.route}/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 hover:bg-mist">
                 <span className="min-w-0">
-                  <span className="block truncate text-lg font-semibold text-tea">{titleOf(r)}</span>
+                  <span className="block truncate text-lg font-semibold text-navy">{titleOf(r)}</span>
                   <span className="text-sm text-muted">{kind.subtitleKey && r[kind.subtitleKey] ? `${r[kind.subtitleKey]} · ` : ''}Edited {new Date(r.updatedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                 </span>
                 <Badge status={r.status} />

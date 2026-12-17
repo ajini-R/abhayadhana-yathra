@@ -57,7 +57,7 @@ export default function VolunteerBell() {
           "position: fixed" would be measured from the header instead of the screen. */}
       {createPortal(
         <div role="status" aria-live="polite" className="pointer-events-none fixed bottom-5 left-1/2 z-50 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2">
-          {flash && <p className="rounded-2xl bg-tea px-5 py-4 font-semibold text-white shadow-xl">{flash}</p>}
+          {flash && <p className="rounded-2xl bg-navy px-5 py-4 font-semibold text-white shadow-xl">{flash}</p>}
         </div>,
         document.body,
       )}

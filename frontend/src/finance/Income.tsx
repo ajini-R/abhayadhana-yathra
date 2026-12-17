@@ -118,11 +118,11 @@ export default function IncomePage() {
           </div>
           <button className={btn.primary} onClick={() => setOpen({ item: null, kind: 'other' })}>Record other income</button>
         </div>
-        <label className="mb-4 flex items-center gap-2"><input type="checkbox" checked={deleted} onChange={(e) => { setDeleted(e.target.checked); setPage(1); }} className="h-5 w-5 accent-tea" /> Show deleted (to bring one back)</label>
+        <label className="mb-4 flex items-center gap-2"><input type="checkbox" checked={deleted} onChange={(e) => { setDeleted(e.target.checked); setPage(1); }} className="h-5 w-5 accent-navy" /> Show deleted (to bring one back)</label>
         {loading && !data && <Spinner />}
         {error && <Notice kind="error">{error}</Notice>}
         {data && (rows.length === 0 ? <Notice>{deleted ? 'Nothing deleted.' : 'No other income recorded yet.'}</Notice> : (
-          <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+          <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
             {rows.map((x) => (
               <li key={x.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4">
                 <span className="w-32 shrink-0 text-xl font-semibold">{rs(x.amount)}</span>

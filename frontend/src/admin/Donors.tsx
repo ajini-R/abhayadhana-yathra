@@ -29,8 +29,8 @@ function Toggle({ id, checked, onChange, disabled, label, help }: {
   id: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; label: string; help: string;
 }) {
   return (
-    <label htmlFor={id} className={`flex gap-3 rounded-2xl p-3 ${disabled ? 'opacity-50' : 'hover:bg-glass'}`}>
-      <input id={id} type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-tea" />
+    <label htmlFor={id} className={`flex gap-3 rounded-2xl p-3 ${disabled ? 'opacity-50' : 'hover:bg-mist'}`}>
+      <input id={id} type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-navy" />
       <span><span className="block font-semibold">{label}</span><span className="text-sm text-muted">{help}</span></span>
     </label>
   );
@@ -92,7 +92,7 @@ function DonorForm({ donor, onSaved }: { donor: DonorItem | null; onSaved: (d: D
         <textarea id="d-note" rows={2} value={f.note} onChange={(e) => set('note', e.target.value)} className={inputCls} maxLength={1000} />
       </Field>
 
-      <fieldset className="rounded-2xl border border-glass-deep p-4">
+      <fieldset className="rounded-2xl border border-mist-deep p-4">
         <legend className="px-2 font-semibold">What they agreed to show on the website</legend>
         <p className="mb-2 px-3 text-sm text-muted">Ask the donor first. Everything stays private until you tick a box.</p>
         <Toggle id="d-public" checked={f.isPublic} onChange={(v) => set('isPublic', v)}
@@ -103,7 +103,7 @@ function DonorForm({ donor, onSaved }: { donor: DonorItem | null; onSaved: (d: D
           <Toggle id="d-photo" checked={f.isPublic && f.showPhoto} disabled={!f.isPublic || !donor?.hasPhoto} onChange={(v) => set('showPhoto', v)}
             label="Also show their photo" help={donor?.hasPhoto ? 'The photo you added below.' : 'Save the donor, then add a photo below first.'} />
         </div>
-        {errors.showPhoto && <p role="alert" className="mt-2 px-3 text-sm font-semibold text-hibiscus">{errors.showPhoto}</p>}
+        {errors.showPhoto && <p role="alert" className="mt-2 px-3 text-sm font-semibold text-heart">{errors.showPhoto}</p>}
         {f.isPublic && (
           <div className="mt-3 grid gap-4 px-3">
             <Field id="d-pname" label="Public name (optional)" help="How they want to be shown, for example “The Perera family” or “A well-wisher from Kandy”. Empty means their name." error={errors.publicName}>
@@ -153,8 +153,8 @@ function DonorPhoto({ donor, onChanged }: { donor: DonorItem; onChanged: (d: Don
   return (
     <div className="flex flex-wrap items-center gap-5">
       {donor.hasPhoto
-        ? <img src={`/api/admin/donors/${donor.id}/photo?v=${v}`} alt={`Photo of ${donor.name}`} className="h-28 w-28 rounded-full object-cover ring-4 ring-glass-deep" />
-        : <span className="flex h-28 w-28 items-center justify-center rounded-full bg-glass text-center text-sm text-muted">No photo</span>}
+        ? <img src={`/api/admin/donors/${donor.id}/photo?v=${v}`} alt={`Photo of ${donor.name}`} className="h-28 w-28 rounded-full object-cover ring-4 ring-mist-deep" />
+        : <span className="flex h-28 w-28 items-center justify-center rounded-full bg-mist text-center text-sm text-muted">No photo</span>}
       <div className="space-y-2">
         <label className={`${btn.quiet} cursor-pointer`}>
           {donor.hasPhoto ? 'Change photo' : 'Add a photo'}
@@ -263,7 +263,7 @@ function DonationRows({ rows, showDonor, deleted, onEdit, onChanged }: {
   return (
     <>
       {error && <Notice kind="error">{error}</Notice>}
-      <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+      <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
         {rows.map((d) => (
           <li key={d.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4">
             <span className="w-32 shrink-0 text-xl font-semibold">{rs(d.amount)}</span>
@@ -309,9 +309,9 @@ function DonorDetail({ id, onChanged, onClose }: { id: number; onChanged: () => 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap gap-3">
-        <span className={`rounded-full px-4 py-1.5 font-semibold ${d.isPublic ? 'bg-turmeric text-ink' : 'bg-glass text-tea'}`}>{d.isPublic ? 'Shown on the website' : 'Private'}</span>
-        <span className="rounded-full bg-glass px-4 py-1.5 font-semibold">Total given: {rs(d.totalGiven)}</span>
-        <span className="rounded-full bg-glass px-4 py-1.5">{d.donationCount} {d.donationCount === 1 ? 'donation' : 'donations'}</span>
+        <span className={`rounded-full px-4 py-1.5 font-semibold ${d.isPublic ? 'bg-gold text-ink' : 'bg-mist text-navy'}`}>{d.isPublic ? 'Shown on the website' : 'Private'}</span>
+        <span className="rounded-full bg-mist px-4 py-1.5 font-semibold">Total given: {rs(d.totalGiven)}</span>
+        <span className="rounded-full bg-mist px-4 py-1.5">{d.donationCount} {d.donationCount === 1 ? 'donation' : 'donations'}</span>
       </div>
       <DonorPhoto donor={d} onChanged={changed} />
       <DonorForm donor={d} onSaved={changed} />
@@ -325,14 +325,14 @@ function DonorDetail({ id, onChanged, onClose }: { id: number; onChanged: () => 
           ? <DonationRows rows={d.donations} showDonor={false} onEdit={setGiving} onChanged={changed} />
           : <Notice>No donations recorded yet.</Notice>}
         {giving && (
-          <div className="rounded-3xl border-2 border-glass-deep p-5">
+          <div className="rounded-3xl border-2 border-mist-deep p-5">
             <div className="mb-3 flex items-center justify-between"><h4 className="text-lg font-semibold">{giving === 'new' ? 'New donation' : 'Edit donation'}</h4><button className={btn.quiet} onClick={() => setGiving(null)}>Cancel</button></div>
             <DonationForm key={giving === 'new' ? 'new' : giving.id} donation={giving === 'new' ? null : giving} fixedDonor={d} onSaved={() => { setGiving(null); changed(); }} />
           </div>
         )}
       </section>
 
-      <div className="border-t border-glass-deep pt-5">
+      <div className="border-t border-mist-deep pt-5">
         <button className={btn.danger} onClick={remove}>Delete this donor</button>
       </div>
       {dialog}
@@ -362,13 +362,13 @@ function DonorsTab() {
       {data && (data.data.length === 0 ? (
         <Notice>{q ? 'Nobody matches that search.' : 'No donors yet. When someone gives, add them here, then record their donation. Anonymous gifts can be recorded in the Donations tab.'}</Notice>
       ) : (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((d) => (
             <li key={d.id}>
-              <button onClick={() => setOpen(d.id)} className="flex w-full flex-wrap items-center gap-4 px-5 py-4 text-left hover:bg-glass">
+              <button onClick={() => setOpen(d.id)} className="flex w-full flex-wrap items-center gap-4 px-5 py-4 text-left hover:bg-mist">
                 {d.hasPhoto
                   ? <img src={`/api/admin/donors/${d.id}/photo`} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                  : <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-glass" />}
+                  : <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-mist" />}
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-semibold">{d.name}</span>
                   <span className="text-sm text-muted">
@@ -376,7 +376,7 @@ function DonorsTab() {
                   </span>
                 </span>
                 <span className="text-lg font-semibold">{rs(d.totalGiven)}</span>
-                <span className={`rounded-full px-3 py-1 text-sm font-semibold ${d.isPublic ? 'bg-turmeric text-ink' : 'bg-glass text-tea'}`}>{d.isPublic ? 'On website' : 'Private'}</span>
+                <span className={`rounded-full px-3 py-1 text-sm font-semibold ${d.isPublic ? 'bg-gold text-ink' : 'bg-mist text-navy'}`}>{d.isPublic ? 'On website' : 'Private'}</span>
               </button>
             </li>
           ))}
@@ -437,7 +437,7 @@ export function DonationsTab() {
         <Field id="f-from" label="From"><input id="f-from" type="date" value={from} onChange={(e) => filter(() => setFrom(e.target.value))} className={inputCls} /></Field>
         <Field id="f-to" label="To"><input id="f-to" type="date" value={to} onChange={(e) => filter(() => setTo(e.target.value))} className={inputCls} /></Field>
         <label className="flex items-center gap-2 sm:col-span-2 lg:col-span-4">
-          <input type="checkbox" checked={deleted} onChange={(e) => filter(() => setDeleted(e.target.checked))} className="h-5 w-5 accent-tea" />
+          <input type="checkbox" checked={deleted} onChange={(e) => filter(() => setDeleted(e.target.checked))} className="h-5 w-5 accent-navy" />
           Show deleted donations (to bring one back)
         </label>
       </div>
@@ -473,7 +473,7 @@ export default function Donors() {
       <div role="tablist" aria-label="Donors or donations" className="mb-6 flex gap-2">
         {([['donors', 'Donors'], ['donations', 'Donations']] as const).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={`rounded-full px-5 py-2.5 font-semibold ${tab === k ? 'bg-tea text-white' : 'bg-white text-tea hover:bg-glass-deep'}`}>{l}</button>
+            className={`rounded-full px-5 py-2.5 font-semibold ${tab === k ? 'bg-navy text-white' : 'bg-white text-navy hover:bg-mist-deep'}`}>{l}</button>
         ))}
       </div>
       <div role="tabpanel">{tab === 'donors' ? <DonorsTab /> : <DonationsTab />}</div>

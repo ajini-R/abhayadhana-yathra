@@ -27,7 +27,7 @@ export default function Activity() {
       {loading && <Spinner />}
       {error && <Notice kind="error">{error}</Notice>}
       {data && (data.data.length === 0 ? <Notice>Nothing yet.</Notice> : (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((a) => (
             <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
               <span><strong>{a.adminName ?? 'Someone'}</strong> {describe(a.action)}</span>

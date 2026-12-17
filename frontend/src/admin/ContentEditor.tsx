@@ -128,8 +128,8 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
 
   return (
     <>
-      <Link to={`/admin/${kind.route}`} className="mb-4 inline-block font-semibold text-lagoon underline underline-offset-4">Back to {kind.plural.toLowerCase()}</Link>
-      <PageTitle title={heading} action={item && <div className="flex items-center gap-3"><Badge status={status} />{viewUrl && <a href={viewUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-lagoon underline underline-offset-4">View on site <ExternalLink size={16} aria-hidden="true" /></a>}</div>} />
+      <Link to={`/admin/${kind.route}`} className="mb-4 inline-block font-semibold text-sky underline underline-offset-4">Back to {kind.plural.toLowerCase()}</Link>
+      <PageTitle title={heading} action={item && <div className="flex items-center gap-3"><Badge status={status} />{viewUrl && <a href={viewUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-sky underline underline-offset-4">View on site <ExternalLink size={16} aria-hidden="true" /></a>}</div>} />
 
       <div className="space-y-6">
         <Panel>
@@ -148,7 +148,7 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
               {kind.plain.map((f: PlainDef) => (
                 <div key={f.key} className={f.type === 'checkbox' ? 'sm:col-span-2' : ''}>
                   {f.type === 'checkbox' ? (
-                    <label className="flex items-start gap-3"><input type="checkbox" checked={!!plain[f.key]} onChange={(e) => { setPlain({ ...plain, [f.key]: e.target.checked }); touch(); }} className="mt-1.5 h-5 w-5 accent-tea" />{f.label}</label>
+                    <label className="flex items-start gap-3"><input type="checkbox" checked={!!plain[f.key]} onChange={(e) => { setPlain({ ...plain, [f.key]: e.target.checked }); touch(); }} className="mt-1.5 h-5 w-5 accent-navy" />{f.label}</label>
                   ) : (
                     <Field id={`p-${f.key}`} label={f.label} help={f.help}>
                       {f.type === 'project' ? (
@@ -198,9 +198,9 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
                 <li key={g.id}>
                   <MediaThumb m={g} className="w-full" />
                   <div className="mt-2 flex items-center justify-between gap-1">
-                    <button type="button" className="rounded-full p-2 hover:bg-glass disabled:opacity-30" disabled={i === 0} onClick={() => moveGallery(i, -1)} aria-label={`Move ${mediaLabel(g)} earlier`}><ArrowLeft size={18} /></button>
-                    <button type="button" className="font-semibold text-hibiscus underline underline-offset-4" onClick={() => { setGallery(gallery.filter((x) => x.id !== g.id)); touch(); }}>Remove</button>
-                    <button type="button" className="rounded-full p-2 hover:bg-glass disabled:opacity-30" disabled={i === gallery.length - 1} onClick={() => moveGallery(i, 1)} aria-label={`Move ${mediaLabel(g)} later`}><ArrowRight size={18} /></button>
+                    <button type="button" className="rounded-full p-2 hover:bg-mist disabled:opacity-30" disabled={i === 0} onClick={() => moveGallery(i, -1)} aria-label={`Move ${mediaLabel(g)} earlier`}><ArrowLeft size={18} /></button>
+                    <button type="button" className="font-semibold text-heart underline underline-offset-4" onClick={() => { setGallery(gallery.filter((x) => x.id !== g.id)); touch(); }}>Remove</button>
+                    <button type="button" className="rounded-full p-2 hover:bg-mist disabled:opacity-30" disabled={i === gallery.length - 1} onClick={() => moveGallery(i, 1)} aria-label={`Move ${mediaLabel(g)} later`}><ArrowRight size={18} /></button>
                   </div>
                 </li>
               ))}
@@ -210,7 +210,7 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
         </Panel>
 
         {item && (
-          <details className="rounded-3xl border border-glass-deep bg-white p-6">
+          <details className="rounded-3xl border border-mist-deep bg-white p-6">
             <summary className="cursor-pointer text-lg font-semibold">Advanced: web address</summary>
             <div className="mt-4"><Field id="slug" label="Web address ending" help="Lowercase letters, numbers and dashes. Changing it breaks old links to this page.">
               <input id="slug" value={slug} onChange={(e) => { setSlug(e.target.value); touch(); }} className={inputCls} /></Field></div>
@@ -219,13 +219,13 @@ function Editor({ kind, item }: { kind: ContentKind; item: Item | null }) {
 
         {error && <Notice kind="error">{error}</Notice>}
 
-        <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t border-glass-deep bg-glass/95 px-4 py-4 backdrop-blur sm:-mx-8 sm:px-8">
+        <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t border-mist-deep bg-mist/95 px-4 py-4 backdrop-blur sm:-mx-8 sm:px-8">
           {status !== 'published' && <button className={btn.primary} disabled={busy} onClick={publish}>{busy ? 'Working' : 'Publish'}</button>}
           <button className={status === 'published' ? btn.primary : btn.dark} disabled={busy} onClick={saveOnly}>{item ? 'Save changes' : 'Save as draft'}</button>
           {item && status === 'published' && <button className={btn.quiet} disabled={busy} onClick={() => changeStatus('unpublish')}>Move back to draft</button>}
           {item && status === 'archived' && <button className={btn.quiet} disabled={busy} onClick={() => changeStatus('unpublish')}>Restore as draft</button>}
           {item && status !== 'archived' && <button className={btn.quiet} disabled={busy} onClick={() => changeStatus('archive')}>Archive</button>}
-          {dirty && <span className="text-sm font-semibold text-lagoon">You have unsaved changes</span>}
+          {dirty && <span className="text-sm font-semibold text-sky">You have unsaved changes</span>}
         </div>
       </div>
 

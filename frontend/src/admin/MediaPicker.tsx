@@ -21,7 +21,7 @@ export function MediaPicker({ open, onClose, multiple, imagesOnly, selected, onC
   return (
     <Modal open={open} onClose={onClose} title={title} wide>
       <div className="space-y-6">
-        <details className="rounded-3xl"><summary className="cursor-pointer font-semibold text-lagoon underline underline-offset-4">Upload a new photo</summary>
+        <details className="rounded-3xl"><summary className="cursor-pointer font-semibold text-sky underline underline-offset-4">Upload a new photo</summary>
           <div className="mt-3"><UploadForm defaultGallery={false} onDone={(m) => { reload(); toggle(m); }} /></div>
         </details>
         {loading && <Spinner />}
@@ -31,7 +31,7 @@ export function MediaPicker({ open, onClose, multiple, imagesOnly, selected, onC
           {items.map((m) => (
             <li key={m.id}>
               <button type="button" onClick={() => toggle(m)} aria-pressed={isPicked(m)} aria-label={mediaLabel(m)}
-                className={`block w-full rounded-2xl p-1 ${isPicked(m) ? 'bg-turmeric' : 'bg-transparent'}`}>
+                className={`block w-full rounded-2xl p-1 ${isPicked(m) ? 'bg-gold' : 'bg-transparent'}`}>
                 <MediaThumb m={m} className="w-full" />
               </button>
             </li>
@@ -44,7 +44,7 @@ export function MediaPicker({ open, onClose, multiple, imagesOnly, selected, onC
             <button type="button" className={btn.quiet} disabled={page >= data.meta.totalPages} onClick={() => setPage(page + 1)}>Older</button>
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-3 border-t border-glass-deep pt-5">
+        <div className="flex flex-wrap items-center gap-3 border-t border-mist-deep pt-5">
           <button type="button" className={btn.dark} onClick={() => { onChoose(picked); onClose(); }}>{multiple ? `Use ${picked.length} selected` : 'Use this photo'}</button>
           <button type="button" className={btn.quiet} onClick={onClose}>Cancel</button>
         </div>

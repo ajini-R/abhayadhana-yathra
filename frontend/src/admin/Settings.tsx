@@ -52,7 +52,7 @@ function Form({ initial, onSaved }: { initial: SettingsData; onSaved: () => void
           <Field id="ph" label="Phone number (optional)" help="Shown only if you fill it in."><input id="ph" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} /></Field>
           <Field id="person" label="Contact person (optional)" help="The name visitors should ask for, for example Asanka. The AI assistant uses it: “Contact Asanka on WhatsApp…”."><input id="person" value={person} onChange={(e) => setPerson(e.target.value)} className={inputCls} maxLength={60} /></Field>
         </div>
-        {waDigits.length >= 9 && <p className="mt-4"><a className="font-semibold text-lagoon underline underline-offset-4" target="_blank" rel="noreferrer" href={`https://wa.me/${waDigits}`}>Test the WhatsApp link</a></p>}
+        {waDigits.length >= 9 && <p className="mt-4"><a className="font-semibold text-sky underline underline-offset-4" target="_blank" rel="noreferrer" href={`https://wa.me/${waDigits}`}>Test the WhatsApp link</a></p>}
       </Panel>
       <Panel>
         <h2 className="mb-4 text-2xl">Words on the website</h2>
@@ -70,7 +70,7 @@ function Form({ initial, onSaved }: { initial: SettingsData; onSaved: () => void
           It never sees phone numbers of volunteers, donors' private details or money records. Conversations are not saved.
         </p>
         <label className="flex items-start gap-3">
-          <input type="checkbox" checked={aiOn} onChange={(e) => setAiOn(e.target.checked)} className="mt-1 h-5 w-5 accent-tea" />
+          <input type="checkbox" checked={aiOn} onChange={(e) => setAiOn(e.target.checked)} className="mt-1 h-5 w-5 accent-navy" />
           <span><span className="block font-semibold">Show the assistant on the website</span><span className="text-sm text-muted">It also needs a Gemini key on the server. Without one, it stays hidden.</span></span>
         </label>
         <div className="mb-3 mt-6"><LangTabs lang={aiLang} onChange={setAiLang} filled={filledLangs([welcome])} /></div>

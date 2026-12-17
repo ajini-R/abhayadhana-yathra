@@ -11,9 +11,9 @@ export default function TreasurerFinance() {
   useTitle('Finance');
   return (
     <ToastProvider>
-      <div className="bg-glass">
+      <div className="bg-mist">
         <div className="mx-auto max-w-5xl px-5 py-10">
-          <h1 className="no-print font-display text-4xl text-tea">Finance</h1>
+          <h1 className="no-print font-display text-4xl text-navy">Finance</h1>
           <p className="no-print mb-6 mt-2 text-muted">Private pages for the Treasurer and the admin. Nothing here is shown on the public website.</p>
           <FinanceArea base="/finance" signInLink="/volunteer/login" />
         </div>

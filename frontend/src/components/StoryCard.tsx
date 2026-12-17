@@ -6,15 +6,15 @@ import type { Testimonial } from '../lib/types';
 export function StoryCard({ s, showProject = true }: { s: Testimonial; showProject?: boolean }) {
   const { t } = useTranslation();
   return (
-    <figure className="rounded-[2rem] bg-glass p-8">
-      <p className="text-sm font-semibold text-lagoon">{t(`stories.from.${s.authorType}`)}</p>
-      <span className="mt-2 block font-display text-6xl leading-none text-hibiscus" aria-hidden="true">“</span>
+    <figure className="rounded-[2rem] bg-mist p-8">
+      <p className="text-sm font-semibold text-sky">{t(`stories.from.${s.authorType}`)}</p>
+      <span className="mt-2 block font-display text-6xl leading-none text-heart" aria-hidden="true">“</span>
       <blockquote lang={s.language} className="-mt-2 whitespace-pre-line text-lg">{s.message}</blockquote>
       <figcaption className="mt-5 font-semibold">
         {s.displayName}
         {s.displayRelationship && <span className="block font-normal text-muted">{s.displayRelationship}</span>}
         {showProject && s.projectSlug && s.projectTitle && (
-          <Link to={`/projects/${s.projectSlug}`} className="mt-2 block font-normal text-lagoon underline underline-offset-4">
+          <Link to={`/projects/${s.projectSlug}`} className="mt-2 block font-normal text-sky underline underline-offset-4">
             {t('stories.about', { project: s.projectTitle })}
           </Link>
         )}

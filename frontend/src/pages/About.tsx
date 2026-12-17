@@ -13,7 +13,7 @@ export default function About() {
       <PageHeader title={t('about.title')} />
       <div className="mx-auto max-w-3xl px-5 py-14">
         <Markdown>{site?.site.about || t('about.fallback')}</Markdown>
-        <aside className="mt-12 rounded-[2rem] bg-glass p-8">
+        <aside className="mt-12 rounded-[2rem] bg-mist p-8">
           <h2 className="text-2xl">{t('about.honestTitle')}</h2>
           <p className="mt-3 text-muted">{t('about.honest')}</p>
         </aside>

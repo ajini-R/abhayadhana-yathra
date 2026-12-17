@@ -44,7 +44,7 @@ function Form({ item, onSaved, onClose }: { item: ImpactItem | null; onSaved: ()
         <Field id="suffix" label='Add after the number (optional)' help='For example "+" to show "4,200+".'><input id="suffix" maxLength={10} value={suffix} onChange={(e) => setSuffix(e.target.value)} className={inputCls} /></Field>
         <Field id="sort" label="Order" help="Smaller numbers show first."><input id="sort" inputMode="numeric" value={sort} onChange={(e) => setSort(e.target.value)} className={inputCls} /></Field>
       </div>
-      <label className="flex items-start gap-3"><input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-1.5 h-5 w-5 accent-tea" />Show on the home page</label>
+      <label className="flex items-start gap-3"><input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-1.5 h-5 w-5 accent-navy" />Show on the home page</label>
       {error && <Notice kind="error">{error}</Notice>}
       <div className="flex flex-wrap gap-3">
         <button className={btn.primary} disabled={busy} onClick={save}>{busy ? 'Saving' : 'Save'}</button>
@@ -65,12 +65,12 @@ export default function Impact() {
       {loading && <Spinner />}
       {error && <Notice kind="error">{error}</Notice>}
       {data && (data.data.length === 0 ? <Notice>No numbers yet. Add one when you have a number you are proud of and can stand behind.</Notice> : (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((i) => (
             <li key={i.id}>
-              <button onClick={() => setEditing(i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-glass">
-                <span><span className="block text-lg font-semibold text-tea">{i.label.en || i.label.si || i.label.ta}</span>{!i.isVisible && <span className="text-sm text-muted">Hidden from the website</span>}</span>
-                <span className="font-display text-3xl text-tea">{i.value.toLocaleString()}{i.suffix}</span>
+              <button onClick={() => setEditing(i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-mist">
+                <span><span className="block text-lg font-semibold text-navy">{i.label.en || i.label.si || i.label.ta}</span>{!i.isVisible && <span className="text-sm text-muted">Hidden from the website</span>}</span>
+                <span className="font-display text-3xl text-navy">{i.value.toLocaleString()}{i.suffix}</span>
               </button>
             </li>
           ))}

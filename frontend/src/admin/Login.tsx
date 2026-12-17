@@ -20,15 +20,16 @@ export default function Login() {
     try { await login(email, password); } catch (err) { setError(errorText(err)); } finally { setBusy(false); }
   };
   return (
-    <div className="flex min-h-screen items-center justify-center bg-tea px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-navy px-4 py-10">
       <form onSubmit={submit} className="w-full max-w-md rounded-[2rem] bg-white p-8 sm:p-10">
+        <img src="/logo-256.webp" alt="" width={72} height={72} className="mb-5 h-18 w-18" />
         <h1 className="text-3xl">Admin sign in</h1>
         <p className="mb-8 mt-2 text-muted">Abaya Dhana Yathra website</p>
         <div className="space-y-5">
           <Field id="email" label="Email"><input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} /></Field>
           <Field id="password" label="Password"><input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} /></Field>
         </div>
-        {error && <p role="alert" className="mt-5 font-semibold text-hibiscus">{error}</p>}
+        {error && <p role="alert" className="mt-5 font-semibold text-heart">{error}</p>}
         <button type="submit" disabled={busy} className={`${btn.primary} mt-8 w-full`}>{busy ? 'Signing in' : 'Sign in'}</button>
       </form>
     </div>

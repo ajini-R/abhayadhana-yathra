@@ -44,7 +44,7 @@ export function PeriodPicker({ from, to, onChange }: { from: string; to: string;
       <div role="group" aria-label="Quick periods" className="flex flex-wrap gap-2 pb-1">
         {presets.map(([label, f, t]) => (
           <button key={label} type="button" aria-pressed={from === f && to === t} onClick={() => onChange(f, t)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold ${from === f && to === t ? 'bg-tea text-white' : 'bg-white text-tea ring-2 ring-glass-deep hover:bg-glass-deep'}`}>{label}</button>
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${from === f && to === t ? 'bg-navy text-white' : 'bg-white text-navy ring-2 ring-mist-deep hover:bg-mist-deep'}`}>{label}</button>
         ))}
       </div>
     </div>
@@ -65,7 +65,7 @@ export function ProjectFilter({ id, value, onChange, allLabel = 'All' }: { id: s
 
 /** A big number card. `tone` adds a small coloured bar on the left, the text itself stays ink. */
 export function StatCard({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: 'in' | 'out' | 'plain' }) {
-  const bar = tone === 'in' ? 'bg-[#0E7FA0]' : tone === 'out' ? 'bg-[#C8456B]' : 'bg-glass-deep';
+  const bar = tone === 'in' ? 'bg-[#0E7FA0]' : tone === 'out' ? 'bg-[#C8456B]' : 'bg-mist-deep';
   return (
     <div className="relative overflow-hidden rounded-3xl bg-white p-5 pl-7">
       <span aria-hidden="true" className={`absolute inset-y-4 left-3 w-1.5 rounded-full ${bar}`} />
@@ -80,9 +80,9 @@ export function Pager({ page, total, onPage }: { page: number; total: number; on
   if (total <= 1) return null;
   return (
     <div className="mt-8 flex items-center justify-center gap-4">
-      <button className="rounded-full bg-white px-5 py-2.5 font-semibold text-tea ring-2 ring-glass-deep disabled:opacity-50" disabled={page <= 1} onClick={() => onPage(page - 1)}>Previous</button>
+      <button className="rounded-full bg-white px-5 py-2.5 font-semibold text-navy ring-2 ring-mist-deep disabled:opacity-50" disabled={page <= 1} onClick={() => onPage(page - 1)}>Previous</button>
       <span>Page {page} of {total}</span>
-      <button className="rounded-full bg-white px-5 py-2.5 font-semibold text-tea ring-2 ring-glass-deep disabled:opacity-50" disabled={page >= total} onClick={() => onPage(page + 1)}>Next</button>
+      <button className="rounded-full bg-white px-5 py-2.5 font-semibold text-navy ring-2 ring-mist-deep disabled:opacity-50" disabled={page >= total} onClick={() => onPage(page + 1)}>Next</button>
     </div>
   );
 }

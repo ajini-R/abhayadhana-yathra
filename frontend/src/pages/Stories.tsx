@@ -21,7 +21,7 @@ export default function Stories() {
         <div role="group" aria-label={t('stories.title')} className="mb-10 flex flex-wrap gap-2">
           {FILTERS.map((f) => (
             <button key={f} aria-pressed={from === f} onClick={() => setFrom(f)}
-              className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${from === f ? 'bg-tea text-white' : 'bg-glass text-tea hover:bg-glass-deep'}`}>
+              className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${from === f ? 'bg-navy text-white' : 'bg-mist text-navy hover:bg-mist-deep'}`}>
               {t(`stories.from.${f}`)}
             </button>
           ))}

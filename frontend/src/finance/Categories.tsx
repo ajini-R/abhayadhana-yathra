@@ -51,7 +51,7 @@ export default function Categories() {
       {loading && !data && <Spinner />}
       {error && <Notice kind="error">{error}</Notice>}
       {data && (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((c) => <Row key={`${c.id}-${c.name}-${c.isActive}`} c={c} onChanged={reload} />)}
         </ul>
       )}

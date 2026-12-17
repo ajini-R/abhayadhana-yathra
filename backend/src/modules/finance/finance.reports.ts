@@ -258,8 +258,8 @@ financeReportsRouter.get('/reports/report.pdf', async (req, res) => {
 
   const left = 40;
   const width = doc.page.width - 80;
-  doc.font('Helvetica-Bold').fontSize(18).fillColor('#0F3B2F').text('Abaya Dhana Yathra – finance report');
-  doc.moveDown(0.3).font('Helvetica').fontSize(10).fillColor('#10231C')
+  doc.font('Helvetica-Bold').fontSize(18).fillColor('#1B1464').text('Abaya Dhana Yathra – finance report');
+  doc.moveDown(0.3).font('Helvetica').fontSize(10).fillColor('#141533')
     .text(`Period: ${r.from} to ${r.to}`).text(`Showing: ${r.projectName}`).text(`Created: ${new Date().toISOString().slice(0, 10)}`);
   doc.moveDown(0.8);
   doc.font('Helvetica-Bold').fontSize(12).text(`Money in: Rs ${rs(r.totalIn)}    Money out: Rs ${rs(r.totalOut)}    Difference: Rs ${rs(r.net)}`);
@@ -295,7 +295,7 @@ financeReportsRouter.get('/reports/report.pdf', async (req, res) => {
       cell(c, x + 2, y + 3, cols[i]!.w - 4, !!cols[i]!.right, bold);
       x += cols[i]!.w;
     });
-    doc.moveTo(left, y + h).lineTo(left + width, y + h).lineWidth(0.5).strokeColor('#C9DCD2').stroke();
+    doc.moveTo(left, y + h).lineTo(left + width, y + h).lineWidth(0.5).strokeColor('#CDD2EA').stroke();
     doc.x = left;
     doc.y = y + h;
   };
@@ -305,7 +305,7 @@ financeReportsRouter.get('/reports/report.pdf', async (req, res) => {
     row([x.date, TYPE_LABEL[x.type], x.description, x.category ? `${x.project} / ${x.category}` : x.project, rs(x.moneyIn), rs(x.moneyOut)]);
   }
   row(['', '', 'TOTAL', '', rs(r.totalIn), rs(r.totalOut)], true);
-  doc.moveDown(1).font('Helvetica').fontSize(8).fillColor('#5B6B64')
+  doc.moveDown(1).font('Helvetica').fontSize(8).fillColor('#4E5272')
     .text('Private report for the admin and the Treasurer. Deleted records are not included. The website itself never takes payments.', left);
   doc.end();
   await done;

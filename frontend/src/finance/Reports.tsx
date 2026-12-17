@@ -44,10 +44,10 @@ export default function Reports() {
           {r.rows.length === 0 ? <p className="mt-4 text-muted">No records in this period.</p> : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[40rem] text-left text-sm">
-                <thead><tr className="border-b-2 border-glass-deep"><th className="py-2">Date</th><th className="py-2">Type</th><th className="py-2">Description</th><th className="py-2">Project / category</th><th className="py-2 text-right">In</th><th className="py-2 text-right">Out</th></tr></thead>
+                <thead><tr className="border-b-2 border-mist-deep"><th className="py-2">Date</th><th className="py-2">Type</th><th className="py-2">Description</th><th className="py-2">Project / category</th><th className="py-2 text-right">In</th><th className="py-2 text-right">Out</th></tr></thead>
                 <tbody>
                   {r.rows.map((x, i) => (
-                    <tr key={i} className="border-b border-glass">
+                    <tr key={i} className="border-b border-mist">
                       <td className="py-1.5 whitespace-nowrap">{x.date}</td><td className="py-1.5">{TYPE[x.type]}</td><td className="py-1.5">{x.description}</td>
                       <td className="py-1.5">{x.project}{x.category ? ` / ${x.category}` : ''}</td>
                       <td className="py-1.5 text-right whitespace-nowrap">{x.moneyIn ? rs(x.moneyIn) : ''}</td><td className="py-1.5 text-right whitespace-nowrap">{x.moneyOut ? rs(x.moneyOut) : ''}</td>
