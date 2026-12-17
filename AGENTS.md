@@ -53,7 +53,8 @@ cd frontend && npm run typecheck && npm run build
 
 ## UI/UX rules (see `.claude/skills/abhaya-ui-ux/SKILL.md` for detail)
 - Signature shapes: the **arch** (doorway) image frame and the **journey line** for plans.
-- Palette: Tea `#0F3B2F`, Sea-glass `#EDF4F0`, Turmeric `#F4B01E` (the one action colour), Lagoon `#1F7A8C` (links, focus), Ink `#10231C`, Hibiscus `#C8456B` (rarely).
+- Logo: `frontend/public/logo-256.webp` (circle logo) in the header, admin sidebar and admin login. Browser tab icons (`favicon.ico`, `favicon-16/32.png`, `apple-touch-icon.png`, `icon-192/512.png`) use a simplified heart-and-hands version, because the Sinhala text in the logo is unreadable below about 40 px.
+- Palette (taken from the logo): Navy `#1B1464` (main, headings, dark bands), Mist `#F1F3FA` and Mist-deep `#DFE3F3` (pale sections, borders), Gold `#F29F1D` (the one action colour; only as a background behind navy or ink text, never as text on white), Sky `#2B4AB8` (links, focus), Ink `#141533`, Muted `#4E5272`, Heart `#C8262E` (rarely: quote marks, errors). Tailwind classes: `bg-navy`, `text-sky`, `bg-gold` and so on.
 - Fonts: Young Serif for headings, Atkinson Hyperlegible Next for body, Noto Sans/Serif Sinhala and Tamil.
 - Avoid: cream + terracotta, dark + neon, identical card grids with grey shadows, all-caps labels, one-word headline accents, scattered motion.
 - One page-load animation only. Everything else moves only in response to the user.

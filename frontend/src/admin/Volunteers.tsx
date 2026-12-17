@@ -43,8 +43,8 @@ function Detail({ v, onChanged, onClose }: { v: VolunteerItem; onChanged: () => 
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-5">
         {v.hasPhoto
-          ? <img src={`/api/admin/volunteers/${v.id}/photo`} alt={`Photo of ${v.name}`} className="h-32 w-32 rounded-full object-cover ring-4 ring-glass-deep" />
-          : <span className="flex h-32 w-32 items-center justify-center rounded-full bg-glass text-muted">No photo</span>}
+          ? <img src={`/api/admin/volunteers/${v.id}/photo`} alt={`Photo of ${v.name}`} className="h-32 w-32 rounded-full object-cover ring-4 ring-mist-deep" />
+          : <span className="flex h-32 w-32 items-center justify-center rounded-full bg-mist text-muted">No photo</span>}
         <p className="max-w-md">
           {v.photoConsent
             ? <><strong>They allowed</strong> their photo and name to be shown on the pages of projects they help with.</>
@@ -55,19 +55,19 @@ function Detail({ v, onChanged, onClose }: { v: VolunteerItem; onChanged: () => 
       <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
         <div><dt className="text-sm text-muted">Status</dt><dd><Badge status={v.status} /></dd></div>
         <div><dt className="text-sm text-muted">Applied</dt><dd className="font-semibold">{new Date(v.createdAt).toLocaleString()}</dd></div>
-        <div><dt className="text-sm text-muted">Email</dt><dd className="font-semibold"><a className="text-lagoon underline" href={`mailto:${v.email}`}>{v.email}</a></dd></div>
-        <div><dt className="text-sm text-muted">Phone</dt><dd className="font-semibold"><a className="text-lagoon underline" href={`tel:${v.phone}`}>{v.phone}</a></dd></div>
+        <div><dt className="text-sm text-muted">Email</dt><dd className="font-semibold"><a className="text-sky underline" href={`mailto:${v.email}`}>{v.email}</a></dd></div>
+        <div><dt className="text-sm text-muted">Phone</dt><dd className="font-semibold"><a className="text-sky underline" href={`tel:${v.phone}`}>{v.phone}</a></dd></div>
         <div><dt className="text-sm text-muted">Town or city</dt><dd className="font-semibold">{v.city}</dd></div>
         <div><dt className="text-sm text-muted">Usually free</dt><dd className="font-semibold">{v.availability || 'Not given'}</dd></div>
         <div className="sm:col-span-2"><dt className="text-sm text-muted">Skills</dt><dd className="font-semibold">{v.skills || 'Not given'}</dd></div>
       </dl>
       <div>
         <p className="text-sm text-muted">Why they want to help</p>
-        <blockquote lang={v.language} className="mt-1 whitespace-pre-line rounded-2xl bg-glass p-5 text-lg">{v.motivation}</blockquote>
+        <blockquote lang={v.language} className="mt-1 whitespace-pre-line rounded-2xl bg-mist p-5 text-lg">{v.motivation}</blockquote>
       </div>
 
       {v.status === 'approved' && (
-        <div className="space-y-3 rounded-2xl border border-glass-deep p-5">
+        <div className="space-y-3 rounded-2xl border border-mist-deep p-5">
           <Field id="pos" label="Position in the organisation" help="Only one person can be Chairman, Secretary or Treasurer at a time.">
             <select id="pos" value={position} onChange={(e) => setPosition(e.target.value as VolunteerPosition)} className={inputCls}>
               {Object.entries(POSITION_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
@@ -119,7 +119,7 @@ export default function Volunteers() {
         <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
           {tabs.map(([v, l]) => (
             <button key={v} aria-pressed={status === v} onClick={() => { setStatus(v); setPage(1); }}
-              className={`rounded-full px-5 py-2.5 font-semibold ${status === v ? 'bg-tea text-white' : 'bg-white text-tea hover:bg-glass-deep'}`}>{l}</button>
+              className={`rounded-full px-5 py-2.5 font-semibold ${status === v ? 'bg-navy text-white' : 'bg-white text-navy hover:bg-mist-deep'}`}>{l}</button>
           ))}
         </div>
         <label className="block"><span className="sr-only">Search volunteers</span>
@@ -129,13 +129,13 @@ export default function Volunteers() {
       {loading && <Spinner />}
       {error && <Notice kind="error">{error}</Notice>}
       {data && (data.data.length === 0 ? <Notice>{empty[status]}</Notice> : (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((v) => (
             <li key={v.id}>
-              <button onClick={() => setOpen(v)} className="flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 text-left hover:bg-glass">
+              <button onClick={() => setOpen(v)} className="flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 text-left hover:bg-mist">
                 {v.hasPhoto
                   ? <img src={`/api/admin/volunteers/${v.id}/photo`} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                  : <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-glass" />}
+                  : <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-mist" />}
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-semibold">{v.name}</span>
                   <span className="text-sm text-muted">

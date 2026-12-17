@@ -19,7 +19,7 @@ export default function NewsDetail() {
   const date = a.publishedAt ? new Date(a.publishedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
   return (
     <article className="mx-auto max-w-3xl px-5 py-12">
-      <Link to="/news" className="font-semibold text-lagoon underline underline-offset-4">{t('news.back')}</Link>
+      <Link to="/news" className="font-semibold text-sky underline underline-offset-4">{t('news.back')}</Link>
       {date && <p className="mt-6 text-muted">{date}</p>}
       <h1 className="mt-2 text-4xl sm:text-5xl">{a.title}</h1>
       <Photo media={a.cover} size="large" className="mt-8 w-full" />

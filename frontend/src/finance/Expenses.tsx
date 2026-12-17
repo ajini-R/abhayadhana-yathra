@@ -106,10 +106,10 @@ function Receipt({ expense, onChanged }: { expense: Expense; onChanged: () => vo
     catch (e) { setError(errorText(e)); } finally { setBusy(false); }
   };
   return (
-    <div className="mt-6 space-y-3 border-t border-glass-deep pt-5">
+    <div className="mt-6 space-y-3 border-t border-mist-deep pt-5">
       <h3 className="text-lg font-semibold">Receipt</h3>
       {expense.hasReceipt
-        ? <a href={`/api/finance/expenses/${expense.id}/receipt?v=${v}`} target="_blank" rel="noreferrer"><img src={`/api/finance/expenses/${expense.id}/receipt?v=${v}`} alt={`Receipt for ${expense.description}`} className="max-h-72 rounded-xl ring-1 ring-glass-deep" /></a>
+        ? <a href={`/api/finance/expenses/${expense.id}/receipt?v=${v}`} target="_blank" rel="noreferrer"><img src={`/api/finance/expenses/${expense.id}/receipt?v=${v}`} alt={`Receipt for ${expense.description}`} className="max-h-72 rounded-xl ring-1 ring-mist-deep" /></a>
         : <p className="text-muted">No receipt yet.</p>}
       <div className="flex flex-wrap gap-2">
         <label className={`${btn.quiet} cursor-pointer`}>
@@ -173,13 +173,13 @@ export default function Expenses() {
         <Field id="e-project" label="Project"><ProjectFilter id="e-project" value={project} onChange={(v) => filter(() => setProject(v))} /></Field>
         <Field id="e-from" label="From"><input id="e-from" type="date" value={from} onChange={(e) => filter(() => setFrom(e.target.value))} className={inputCls} /></Field>
         <Field id="e-to" label="To"><input id="e-to" type="date" value={to} onChange={(e) => filter(() => setTo(e.target.value))} className={inputCls} /></Field>
-        <label className="flex items-center gap-2 sm:col-span-2"><input type="checkbox" checked={missing} onChange={(e) => filter(() => setMissing(e.target.checked))} className="h-5 w-5 accent-tea" /> Only expenses without a receipt</label>
-        <label className="flex items-center gap-2 sm:col-span-2"><input type="checkbox" checked={deleted} onChange={(e) => filter(() => setDeleted(e.target.checked))} className="h-5 w-5 accent-tea" /> Show deleted expenses (to bring one back)</label>
+        <label className="flex items-center gap-2 sm:col-span-2"><input type="checkbox" checked={missing} onChange={(e) => filter(() => setMissing(e.target.checked))} className="h-5 w-5 accent-navy" /> Only expenses without a receipt</label>
+        <label className="flex items-center gap-2 sm:col-span-2"><input type="checkbox" checked={deleted} onChange={(e) => filter(() => setDeleted(e.target.checked))} className="h-5 w-5 accent-navy" /> Show deleted expenses (to bring one back)</label>
       </div>
       {loading && !data && <Spinner />}
       {error && <Notice kind="error">{error}</Notice>}
       {data && (data.data.length === 0 ? <Notice>{deleted ? 'No deleted expenses.' : 'No expenses match. Use “Record an expense” after paying for something.'}</Notice> : (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((x) => (
             <li key={x.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4">
               <span className="w-32 shrink-0 text-xl font-semibold">{rs(x.amount)}</span>
@@ -190,7 +190,7 @@ export default function Expenses() {
                   {x.recordedBy ? ` · recorded by ${x.recordedBy}` : ''}
                 </span>
               </span>
-              {!x.hasReceipt && !deleted && <span className="rounded-full bg-glass px-3 py-1 text-sm">No receipt</span>}
+              {!x.hasReceipt && !deleted && <span className="rounded-full bg-mist px-3 py-1 text-sm">No receipt</span>}
               {deleted
                 ? <button className={btn.quiet} onClick={() => restore(x)}>Bring back</button>
                 : <span className="flex gap-2">

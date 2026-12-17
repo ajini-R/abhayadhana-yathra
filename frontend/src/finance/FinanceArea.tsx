@@ -20,7 +20,7 @@ import type { FinanceRole } from './types';
 export default function FinanceArea({ base, signInLink }: { base: string; signInLink: string }) {
   const me = useFinanceData<{ data: { name: string; role: FinanceRole } }>('/me');
   if (me.loading && !me.data) return <Spinner />;
-  if (me.status === 401) return <Notice>Please <a className="font-semibold text-lagoon underline" href={signInLink}>sign in</a> first.</Notice>;
+  if (me.status === 401) return <Notice>Please <a className="font-semibold text-sky underline" href={signInLink}>sign in</a> first.</Notice>;
   if (me.status === 403) return <Notice>Only the admin and the Treasurer can open the finance pages.</Notice>;
   if (me.error || !me.data) return <Notice kind="error">{me.error || 'Could not load the finance pages.'}</Notice>;
   const role = me.data.data.role;
@@ -35,7 +35,7 @@ export default function FinanceArea({ base, signInLink }: { base: string; signIn
       <nav aria-label="Finance" className="no-print mb-8 flex flex-wrap gap-2">
         {tabs.map(([to, label]) => (
           <NavLink key={to} to={to ? `${base}/${to}` : base} end={to === ''}
-            className={({ isActive }) => `rounded-full px-5 py-2.5 font-semibold ${isActive ? 'bg-tea text-white' : 'bg-white text-tea hover:bg-glass-deep'}`}>
+            className={({ isActive }) => `rounded-full px-5 py-2.5 font-semibold ${isActive ? 'bg-navy text-white' : 'bg-white text-navy hover:bg-mist-deep'}`}>
             {label}
           </NavLink>
         ))}

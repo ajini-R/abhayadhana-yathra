@@ -96,7 +96,7 @@ export default function VolunteerProfile() {
     setSignedOut(true);
   };
 
-  const input = 'mt-1.5 w-full rounded-xl border-2 border-glass-deep bg-white px-4 py-3 focus:border-lagoon';
+  const input = 'mt-1.5 w-full rounded-xl border-2 border-mist-deep bg-white px-4 py-3 focus:border-sky';
   const field = (k: keyof Editable, label: string, opts: { type?: string; rows?: number; max: number }) => (
     <div>
       <label htmlFor={`me-${k}`} className="font-semibold">{label}</label>
@@ -110,14 +110,14 @@ export default function VolunteerProfile() {
     <>
       <PageHeader title={t('volunteer.me.hello', { name: me.name.split(' ')[0] })} />
       <div className="mx-auto max-w-2xl px-5 py-12">
-        <p className="rounded-[2rem] bg-glass p-6 text-lg">
+        <p className="rounded-[2rem] bg-mist p-6 text-lg">
           {t('volunteer.me.position')}: <strong>{t(`volunteer.me.positions.${me.position}`)}</strong>
         </p>
         {/* Step 9: the Treasurer keeps the organisation's money records. The server checks the position again. */}
         {me.position === 'treasurer' && (
-          <p className="mt-4 rounded-[2rem] bg-tea p-6 text-white on-dark">
+          <p className="mt-4 rounded-[2rem] bg-navy p-6 text-white on-dark">
             {t('volunteer.me.financeText')}{' '}
-            <Link to="/finance" className="font-semibold text-turmeric underline underline-offset-4">{t('volunteer.me.financeLink')}</Link>
+            <Link to="/finance" className="font-semibold text-gold underline underline-offset-4">{t('volunteer.me.financeLink')}</Link>
           </p>
         )}
 
@@ -126,18 +126,18 @@ export default function VolunteerProfile() {
         <section aria-labelledby="photo-h" className="mt-10 space-y-4">
           <h2 id="photo-h" className="text-2xl">{t('volunteer.me.photo')}</h2>
           <div className="flex flex-wrap items-center gap-5">
-            {me.hasPhoto && <img src={`/api/volunteer/me/photo?v=${photoVersion}`} alt={me.name} className="h-28 w-28 rounded-full object-cover ring-4 ring-glass-deep" />}
-            <label className="cursor-pointer rounded-full bg-tea px-6 py-3 font-semibold text-white hover:bg-tea-soft has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-lagoon">
+            {me.hasPhoto && <img src={`/api/volunteer/me/photo?v=${photoVersion}`} alt={me.name} className="h-28 w-28 rounded-full object-cover ring-4 ring-mist-deep" />}
+            <label className="cursor-pointer rounded-full bg-navy px-6 py-3 font-semibold text-white hover:bg-navy-soft has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-sky">
               {busy ? t('volunteer.me.uploading') : t('volunteer.me.changePhoto')}
               <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy} onChange={(e) => { void changePhoto(e.target.files?.[0]); e.target.value = ''; }} />
             </label>
           </div>
           <label className="flex items-start gap-3">
-            <input type="checkbox" className="mt-1.5 h-5 w-5 shrink-0 accent-tea" checked={me.photoConsent} disabled={!me.hasPhoto}
+            <input type="checkbox" className="mt-1.5 h-5 w-5 shrink-0 accent-navy" checked={me.photoConsent} disabled={!me.hasPhoto}
               onChange={(e) => { void changeConsent(e.target.checked); }} />
             <span>{t('volunteer.photoConsent')}<span className="block text-sm text-muted">{t('volunteer.photoConsentHelp')}</span></span>
           </label>
-          {photoStatus && <p role={photoStatus.kind === 'error' ? 'alert' : 'status'} className={`font-semibold ${photoStatus.kind === 'error' ? 'text-hibiscus' : 'text-tea'}`}>{photoStatus.text}</p>}
+          {photoStatus && <p role={photoStatus.kind === 'error' ? 'alert' : 'status'} className={`font-semibold ${photoStatus.kind === 'error' ? 'text-heart' : 'text-navy'}`}>{photoStatus.text}</p>}
         </section>
 
         <form onSubmit={save} className="mt-10 space-y-6">
@@ -151,12 +151,12 @@ export default function VolunteerProfile() {
           {field('skills', t('volunteer.skills'), { max: 500 })}
           {field('availability', t('volunteer.availability'), { max: 300 })}
           {field('motivation', t('volunteer.motivation'), { rows: 4, max: 1000 })}
-          {status && <p role={status.kind === 'error' ? 'alert' : 'status'} className={`font-semibold ${status.kind === 'error' ? 'text-hibiscus' : 'text-tea'}`}>{status.text}</p>}
+          {status && <p role={status.kind === 'error' ? 'alert' : 'status'} className={`font-semibold ${status.kind === 'error' ? 'text-heart' : 'text-navy'}`}>{status.text}</p>}
           <div className="flex flex-wrap gap-3">
-            <button type="submit" disabled={busy} className="rounded-full bg-turmeric px-8 py-4 font-semibold text-ink transition-colors hover:bg-turmeric-deep disabled:opacity-60">
+            <button type="submit" disabled={busy} className="rounded-full bg-gold px-8 py-4 font-semibold text-ink transition-colors hover:bg-gold-deep disabled:opacity-60">
               {busy ? t('volunteer.me.saving') : t('volunteer.me.save')}
             </button>
-            <button type="button" onClick={signOut} className="rounded-full bg-white px-6 py-4 font-semibold text-tea ring-2 ring-glass-deep hover:bg-glass-deep">
+            <button type="button" onClick={signOut} className="rounded-full bg-white px-6 py-4 font-semibold text-navy ring-2 ring-mist-deep hover:bg-mist-deep">
               {t('volunteer.me.signOut')}
             </button>
           </div>

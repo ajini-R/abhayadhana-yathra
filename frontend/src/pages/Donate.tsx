@@ -25,24 +25,24 @@ export default function Donate() {
           {ways.map((w, i) => {
             const Icon = ICONS[i] ?? HandHeart;
             return (
-              <li key={w.title} className="rounded-[2rem] bg-glass p-8">
-                <Icon className="text-lagoon" size={32} aria-hidden="true" />
+              <li key={w.title} className="rounded-[2rem] bg-mist p-8">
+                <Icon className="text-sky" size={32} aria-hidden="true" />
                 <h3 className="mt-4 text-2xl">{w.title}</h3>
                 <p className="mt-2 text-muted">{w.text}</p>
-                {i === 1 && <Link to="/volunteer" className="mt-4 inline-block font-semibold text-lagoon underline underline-offset-4">{t('volunteer.title')}</Link>}
+                {i === 1 && <Link to="/volunteer" className="mt-4 inline-block font-semibold text-sky underline underline-offset-4">{t('volunteer.title')}</Link>}
               </li>
             );
           })}
         </ul>
-        <section className="on-dark mt-14 rounded-[2.5rem] bg-tea p-8 text-white sm:p-14" aria-labelledby="talk-h">
+        <section className="on-dark mt-14 rounded-[2.5rem] bg-navy p-8 text-white sm:p-14" aria-labelledby="talk-h">
           <h2 id="talk-h" className="text-3xl">{t('donate.contactTitle')}</h2>
           <div className="mt-6">
             {hasContact ? <ContactButtons variant="dark" /> : (
-              <p className="max-w-xl text-white/85">{t('donate.noContact')} <Link to="/feedback" className="font-semibold text-turmeric underline underline-offset-4">{t('nav.feedback')}</Link></p>
+              <p className="max-w-xl text-white/85">{t('donate.noContact')} <Link to="/feedback" className="font-semibold text-gold underline underline-offset-4">{t('nav.feedback')}</Link></p>
             )}
           </div>
           <p className="mt-6 text-sm text-white/70">{t('donate.safe')}</p>
-          <Link to="/donors" className="mt-4 inline-block font-semibold text-turmeric underline underline-offset-4">{t('donors.seeAll')}</Link>
+          <Link to="/donors" className="mt-4 inline-block font-semibold text-gold underline underline-offset-4">{t('donors.seeAll')}</Link>
         </section>
       </div>
     </>

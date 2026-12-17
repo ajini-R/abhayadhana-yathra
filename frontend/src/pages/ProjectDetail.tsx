@@ -47,8 +47,8 @@ export default function ProjectDetail() {
 
   return (
     <article className="mx-auto max-w-3xl px-5 py-12">
-      <Link to="/projects" className="font-semibold text-lagoon underline underline-offset-4">{t('common.back')}</Link>
-      <p className="mt-6 font-semibold text-lagoon">{t(`plans.status.${p.progressStatus}`)}{when && ` · ${when}`}</p>
+      <Link to="/projects" className="font-semibold text-sky underline underline-offset-4">{t('common.back')}</Link>
+      <p className="mt-6 font-semibold text-sky">{t(`plans.status.${p.progressStatus}`)}{when && ` · ${when}`}</p>
       <h1 className="mt-2 text-4xl sm:text-5xl">{p.title}</h1>
       {p.summary && <p className="mt-4 text-xl text-muted">{p.summary}</p>}
 
@@ -56,8 +56,8 @@ export default function ProjectDetail() {
         <div className="mt-6">
           <div className="flex justify-between text-sm font-semibold"><span>{t('project.progressLabel')}</span><span>{t('project.progress', { percent: p.progressPercent })}</span></div>
           <div role="progressbar" aria-label={t('project.progressLabel')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.progressPercent}
-            className="mt-2 h-3 overflow-hidden rounded-full bg-glass-deep">
-            <div className="h-full rounded-full bg-lagoon" style={{ width: `${p.progressPercent}%` }} />
+            className="mt-2 h-3 overflow-hidden rounded-full bg-mist-deep">
+            <div className="h-full rounded-full bg-sky" style={{ width: `${p.progressPercent}%` }} />
           </div>
         </div>
       )}
@@ -72,13 +72,13 @@ export default function ProjectDetail() {
             {tm.volunteersNeeded ? t('project.volunteers', { joined: tm.joinedCount, needed: tm.volunteersNeeded })
               : tm.joinedCount > 0 ? t('project.volunteersJoined', { count: tm.joinedCount }) : ''}
           </p>
-          {tm.joinedCount === 0 ? <p className="mt-4 rounded-[2rem] bg-glass p-6">{t('project.teamEmpty')}</p> : (
+          {tm.joinedCount === 0 ? <p className="mt-4 rounded-[2rem] bg-mist p-6">{t('project.teamEmpty')}</p> : (
             <>
               {tm.members.length > 0 && (
                 <ul className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3">
                   {tm.members.map((m) => (
                     <li key={m.id} className="text-center">
-                      <img src={m.photoUrl} alt={m.name} loading="lazy" className="mx-auto h-28 w-28 rounded-full object-cover ring-4 ring-glass-deep" />
+                      <img src={m.photoUrl} alt={m.name} loading="lazy" className="mx-auto h-28 w-28 rounded-full object-cover ring-4 ring-mist-deep" />
                       <p className="mt-3 font-semibold">{m.name}</p>
                       <p className="text-sm text-muted">{t(`project.roles.${m.role}`)}</p>
                     </li>
@@ -98,16 +98,16 @@ export default function ProjectDetail() {
             {stories.data.data.map((s) => <StoryCard key={s.id} s={s} showProject={false} />)}
           </div>
         )}
-        <Link to={`/feedback?project=${p.slug}`} className="mt-5 inline-block font-semibold text-lagoon underline underline-offset-4">{t('project.shareStory')}</Link>
+        <Link to={`/feedback?project=${p.slug}`} className="mt-5 inline-block font-semibold text-sky underline underline-offset-4">{t('project.shareStory')}</Link>
       </section>
 
       {p.progressStatus !== 'completed' && (
-        <section className="mt-10 rounded-[2rem] bg-glass p-6 sm:p-8" aria-labelledby="join-h">
+        <section className="mt-10 rounded-[2rem] bg-mist p-6 sm:p-8" aria-labelledby="join-h">
           <h2 id="join-h" className="text-2xl">{t('project.joinTitle')}</h2>
           <p className="mt-2 text-muted">{t('project.joinText')}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/volunteer" className="rounded-full bg-turmeric px-6 py-3 font-semibold text-ink hover:bg-turmeric-deep">{t('project.joinApply')}</Link>
-            <Link to="/volunteer/me" className="rounded-full bg-white px-6 py-3 font-semibold text-tea ring-2 ring-glass-deep hover:bg-glass-deep">{t('project.joinSignIn')}</Link>
+            <Link to="/volunteer" className="rounded-full bg-gold px-6 py-3 font-semibold text-ink hover:bg-gold-deep">{t('project.joinApply')}</Link>
+            <Link to="/volunteer/me" className="rounded-full bg-white px-6 py-3 font-semibold text-navy ring-2 ring-mist-deep hover:bg-mist-deep">{t('project.joinSignIn')}</Link>
           </div>
         </section>
       )}
@@ -115,11 +115,11 @@ export default function ProjectDetail() {
       {ups.length > 0 && (
         <section className="mt-14" aria-labelledby="updates-h">
           <h2 id="updates-h" className="text-3xl">{t('project.updatesTitle')}</h2>
-          <ul className="mt-5 divide-y divide-glass-deep">
+          <ul className="mt-5 divide-y divide-mist-deep">
             {ups.map((u) => (
               <li key={u.id} className="py-5">
                 <p className="text-sm text-muted">{new Date(u.publishedAt).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                <Link to={`/news/${u.slug}`} className="mt-1 block text-xl font-semibold text-tea underline-offset-4 hover:text-lagoon hover:underline">{u.title}</Link>
+                <Link to={`/news/${u.slug}`} className="mt-1 block text-xl font-semibold text-navy underline-offset-4 hover:text-sky hover:underline">{u.title}</Link>
                 {u.excerpt && <p className="mt-1 text-muted">{u.excerpt}</p>}
               </li>
             ))}

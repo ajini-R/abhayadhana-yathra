@@ -12,9 +12,9 @@ Make a visitor feel the work is real and that one small act matters, then make c
 
 ## Look
 - Arch frames for photos, a dashed journey line for plans. Do not add other signature shapes.
-- Turmeric is only for the main action on a screen. Lagoon for links and focus rings. Hibiscus only on testimonial quote marks.
+- Colours come from the logo. Gold (`bg-gold`, navy or ink text on it) is only for the main action on a screen. Sky for links and focus rings. Heart red only on testimonial quote marks and errors.
 - Big, calm type; line length under 70 characters; Sinhala and Tamil get more line height.
-- Generous space. Sections alternate paper and sea-glass; one dark Tea band for the closing call.
+- Generous space. Sections alternate paper and mist; one dark navy band for the closing call. The header has a thin gold line under it.
 
 ## Words
 - Plain verbs, sentence case, active voice. A button says what happens: "Send message", "Publish", "Save changes".

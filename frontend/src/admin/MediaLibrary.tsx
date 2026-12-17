@@ -42,8 +42,8 @@ function EditMedia({ m, onClose, onSaved }: { m: AdminMedia; onClose: () => void
         <input id="m-alt" lang={lang} value={alt[lang] ?? ''} maxLength={300} onChange={(e) => setAlt({ ...alt, [lang]: e.target.value })} className={inputCls} />
       </Field>
       <Field id="m-cap" label="Caption"><input id="m-cap" lang={lang} value={cap[lang] ?? ''} maxLength={500} onChange={(e) => setCap({ ...cap, [lang]: e.target.value })} className={inputCls} /></Field>
-      <label className="flex items-start gap-3"><input type="checkbox" checked={gallery} onChange={(e) => setGallery(e.target.checked)} className="mt-1.5 h-5 w-5 accent-tea" />Show in the public gallery</label>
-      {error && <p role="alert" className="font-semibold text-hibiscus">{error}</p>}
+      <label className="flex items-start gap-3"><input type="checkbox" checked={gallery} onChange={(e) => setGallery(e.target.checked)} className="mt-1.5 h-5 w-5 accent-navy" />Show in the public gallery</label>
+      {error && <p role="alert" className="font-semibold text-heart">{error}</p>}
       <div className="flex flex-wrap gap-3">
         <button className={btn.primary} onClick={save} disabled={busy}>{busy ? 'Saving' : 'Save changes'}</button>
         <button className={btn.danger} onClick={remove}>Delete</button>
@@ -71,7 +71,7 @@ export default function MediaLibrary() {
                 <button onClick={() => setEditing(m)} className="block w-full text-left" aria-label={`Edit ${mediaLabel(m)}`}>
                   <MediaThumb m={m} className="w-full" />
                   <span className="mt-2 block truncate text-sm text-muted">{mediaLabel(m)}</span>
-                  {!m.inGallery && <span className="text-sm font-semibold text-lagoon">Not in gallery</span>}
+                  {!m.inGallery && <span className="text-sm font-semibold text-sky">Not in gallery</span>}
                 </button>
               </li>
             ))}

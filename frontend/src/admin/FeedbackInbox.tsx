@@ -68,16 +68,16 @@ function Detail({ f, onChanged, onClose }: { f: FeedbackItem; onChanged: () => v
   return (
     <div className="space-y-5">
       <p className="text-muted">{TYPE_HELP[f.type]}</p>
-      <blockquote lang={f.language} className="whitespace-pre-line rounded-2xl bg-glass p-5 text-lg">{f.message}</blockquote>
+      <blockquote lang={f.language} className="whitespace-pre-line rounded-2xl bg-mist p-5 text-lg">{f.message}</blockquote>
       <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
         <div><dt className="text-sm text-muted">From</dt><dd className="font-semibold">{f.name || 'No name given'}</dd></div>
         <div><dt className="text-sm text-muted">Received</dt><dd className="font-semibold">{new Date(f.createdAt).toLocaleString()}</dd></div>
-        <div><dt className="text-sm text-muted">Email</dt><dd className="font-semibold">{f.email ? <a className="text-lagoon underline" href={`mailto:${f.email}`}>{f.email}</a> : 'None'}</dd></div>
-        <div><dt className="text-sm text-muted">Phone</dt><dd className="font-semibold">{f.phone ? <a className="text-lagoon underline" href={`tel:${f.phone}`}>{f.phone}</a> : 'None'}</dd></div>
+        <div><dt className="text-sm text-muted">Email</dt><dd className="font-semibold">{f.email ? <a className="text-sky underline" href={`mailto:${f.email}`}>{f.email}</a> : 'None'}</dd></div>
+        <div><dt className="text-sm text-muted">Phone</dt><dd className="font-semibold">{f.phone ? <a className="text-sky underline" href={`tel:${f.phone}`}>{f.phone}</a> : 'None'}</dd></div>
         <div className="sm:col-span-2"><dt className="text-sm text-muted">Wants a reply?</dt><dd className="font-semibold">{f.wantsReply ? (f.email ? 'Yes, please reply by email' : 'Yes, but they gave no email') : 'No'}</dd></div>
       </dl>
 
-      <div className="grid gap-4 rounded-2xl border border-glass-deep p-5 sm:grid-cols-2">
+      <div className="grid gap-4 rounded-2xl border border-mist-deep p-5 sm:grid-cols-2">
         <Field id="fb-author" label="Who wrote it?" help="They chose this on the form. Change it if it is wrong.">
           <select id="fb-author" value={author} onChange={(e) => setAuthor(e.target.value as Author)} className={inputCls}>
             {Object.entries(AUTHOR_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
@@ -89,7 +89,7 @@ function Detail({ f, onChanged, onClose }: { f: FeedbackItem; onChanged: () => v
       </div>
 
       {f.type === 'testimonial' && (
-        <div className="space-y-4 rounded-2xl border border-glass-deep p-5">
+        <div className="space-y-4 rounded-2xl border border-mist-deep p-5">
           <p className="font-semibold">{f.publicationConsent ? 'They allowed you to publish their words.' : 'They did NOT give permission to publish. Keep this private.'}</p>
           {canPublish && (
             <>
@@ -134,7 +134,7 @@ export default function FeedbackInbox() {
   const { data, loading, error, reload } = useAdminData<{ data: FeedbackItem[]; meta: Meta }>(
     `/feedback?limit=15&page=${page}${type ? `&type=${type}` : ''}${status ? `&status=${status}` : ''}${author ? `&author=${author}` : ''}${q.trim() ? `&q=${encodeURIComponent(q.trim())}` : ''}`);
   const chip = (cur: string, set: (v: string) => void, v: string, label: string) => (
-    <button key={v} aria-pressed={cur === v} onClick={() => { set(v); setPage(1); }} className={`rounded-full px-5 py-2.5 font-semibold ${cur === v ? 'bg-tea text-white' : 'bg-white text-tea hover:bg-glass-deep'}`}>{label}</button>
+    <button key={v} aria-pressed={cur === v} onClick={() => { set(v); setPage(1); }} className={`rounded-full px-5 py-2.5 font-semibold ${cur === v ? 'bg-navy text-white' : 'bg-white text-navy hover:bg-mist-deep'}`}>{label}</button>
   );
   return (
     <>
@@ -148,12 +148,12 @@ export default function FeedbackInbox() {
       {loading && <Spinner />}
       {error && <Notice kind="error">{error}</Notice>}
       {data && (data.data.length === 0 ? <Notice>No messages here yet. When visitors use the feedback form, they will appear here.</Notice> : (
-        <ul className="divide-y divide-glass-deep overflow-hidden rounded-3xl border border-glass-deep bg-white">
+        <ul className="divide-y divide-mist-deep overflow-hidden rounded-3xl border border-mist-deep bg-white">
           {data.data.map((f) => (
             <li key={f.id}>
-              <button onClick={() => setOpen(f)} className="flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 text-left hover:bg-glass">
+              <button onClick={() => setOpen(f)} className="flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 text-left hover:bg-mist">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-lagoon">{TYPE_LABEL[f.type]} · {AUTHOR_LABEL[f.authorType]}{f.projectTitle ? ` · ${f.projectTitle}` : ''}{f.isPublished ? ' · On the website' : ''}</span>
+                  <span className="block text-sm font-semibold text-sky">{TYPE_LABEL[f.type]} · {AUTHOR_LABEL[f.authorType]}{f.projectTitle ? ` · ${f.projectTitle}` : ''}{f.isPublished ? ' · On the website' : ''}</span>
                   <span className="line-clamp-2 text-lg">{f.message}</span>
                   <span className="text-sm text-muted">{f.name || 'No name'} · {new Date(f.createdAt).toLocaleDateString()}</span>
                 </span>

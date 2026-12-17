@@ -19,7 +19,7 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div role="group" aria-label={t('work.title')} className="mb-10 flex flex-wrap gap-2">
           {CATS.map((c) => (
-            <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${cat === c ? 'bg-tea text-white' : 'bg-glass text-tea hover:bg-glass-deep'}`}>
+            <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${cat === c ? 'bg-navy text-white' : 'bg-mist text-navy hover:bg-mist-deep'}`}>
               {t(`work.filters.${c}`)}
             </button>
           ))}

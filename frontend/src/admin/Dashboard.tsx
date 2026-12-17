@@ -47,7 +47,7 @@ export default function Dashboard() {
       <Panel className="mb-8">
         <h2 className="mb-4 text-2xl">To do</h2>
         {settings.loading || fb.loading ? <Spinner /> : todo.length === 0 ? <Notice>Everything is up to date. Thank you for the care you put into this.</Notice> : (
-          <ul className="divide-y divide-glass-deep">
+          <ul className="divide-y divide-mist-deep">
             {todo.map((t) => (
               <li key={t.text} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <span className="max-w-xl">{t.text}</span>
@@ -67,7 +67,7 @@ export default function Dashboard() {
           ['/admin/media', 'Upload photos', 'Photos and videos for the site'],
           ['/admin/impact', 'Update impact numbers', 'Meals shared, animals treated…'],
         ].map(([to, title, sub]) => (
-          <li key={to}><Link to={to!} className="block rounded-3xl border border-glass-deep bg-white p-5 transition-colors hover:border-lagoon"><span className="block text-lg font-semibold text-tea">{title}</span><span className="text-muted">{sub}</span></Link></li>
+          <li key={to}><Link to={to!} className="block rounded-3xl border border-mist-deep bg-white p-5 transition-colors hover:border-sky"><span className="block text-lg font-semibold text-navy">{title}</span><span className="text-muted">{sub}</span></Link></li>
         ))}
       </ul>
     </>

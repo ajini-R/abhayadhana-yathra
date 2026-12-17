@@ -8,12 +8,12 @@ function VideoTile({ m }: { m: Media }) {
   const { t } = useTranslation();
   const [on, setOn] = useState(false);
   return (
-    <div className="aspect-video overflow-hidden rounded-2xl bg-tea">
+    <div className="aspect-video overflow-hidden rounded-2xl bg-navy">
       {on && m.embedUrl ? (
         <iframe src={m.embedUrl} title={m.alt || t('gallery.playVideo')} className="h-full w-full" allow="encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="no-referrer" />
       ) : (
-        <button onClick={() => setOn(true)} className="on-dark flex h-full w-full flex-col items-center justify-center gap-3 text-white hover:bg-tea-soft">
-          <span className="rounded-full bg-turmeric p-4 text-ink"><Play aria-hidden="true" /></span>
+        <button onClick={() => setOn(true)} className="on-dark flex h-full w-full flex-col items-center justify-center gap-3 text-white hover:bg-navy-soft">
+          <span className="rounded-full bg-gold p-4 text-ink"><Play aria-hidden="true" /></span>
           <span className="px-4 text-center font-semibold">{m.alt || t('gallery.playVideo')}</span>
         </button>
       )}

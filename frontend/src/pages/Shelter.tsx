@@ -19,7 +19,7 @@ export default function Shelter() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div role="group" aria-label={t('shelter.title')} className="mb-10 flex flex-wrap gap-2">
           {FILTERS.map((c) => (
-            <button key={c} aria-pressed={f === c} onClick={() => setF(c)} className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${f === c ? 'bg-tea text-white' : 'bg-glass text-tea hover:bg-glass-deep'}`}>
+            <button key={c} aria-pressed={f === c} onClick={() => setF(c)} className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${f === c ? 'bg-navy text-white' : 'bg-mist text-navy hover:bg-mist-deep'}`}>
               {t(`shelter.filters.${c}`)}
             </button>
           ))}

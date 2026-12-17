@@ -16,7 +16,7 @@ export default function Contact() {
       <PageHeader title={t('contact.title')} sub={t('contact.sub')} />
       <div className="mx-auto max-w-3xl px-5 py-14">
         {has ? <ContactButtons /> : <p className="text-muted">{t('donate.noContact')}</p>}
-        <p className="mt-10"><Link to="/feedback" className="font-semibold text-lagoon underline underline-offset-4">{t('nav.feedback')}</Link></p>
+        <p className="mt-10"><Link to="/feedback" className="font-semibold text-sky underline underline-offset-4">{t('nav.feedback')}</Link></p>
       </div>
     </>
   );

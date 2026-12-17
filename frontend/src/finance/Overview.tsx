@@ -15,7 +15,7 @@ const short = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` 
 function MoneyTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl bg-white p-3 text-sm shadow-lg ring-1 ring-glass-deep">
+    <div className="rounded-xl bg-white p-3 text-sm shadow-lg ring-1 ring-mist-deep">
       <p className="font-semibold">{label}</p>
       {payload.map((p) => (
         <p key={p.name} className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: p.color }} />{p.name}: <strong>{rs(String(p.value))}</strong></p>
@@ -50,10 +50,10 @@ export default function Overview() {
           </div>
 
           {(s.missingReceipts > 0 || s.budgetWarnings.length > 0) && (
-            <section aria-labelledby="todo-h" className="rounded-3xl border-2 border-turmeric bg-white p-5">
+            <section aria-labelledby="todo-h" className="rounded-3xl border-2 border-gold bg-white p-5">
               <h2 id="todo-h" className="text-xl">Needs attention</h2>
               <ul className="mt-2 list-disc space-y-1 pl-6">
-                {s.missingReceipts > 0 && <li><Link to={`${base}/expenses?receipt=missing`} className="text-lagoon underline">{s.missingReceipts} {s.missingReceipts === 1 ? 'expense has' : 'expenses have'} no receipt photo</Link></li>}
+                {s.missingReceipts > 0 && <li><Link to={`${base}/expenses?receipt=missing`} className="text-sky underline">{s.missingReceipts} {s.missingReceipts === 1 ? 'expense has' : 'expenses have'} no receipt photo</Link></li>}
                 {s.budgetWarnings.map((w) => (
                   <li key={`${w.projectId}-${w.category}`}>
                     <strong>{w.status === 'over' ? 'Over budget' : 'Almost used up'}:</strong> {w.projectTitle}, {w.category}: spent {rs(w.actual)} of {rs(w.planned)}
@@ -68,23 +68,23 @@ export default function Overview() {
             <div className="mt-4 h-72" role="img" aria-label="Bar chart of money in and money out per month. The same numbers are in the table below.">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={monthly} barGap={2} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke="#E3ECE7" />
-                  <XAxis dataKey="month" tickLine={false} axisLine={{ stroke: '#C9DCD2' }} tick={{ fill: '#5B6B64', fontSize: 13 }} />
-                  <YAxis tickFormatter={short} tickLine={false} axisLine={false} tick={{ fill: '#5B6B64', fontSize: 13 }} width={48} />
-                  <Tooltip content={<MoneyTooltip />} cursor={{ fill: '#EDF4F0' }} />
-                  <Legend iconType="square" wrapperStyle={{ fontSize: 14, color: '#10231C' }} />
+                  <CartesianGrid vertical={false} stroke="#E6E9F5" />
+                  <XAxis dataKey="month" tickLine={false} axisLine={{ stroke: '#CDD2EA' }} tick={{ fill: '#4E5272', fontSize: 13 }} />
+                  <YAxis tickFormatter={short} tickLine={false} axisLine={false} tick={{ fill: '#4E5272', fontSize: 13 }} width={48} />
+                  <Tooltip content={<MoneyTooltip />} cursor={{ fill: '#F1F3FA' }} />
+                  <Legend iconType="square" wrapperStyle={{ fontSize: 14, color: '#141533' }} />
                   <Bar dataKey="Income" name="Money in" fill={IN} radius={[4, 4, 0, 0]} maxBarSize={28} />
                   <Bar dataKey="Expenses" name="Money out" fill={OUT} radius={[4, 4, 0, 0]} maxBarSize={28} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
             <details className="mt-3">
-              <summary className="cursor-pointer font-semibold text-lagoon">Show these numbers as a table</summary>
+              <summary className="cursor-pointer font-semibold text-sky">Show these numbers as a table</summary>
               <table className="mt-3 w-full text-left">
-                <thead><tr className="border-b border-glass-deep"><th className="py-2">Month</th><th className="py-2 text-right">Money in</th><th className="py-2 text-right">Money out</th></tr></thead>
+                <thead><tr className="border-b border-mist-deep"><th className="py-2">Month</th><th className="py-2 text-right">Money in</th><th className="py-2 text-right">Money out</th></tr></thead>
                 <tbody>
                   {s.monthly.map((m) => (
-                    <tr key={m.month} className="border-b border-glass"><td className="py-1.5">{monthName(m.month)}</td><td className="py-1.5 text-right">{rs(m.income)}</td><td className="py-1.5 text-right">{rs(m.expenses)}</td></tr>
+                    <tr key={m.month} className="border-b border-mist"><td className="py-1.5">{monthName(m.month)}</td><td className="py-1.5 text-right">{rs(m.income)}</td><td className="py-1.5 text-right">{rs(m.expenses)}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -100,7 +100,7 @@ export default function Overview() {
                   {s.byCategory.map((c) => (
                     <li key={c.categoryId}>
                       <div className="flex justify-between gap-3"><span>{c.name}</span><strong>{rs(c.amount)}</strong></div>
-                      <div className="mt-1 h-3 rounded-full bg-glass" aria-hidden="true">
+                      <div className="mt-1 h-3 rounded-full bg-mist" aria-hidden="true">
                         <div className="h-3 rounded-full" style={{ width: `${(Number(c.amount) / maxCategory) * 100}%`, background: OUT }} />
                       </div>
                     </li>
@@ -128,11 +128,11 @@ export default function Overview() {
             {projects.data && (projects.data.data.length === 0 ? <p className="mt-3 text-muted">No projects yet.</p> : (
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[36rem] text-left">
-                  <thead><tr className="border-b border-glass-deep text-sm text-muted"><th className="py-2">Project</th><th className="py-2 text-right">Goal</th><th className="py-2 text-right">Raised</th><th className="py-2 text-right">Spent</th><th className="py-2 text-right">Balance</th></tr></thead>
+                  <thead><tr className="border-b border-mist-deep text-sm text-muted"><th className="py-2">Project</th><th className="py-2 text-right">Goal</th><th className="py-2 text-right">Raised</th><th className="py-2 text-right">Spent</th><th className="py-2 text-right">Balance</th></tr></thead>
                   <tbody>
                     {projects.data.data.map((p) => (
-                      <tr key={p.id} className="border-b border-glass">
-                        <td className="py-2"><Link to={`${base}/projects/${p.id}`} className="font-semibold text-lagoon underline">{p.title}</Link></td>
+                      <tr key={p.id} className="border-b border-mist">
+                        <td className="py-2"><Link to={`${base}/projects/${p.id}`} className="font-semibold text-sky underline">{p.title}</Link></td>
                         <td className="py-2 text-right">{p.goal ? rs(p.goal) : '–'}</td>
                         <td className="py-2 text-right">{rs(p.raised)}{p.percentRaised !== null && <span className="block text-sm text-muted">{p.percentRaised}% of goal</span>}</td>
                         <td className="py-2 text-right">{rs(p.spent)}</td>

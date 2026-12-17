@@ -8,16 +8,16 @@ export const LANG_TABS = [
 ] as const;
 export type TabLang = 'en' | 'si' | 'ta';
 
-export const inputCls = 'mt-1.5 w-full rounded-xl border-2 border-glass-deep bg-white px-4 py-3 text-base focus:border-lagoon disabled:bg-glass';
+export const inputCls = 'mt-1.5 w-full rounded-xl border-2 border-mist-deep bg-white px-4 py-3 text-base focus:border-sky disabled:bg-mist';
 export const btn = {
-  primary: 'inline-flex items-center justify-center gap-2 rounded-full bg-turmeric px-6 py-3 font-semibold text-ink transition-colors hover:bg-turmeric-deep disabled:opacity-50',
-  dark: 'inline-flex items-center justify-center gap-2 rounded-full bg-tea px-6 py-3 font-semibold text-white transition-colors hover:bg-tea-soft disabled:opacity-50',
-  quiet: 'inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-tea ring-2 ring-glass-deep transition-colors hover:bg-glass-deep disabled:opacity-50',
-  danger: 'inline-flex items-center justify-center gap-2 rounded-full bg-hibiscus px-5 py-2.5 font-semibold text-white transition-colors hover:opacity-90 disabled:opacity-50',
+  primary: 'inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-ink transition-colors hover:bg-gold-deep disabled:opacity-50',
+  dark: 'inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 font-semibold text-white transition-colors hover:bg-navy-soft disabled:opacity-50',
+  quiet: 'inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-navy ring-2 ring-mist-deep transition-colors hover:bg-mist-deep disabled:opacity-50',
+  danger: 'inline-flex items-center justify-center gap-2 rounded-full bg-heart px-5 py-2.5 font-semibold text-white transition-colors hover:opacity-90 disabled:opacity-50',
 };
 
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-3xl border border-glass-deep bg-white p-6 ${className}`}>{children}</section>;
+  return <section className={`rounded-3xl border border-mist-deep bg-white p-6 ${className}`}>{children}</section>;
 }
 
 export function PageTitle({ title, sub, action }: { title: string; sub?: string; action?: ReactNode }) {
@@ -38,14 +38,14 @@ export function Field({ label, help, error, id, children }: { label: string; hel
       <label htmlFor={id} className="font-semibold">{label}</label>
       {children}
       {help && <p className="mt-1 text-sm text-muted">{help}</p>}
-      {error && <p role="alert" className="mt-1 text-sm font-semibold text-hibiscus">{error}</p>}
+      {error && <p role="alert" className="mt-1 text-sm font-semibold text-heart">{error}</p>}
     </div>
   );
 }
 
 const BADGES: Record<string, string> = {
-  draft: 'bg-glass-deep text-tea', published: 'bg-tea text-white', archived: 'bg-white text-muted ring-1 ring-glass-deep',
-  pending: 'bg-turmeric text-ink', approved: 'bg-lagoon text-white', rejected: 'bg-hibiscus text-white', resolved: 'bg-tea text-white',
+  draft: 'bg-mist-deep text-navy', published: 'bg-navy text-white', archived: 'bg-white text-muted ring-1 ring-mist-deep',
+  pending: 'bg-gold text-ink', approved: 'bg-sky text-white', rejected: 'bg-heart text-white', resolved: 'bg-navy text-white',
 };
 const BADGE_TEXT: Record<string, string> = { draft: 'Draft', published: 'Published', archived: 'Archived', pending: 'New', approved: 'Approved', rejected: 'Rejected', resolved: 'Resolved' };
 export function Badge({ status }: { status: string }) {
@@ -58,8 +58,8 @@ export function LangTabs({ lang, onChange, filled }: { lang: TabLang; onChange: 
     <div role="tablist" aria-label="Language to edit" className="flex flex-wrap gap-2">
       {LANG_TABS.map((l) => (
         <button key={l.code} role="tab" type="button" aria-selected={lang === l.code} onClick={() => onChange(l.code)}
-          className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${lang === l.code ? 'bg-tea text-white' : 'bg-glass text-tea hover:bg-glass-deep'}`}>
-          {l.label}{filled[l.code] && <span className="ml-2 inline-block h-2 w-2 rounded-full bg-turmeric align-middle" aria-label="has text" />}
+          className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${lang === l.code ? 'bg-navy text-white' : 'bg-mist text-navy hover:bg-mist-deep'}`}>
+          {l.label}{filled[l.code] && <span className="ml-2 inline-block h-2 w-2 rounded-full bg-gold align-middle" aria-label="has text" />}
         </button>
       ))}
     </div>
@@ -130,7 +130,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastCtx.Provider value={show}>
       {children}
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-5 z-[60] flex justify-center px-4">
-        {t && <p className={`pointer-events-auto max-w-md rounded-2xl px-5 py-3 font-semibold shadow-lg ${t.kind === 'ok' ? 'bg-tea text-white' : 'bg-hibiscus text-white'}`}>{t.msg}</p>}
+        {t && <p className={`pointer-events-auto max-w-md rounded-2xl px-5 py-3 font-semibold shadow-lg ${t.kind === 'ok' ? 'bg-navy text-white' : 'bg-heart text-white'}`}>{t.msg}</p>}
       </div>
     </ToastCtx.Provider>
   );
@@ -159,5 +159,5 @@ export function Spinner({ label = 'Loading' }: { label?: string }) {
   return <p role="status" className="py-10 text-center text-muted">{label}</p>;
 }
 export function Notice({ children, kind = 'info' }: { children: ReactNode; kind?: 'info' | 'error' }) {
-  return <p role={kind === 'error' ? 'alert' : undefined} className={`rounded-2xl px-5 py-4 ${kind === 'error' ? 'bg-hibiscus/10 font-semibold text-hibiscus' : 'bg-glass text-tea'}`}>{children}</p>;
+  return <p role={kind === 'error' ? 'alert' : undefined} className={`rounded-2xl px-5 py-4 ${kind === 'error' ? 'bg-heart/10 font-semibold text-heart' : 'bg-mist text-navy'}`}>{children}</p>;
 }

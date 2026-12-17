@@ -8,17 +8,17 @@ import { day, rs, StatCard, useCategories, useFinanceBase, useFinanceRole, usePr
 import type { BudgetLine, ProjectDetail } from './types';
 
 const STATUS: Record<BudgetLine['status'], { label: string; cls: string }> = {
-  ok: { label: 'On track', cls: 'bg-glass text-tea' },
-  near: { label: 'Almost used up', cls: 'bg-turmeric text-ink' },
-  over: { label: 'Over budget', cls: 'bg-hibiscus text-white' },
-  unplanned: { label: 'Not in the budget', cls: 'bg-glass text-tea' },
+  ok: { label: 'On track', cls: 'bg-mist text-navy' },
+  near: { label: 'Almost used up', cls: 'bg-gold text-ink' },
+  over: { label: 'Over budget', cls: 'bg-heart text-white' },
+  unplanned: { label: 'Not in the budget', cls: 'bg-mist text-navy' },
 };
 
 /** A progress bar that always says its number in words too (never colour alone). */
 function Progress({ percent, label }: { percent: number; label: string }) {
   return (
     <div>
-      <div className="h-3 rounded-full bg-glass" role="progressbar" aria-valuenow={Math.min(percent, 100)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+      <div className="h-3 rounded-full bg-mist" role="progressbar" aria-valuenow={Math.min(percent, 100)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
         <div className="h-3 rounded-full bg-[#0E7FA0]" style={{ width: `${Math.min(percent, 100)}%` }} />
       </div>
       <p className="mt-1 text-sm text-muted">{percent}% {label}</p>
@@ -70,7 +70,7 @@ function BudgetEditor({ p, onSaved }: { p: ProjectDetail; onSaved: () => void })
           </Field>
         ))}
       </div>
-      <p className="mt-3">Planned in total: <strong>{rs(total.toFixed(2))}</strong>{goal && valid(goal) && total > Number(goal.replace(/,/g, '')) ? <span className="ml-2 font-semibold text-hibiscus">More than the goal</span> : null}</p>
+      <p className="mt-3">Planned in total: <strong>{rs(total.toFixed(2))}</strong>{goal && valid(goal) && total > Number(goal.replace(/,/g, '')) ? <span className="ml-2 font-semibold text-heart">More than the goal</span> : null}</p>
       {error && <div className="mt-3"><Notice kind="error">{error}</Notice></div>}
       <button className={`${btn.primary} mt-4`} disabled={busy} onClick={save}>Save goal and budget</button>
     </section>
@@ -87,7 +87,7 @@ function Detail({ id }: { id: string }) {
   const p = data.data;
   return (
     <div className="space-y-6">
-      <Link to={`${base}/projects`} className="font-semibold text-lagoon underline">← All projects</Link>
+      <Link to={`${base}/projects`} className="font-semibold text-sky underline">← All projects</Link>
       <h2 className="text-3xl">{p.title}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Goal" value={p.goal ? rs(p.goal) : 'Not set'} />
@@ -110,10 +110,10 @@ function Detail({ id }: { id: string }) {
         {p.budget.length === 0 ? <p className="mt-2 text-muted">No budget and no spending yet.</p> : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[34rem] text-left">
-              <thead><tr className="border-b border-glass-deep text-sm text-muted"><th className="py-2">Category</th><th className="py-2 text-right">Planned</th><th className="py-2 text-right">Spent</th><th className="py-2 text-right">Used</th><th className="py-2 pl-4">Status</th></tr></thead>
+              <thead><tr className="border-b border-mist-deep text-sm text-muted"><th className="py-2">Category</th><th className="py-2 text-right">Planned</th><th className="py-2 text-right">Spent</th><th className="py-2 text-right">Used</th><th className="py-2 pl-4">Status</th></tr></thead>
               <tbody>
                 {p.budget.map((b) => (
-                  <tr key={b.categoryId} className="border-b border-glass">
+                  <tr key={b.categoryId} className="border-b border-mist">
                     <td className="py-2 font-semibold">{b.categoryName}</td>
                     <td className="py-2 text-right">{b.planned ? rs(b.planned) : '–'}</td>
                     <td className="py-2 text-right">{rs(b.actual)}</td>
@@ -146,7 +146,7 @@ export default function Projects() {
     <ul className="grid gap-4 md:grid-cols-2">
       {list.map((p) => (
         <li key={p.id}>
-          <Link to={`${base}/projects/${p.id}`} className="block rounded-3xl bg-white p-5 hover:ring-2 hover:ring-lagoon">
+          <Link to={`${base}/projects/${p.id}`} className="block rounded-3xl bg-white p-5 hover:ring-2 hover:ring-sky">
             <span className="block text-xl font-semibold">{p.title}</span>
             <span className="mt-1 block text-muted">Raised {rs(p.raised)} · spent {rs(p.spent)} · balance <strong className="text-ink">{rs(p.balance)}</strong></span>
             {p.percentRaised !== null

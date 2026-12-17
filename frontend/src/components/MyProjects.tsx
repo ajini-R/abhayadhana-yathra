@@ -61,21 +61,21 @@ export function MyProjects({ onSignedOut }: { onSignedOut: () => void }) {
   const join = (id: number) => act(() => api(`/volunteer/projects/${id}/join`, lang, { method: 'POST', body: JSON.stringify({ message }) }), t('volunteer.me.sent'));
   const leave = (id: number) => act(() => api(`/volunteer/projects/${id}/join`, lang, { method: 'DELETE' }), t('volunteer.me.left'));
 
-  const quiet = 'rounded-full bg-white px-5 py-2.5 font-semibold text-tea ring-2 ring-glass-deep hover:bg-glass-deep disabled:opacity-50';
+  const quiet = 'rounded-full bg-white px-5 py-2.5 font-semibold text-navy ring-2 ring-mist-deep hover:bg-mist-deep disabled:opacity-50';
   return (
     <section aria-labelledby="my-projects-h" className="mt-12">
       <h2 id="my-projects-h" className="text-2xl">{t('volunteer.me.projectsTitle')}</h2>
       <p className="mt-1 text-muted">{t('volunteer.me.projectsSub')}</p>
-      {status && <p role={status.kind === 'error' ? 'alert' : 'status'} className={`mt-4 font-semibold ${status.kind === 'error' ? 'text-hibiscus' : 'text-tea'}`}>{status.text}</p>}
+      {status && <p role={status.kind === 'error' ? 'alert' : 'status'} className={`mt-4 font-semibold ${status.kind === 'error' ? 'text-heart' : 'text-navy'}`}>{status.text}</p>}
       {items === null ? <p role="status" className="mt-4 text-muted">{t('common.loading')}</p>
-        : items.length === 0 ? <p className="mt-4 rounded-[2rem] bg-glass p-6">{t('volunteer.me.projectsEmpty')}</p> : (
+        : items.length === 0 ? <p className="mt-4 rounded-[2rem] bg-mist p-6">{t('volunteer.me.projectsEmpty')}</p> : (
           <ul className="mt-5 space-y-4">
             {items.map((p) => {
               const start = formatDay(p.startDate, lang);
               return (
-                <li key={p.id} className="rounded-[2rem] border border-glass-deep bg-white p-5">
-                  <p className="text-sm font-semibold text-lagoon">{t(`plans.status.${p.progressStatus}`)}{start && ` · ${t('project.from', { date: start })}`}</p>
-                  <Link to={`/projects/${p.slug}`} className="mt-1 block text-xl font-semibold text-tea hover:text-lagoon hover:underline">{p.title}</Link>
+                <li key={p.id} className="rounded-[2rem] border border-mist-deep bg-white p-5">
+                  <p className="text-sm font-semibold text-sky">{t(`plans.status.${p.progressStatus}`)}{start && ` · ${t('project.from', { date: start })}`}</p>
+                  <Link to={`/projects/${p.slug}`} className="mt-1 block text-xl font-semibold text-navy hover:text-sky hover:underline">{p.title}</Link>
                   {p.volunteersNeeded ? <p className="text-sm text-muted">{t('project.volunteers', { joined: p.joinedCount, needed: p.volunteersNeeded })}</p> : null}
 
                   <div className="mt-4">
@@ -83,26 +83,26 @@ export function MyProjects({ onSignedOut }: { onSignedOut: () => void }) {
                       <div className="space-y-3">
                         <label htmlFor={`help-${p.id}`} className="font-semibold">{t('volunteer.me.helpLabel')}</label>
                         <textarea id={`help-${p.id}`} rows={3} maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)}
-                          className="w-full rounded-xl border-2 border-glass-deep bg-white px-4 py-3 focus:border-lagoon" />
+                          className="w-full rounded-xl border-2 border-mist-deep bg-white px-4 py-3 focus:border-sky" />
                         <div className="flex flex-wrap gap-3">
-                          <button type="button" disabled={busy} onClick={() => join(p.id)} className="rounded-full bg-turmeric px-6 py-2.5 font-semibold text-ink hover:bg-turmeric-deep disabled:opacity-50">
+                          <button type="button" disabled={busy} onClick={() => join(p.id)} className="rounded-full bg-gold px-6 py-2.5 font-semibold text-ink hover:bg-gold-deep disabled:opacity-50">
                             {busy ? t('volunteer.me.sending') : t('volunteer.me.join')}
                           </button>
                           <button type="button" onClick={() => { setAsking(null); setMessage(''); }} className={quiet}>{t('common.back')}</button>
                         </div>
                       </div>
                     ) : (
-                      <button type="button" onClick={() => { setAsking(p.id); setMessage(''); }} className="rounded-full bg-tea px-6 py-2.5 font-semibold text-white hover:bg-tea-soft">{t('volunteer.me.join')}</button>
+                      <button type="button" onClick={() => { setAsking(p.id); setMessage(''); }} className="rounded-full bg-navy px-6 py-2.5 font-semibold text-white hover:bg-navy-soft">{t('volunteer.me.join')}</button>
                     ))}
                     {p.myStatus === 'requested' && (
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="rounded-full bg-turmeric/30 px-4 py-1.5 font-semibold text-ink">{t('volunteer.me.requested')}</span>
+                        <span className="rounded-full bg-gold/30 px-4 py-1.5 font-semibold text-ink">{t('volunteer.me.requested')}</span>
                         <button type="button" disabled={busy} onClick={() => leave(p.id)} className={quiet}>{t('volunteer.me.cancel')}</button>
                       </div>
                     )}
                     {p.myStatus === 'approved' && (
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-semibold text-tea">{t('volunteer.me.inTeam', { role: t(`project.roles.${p.myRole ?? 'member'}`) })}</span>
+                        <span className="font-semibold text-navy">{t('volunteer.me.inTeam', { role: t(`project.roles.${p.myRole ?? 'member'}`) })}</span>
                         <button type="button" disabled={busy} onClick={() => leave(p.id)} className={quiet}>{t('volunteer.me.leave')}</button>
                       </div>
                     )}

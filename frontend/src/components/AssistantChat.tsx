@@ -17,9 +17,9 @@ interface Msg { role: 'user' | 'model'; text: string; error?: boolean }
 
 /** Links in answers: our own pages, WhatsApp, Telegram and email only. Anything else becomes plain text. */
 function SafeLink({ href, children }: { href?: string; children?: ReactNode }) {
-  if (href?.startsWith('/') && !href.startsWith('//')) return <Link to={href} className="font-semibold text-lagoon underline underline-offset-2">{children}</Link>;
+  if (href?.startsWith('/') && !href.startsWith('//')) return <Link to={href} className="font-semibold text-sky underline underline-offset-2">{children}</Link>;
   if (href && /^(https:\/\/(wa\.me|t\.me)\/|mailto:)/.test(href)) {
-    return <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-lagoon underline underline-offset-2">{children}</a>;
+    return <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky underline underline-offset-2">{children}</a>;
   }
   return <span>{children}</span>;
 }
@@ -153,14 +153,14 @@ export default function AssistantChat() {
     <>
       {!open && (
         <button ref={openerRef} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog"
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-tea px-5 py-3.5 font-semibold text-white shadow-xl hover:bg-ink focus-visible:outline focus-visible:outline-4 focus-visible:outline-turmeric">
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-navy px-5 py-3.5 font-semibold text-white shadow-xl hover:bg-ink focus-visible:outline focus-visible:outline-4 focus-visible:outline-gold">
           <MessageCircle size={22} aria-hidden="true" /> {t('assistant.open')}
         </button>
       )}
       {open && (
         <section role="dialog" aria-modal="false" aria-labelledby="assistant-title"
-          className="fixed bottom-3 right-3 z-50 flex h-[min(36rem,calc(100dvh-1.5rem))] w-[min(25rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-glass-deep">
-          <header className="flex items-center justify-between gap-3 bg-tea px-5 py-4 text-white">
+          className="fixed bottom-3 right-3 z-50 flex h-[min(36rem,calc(100dvh-1.5rem))] w-[min(25rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-mist-deep">
+          <header className="flex items-center justify-between gap-3 bg-navy px-5 py-4 text-white">
             <div>
               <h2 id="assistant-title" className="font-display text-xl">{t('assistant.title')}</h2>
               <p className="text-sm text-white/80">{t('assistant.sub')}</p>
@@ -172,9 +172,9 @@ export default function AssistantChat() {
 
           {/* role="log": screen readers announce new messages as they arrive */}
           <div role="log" aria-live="polite" aria-busy={busy} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-            <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-glass px-4 py-3">{status.welcome || t('assistant.welcome')}</div>
+            <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-mist px-4 py-3">{status.welcome || t('assistant.welcome')}</div>
             {messages.map((m, i) => (
-              <div key={i} className={m.role === 'user' ? 'ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-tea px-4 py-3 text-white' : `max-w-[90%] rounded-2xl rounded-tl-sm px-4 py-3 ${m.error ? 'bg-hibiscus/10 text-ink' : 'bg-glass'}`}>
+              <div key={i} className={m.role === 'user' ? 'ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-navy px-4 py-3 text-white' : `max-w-[90%] rounded-2xl rounded-tl-sm px-4 py-3 ${m.error ? 'bg-heart/10 text-ink' : 'bg-mist'}`}>
                 <span className="sr-only">{m.role === 'user' ? t('assistant.you') : t('assistant.bot')}: </span>
                 {m.role === 'user' ? m.text : m.text ? <Answer text={m.text} /> : <span className="text-muted">{t('assistant.thinking')}</span>}
               </div>
@@ -182,23 +182,23 @@ export default function AssistantChat() {
             {messages.length === 0 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {suggestions.map((s) => (
-                  <button key={s} type="button" onClick={() => void ask(s)} className="rounded-full bg-white px-3.5 py-2 text-left text-sm font-semibold text-tea ring-2 ring-glass-deep hover:bg-glass-deep">{s}</button>
+                  <button key={s} type="button" onClick={() => void ask(s)} className="rounded-full bg-white px-3.5 py-2 text-left text-sm font-semibold text-navy ring-2 ring-mist-deep hover:bg-mist-deep">{s}</button>
                 ))}
               </div>
             )}
             <div ref={endRef} />
           </div>
 
-          <form onSubmit={submit} className="border-t border-glass-deep p-3">
+          <form onSubmit={submit} className="border-t border-mist-deep p-3">
             <div className="flex items-end gap-2">
               <label htmlFor="assistant-input" className="sr-only">{t('assistant.placeholder')}</label>
               <textarea id="assistant-input" ref={inputRef} rows={1} value={input} maxLength={500} disabled={busy}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ask(input); } }}
                 placeholder={t('assistant.placeholder')}
-                className="max-h-32 min-h-[2.75rem] flex-1 resize-none rounded-2xl border-2 border-glass-deep px-3.5 py-2.5 focus:border-lagoon focus:outline-none" />
+                className="max-h-32 min-h-[2.75rem] flex-1 resize-none rounded-2xl border-2 border-mist-deep px-3.5 py-2.5 focus:border-sky focus:outline-none" />
               <button type="submit" disabled={busy || !input.trim()} aria-label={t('assistant.send')}
-                className="rounded-full bg-turmeric p-3 text-ink disabled:opacity-50"><Send size={20} aria-hidden="true" /></button>
+                className="rounded-full bg-gold p-3 text-ink disabled:opacity-50"><Send size={20} aria-hidden="true" /></button>
             </div>
             <p className="mt-2 text-xs text-muted">{t('assistant.privacy')}</p>
           </form>

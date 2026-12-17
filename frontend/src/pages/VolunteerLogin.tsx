@@ -41,7 +41,7 @@ export default function VolunteerLogin() {
     }
   };
 
-  const input = 'mt-1.5 w-full rounded-xl border-2 border-glass-deep bg-white px-4 py-3 focus:border-lagoon';
+  const input = 'mt-1.5 w-full rounded-xl border-2 border-mist-deep bg-white px-4 py-3 focus:border-sky';
   return (
     <>
       <PageHeader title={t('volunteer.login.title')} sub={t('volunteer.login.sub')} />
@@ -54,13 +54,13 @@ export default function VolunteerLogin() {
           <label htmlFor="vl-password" className="font-semibold">{t('volunteer.login.password')}</label>
           <input id="vl-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
         </div>
-        {error && <p role="alert" className="font-semibold text-hibiscus">{error}</p>}
-        <button type="submit" disabled={busy} className="w-full rounded-full bg-turmeric px-8 py-4 font-semibold text-ink transition-colors hover:bg-turmeric-deep disabled:opacity-60">
+        {error && <p role="alert" className="font-semibold text-heart">{error}</p>}
+        <button type="submit" disabled={busy} className="w-full rounded-full bg-gold px-8 py-4 font-semibold text-ink transition-colors hover:bg-gold-deep disabled:opacity-60">
           {busy ? t('volunteer.login.submitting') : t('volunteer.login.submit')}
         </button>
         <p className="text-muted">
           {t('volunteer.login.noAccount')}{' '}
-          <Link to="/volunteer" className="font-semibold text-lagoon underline underline-offset-4">{t('volunteer.login.apply')}</Link>
+          <Link to="/volunteer" className="font-semibold text-sky underline underline-offset-4">{t('volunteer.login.apply')}</Link>
         </p>
       </form>
     </>

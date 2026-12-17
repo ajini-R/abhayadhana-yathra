@@ -21,13 +21,10 @@ function Logo() {
   const { t } = useTranslation();
   const site = useSite();
   return (
-    <Link to="/" className="flex items-center gap-3 font-display text-xl text-tea">
-      <svg viewBox="0 0 64 64" className="h-9 w-9" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#0F3B2F" />
-        <path d="M18 50V30a14 14 0 0 1 28 0v20z" fill="#F4B01E" />
-        <path d="M26 50V32a6 6 0 0 1 12 0v18z" fill="#0F3B2F" />
-      </svg>
-      <span>{site?.site.name || t('brand')}</span>
+    <Link to="/" className="flex items-center gap-3 font-display text-xl text-navy">
+      {/* The real logo. alt is empty because the site name right next to it already says what the link is. */}
+      <img src="/logo-256.webp" alt="" width={48} height={48} className="h-12 w-12 shrink-0" />
+      <span className="whitespace-nowrap">{site?.site.name || t('brand')}</span>
     </Link>
   );
 }
@@ -35,13 +32,13 @@ function Logo() {
 function LangSwitch() {
   const { i18n, t } = useTranslation();
   return (
-    <div role="group" aria-label={t('nav.language')} className="flex rounded-full bg-glass p-1">
+    <div role="group" aria-label={t('nav.language')} className="flex rounded-full bg-mist p-1">
       {LANGS.map((l) => (
         <button
           key={l.code}
           onClick={() => i18n.changeLanguage(l.code)}
           aria-pressed={i18n.language === l.code}
-          className={`rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${i18n.language === l.code ? 'bg-tea text-white' : 'text-tea hover:bg-glass-deep'}`}
+          className={`rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${i18n.language === l.code ? 'bg-navy text-white' : 'text-navy hover:bg-mist-deep'}`}
         >
           {l.label}
         </button>
@@ -58,12 +55,14 @@ function Header() {
     setOpen(false);
   }, [pathname]);
   const link = ({ isActive }: { isActive: boolean }) =>
-    `whitespace-nowrap rounded-full px-3.5 py-2 font-semibold transition-colors ${isActive ? 'bg-glass text-tea' : 'text-ink hover:bg-glass'}`;
+    `whitespace-nowrap rounded-full px-3.5 py-2 font-semibold transition-colors ${isActive ? 'bg-mist text-navy' : 'text-ink hover:bg-mist'}`;
   return (
-    <header className="sticky top-0 z-40 border-b border-glass-deep bg-paper/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+    <header className="sticky top-0 z-40 border-b-[3px] border-gold bg-paper/95 backdrop-blur">
+      {/* Wide screens: logo and actions on the top row, the menu on its own row below.
+          One row did not fit: Tamil menu words alone are about 870 px wide. */}
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3">
         <Logo />
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
+        <nav className="-mx-3.5 hidden w-full items-center gap-1 xl:order-last xl:flex" aria-label="Main">
           {NAV.map(([to, key]) => (
             <NavLink key={to} to={to} className={link}>{t(key)}</NavLink>
           ))}
@@ -71,26 +70,26 @@ function Header() {
         <div className="flex items-center gap-3">
           <div className="hidden md:block"><LangSwitch /></div>
           <VolunteerBell />
-          <Link to="/donate" className="hidden whitespace-nowrap rounded-full bg-turmeric px-5 py-2.5 font-semibold text-ink transition-colors hover:bg-turmeric-deep sm:inline-block">
+          <Link to="/donate" className="hidden whitespace-nowrap rounded-full bg-gold px-5 py-2.5 font-semibold text-ink transition-colors hover:bg-gold-deep sm:inline-block">
             {t('nav.help')}
           </Link>
-          <button className="rounded-full p-2.5 text-tea hover:bg-glass xl:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('nav.close') : t('nav.menu')} onClick={() => setOpen(!open)}>
+          <button className="rounded-full p-2.5 text-navy hover:bg-mist xl:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('nav.close') : t('nav.menu')} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </div>
       {open && (
-        <div id="mobile-menu" className="border-t border-glass-deep bg-paper px-5 pb-6 pt-3 xl:hidden">
+        <div id="mobile-menu" className="border-t border-mist-deep bg-paper px-5 pb-6 pt-3 xl:hidden">
           <nav className="flex flex-col" aria-label="Mobile">
             {[['/', 'nav.home'], ...NAV, ['/stories', 'nav.stories'], ['/donors', 'nav.donors'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
-              <NavLink key={to} to={to!} end={to === '/'} className={({ isActive }) => `border-b border-glass py-3.5 text-lg font-semibold ${isActive ? 'text-lagoon' : 'text-ink'}`}>
+              <NavLink key={to} to={to!} end={to === '/'} className={({ isActive }) => `border-b border-mist py-3.5 text-lg font-semibold ${isActive ? 'text-sky' : 'text-ink'}`}>
                 {t(key!)}
               </NavLink>
             ))}
           </nav>
           <div className="mt-5 flex flex-col gap-4">
             <LangSwitch />
-            <Link to="/donate" className="rounded-full bg-turmeric px-5 py-3.5 text-center font-semibold text-ink">{t('nav.help')}</Link>
+            <Link to="/donate" className="rounded-full bg-gold px-5 py-3.5 text-center font-semibold text-ink">{t('nav.help')}</Link>
           </div>
         </div>
       )}
@@ -102,7 +101,7 @@ function Footer() {
   const { t } = useTranslation();
   const site = useSite();
   return (
-    <footer className="on-dark mt-24 bg-tea text-white">
+    <footer className="on-dark mt-24 bg-navy text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <p className="font-display text-2xl">{site?.site.name || t('brand')}</p>
@@ -113,14 +112,14 @@ function Footer() {
           <p className="mb-3 font-semibold">{t('footer.explore')}</p>
           <ul className="space-y-2 text-white/85">
             {[...NAV, ['/stories', 'nav.stories'], ['/donors', 'nav.donors'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
-              <li key={to}><Link className="hover:text-turmeric" to={to!}>{t(key!)}</Link></li>
+              <li key={to}><Link className="hover:text-gold" to={to!}>{t(key!)}</Link></li>
             ))}
           </ul>
         </nav>
         <div>
           <p className="mb-3 font-semibold">{t('footer.talk')}</p>
           <ContactButtons variant="dark" />
-          <Link to="/donate" className="mt-4 inline-block font-semibold text-turmeric underline underline-offset-4">{t('nav.help')}</Link>
+          <Link to="/donate" className="mt-4 inline-block font-semibold text-gold underline underline-offset-4">{t('nav.help')}</Link>
         </div>
       </div>
       <div className="border-t border-white/15 py-5 text-center text-sm text-white/60">© {new Date().getFullYear()} {t('footer.rights')}</div>
@@ -136,7 +135,7 @@ export function Layout() {
   }, [pathname]);
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-turmeric focus:px-4 focus:py-2 focus:text-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
         {t('nav.skip')}
       </a>
       <Header />

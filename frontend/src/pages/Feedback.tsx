@@ -76,8 +76,8 @@ export default function Feedback() {
     }
   });
 
-  const input = 'mt-1.5 w-full rounded-xl border-2 border-glass-deep bg-white px-4 py-3 focus:border-lagoon';
-  const err = (m?: string) => m && <p role="alert" className="mt-1 text-sm font-semibold text-hibiscus">{m}</p>;
+  const input = 'mt-1.5 w-full rounded-xl border-2 border-mist-deep bg-white px-4 py-3 focus:border-sky';
+  const err = (m?: string) => m && <p role="alert" className="mt-1 text-sm font-semibold text-heart">{m}</p>;
 
   if (done) {
     return (
@@ -86,7 +86,7 @@ export default function Feedback() {
         <div className="mx-auto max-w-xl px-5 py-16 text-center" role="status">
           <h2 className="text-3xl">{t('feedback.thanksTitle')}</h2>
           <p className="mt-3 text-lg text-muted">{t('feedback.thanksText')}</p>
-          <button onClick={() => setDone(false)} className="mt-8 rounded-full bg-tea px-7 py-3.5 font-semibold text-white hover:bg-tea-soft">{t('feedback.another')}</button>
+          <button onClick={() => setDone(false)} className="mt-8 rounded-full bg-navy px-7 py-3.5 font-semibold text-white hover:bg-navy-soft">{t('feedback.another')}</button>
         </div>
       </>
     );
@@ -100,7 +100,7 @@ export default function Feedback() {
           <legend className="font-semibold">{t('feedback.type')}</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {TYPES.map((k) => (
-              <label key={k} className={`cursor-pointer rounded-full px-5 py-2.5 font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-lagoon ${type === k ? 'bg-tea text-white' : 'bg-glass text-tea hover:bg-glass-deep'}`}>
+              <label key={k} className={`cursor-pointer rounded-full px-5 py-2.5 font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-sky ${type === k ? 'bg-navy text-white' : 'bg-mist text-navy hover:bg-mist-deep'}`}>
                 <input type="radio" value={k} className="sr-only" {...register('type')} />
                 {t(`feedback.types.${k}`)}
               </label>
@@ -113,7 +113,7 @@ export default function Feedback() {
           <legend className="font-semibold">{t('feedback.who')}</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {AUTHORS.map((k) => (
-              <label key={k} className={`cursor-pointer rounded-full px-5 py-2.5 font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-lagoon ${authorType === k ? 'bg-tea text-white' : 'bg-glass text-tea hover:bg-glass-deep'}`}>
+              <label key={k} className={`cursor-pointer rounded-full px-5 py-2.5 font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-sky ${authorType === k ? 'bg-navy text-white' : 'bg-mist text-navy hover:bg-mist-deep'}`}>
                 <input type="radio" value={k} className="sr-only" {...register('authorType')} />
                 {t(`feedback.authors.${k}`)}
               </label>
@@ -148,11 +148,11 @@ export default function Feedback() {
           </div>
         </div>
 
-        <label className="flex items-start gap-3"><input type="checkbox" className="mt-1.5 h-5 w-5 accent-tea" {...register('wantsReply')} />{t('feedback.wantsReply')}</label>
+        <label className="flex items-start gap-3"><input type="checkbox" className="mt-1.5 h-5 w-5 accent-navy" {...register('wantsReply')} />{t('feedback.wantsReply')}</label>
 
         {type === 'testimonial' && (
-          <div className="space-y-5 rounded-[2rem] bg-glass p-6">
-            <label className="flex items-start gap-3 font-semibold"><input type="checkbox" className="mt-1.5 h-5 w-5 accent-tea" {...register('publicationConsent')} />{t('feedback.publish')}</label>
+          <div className="space-y-5 rounded-[2rem] bg-mist p-6">
+            <label className="flex items-start gap-3 font-semibold"><input type="checkbox" className="mt-1.5 h-5 w-5 accent-navy" {...register('publicationConsent')} />{t('feedback.publish')}</label>
             {consent && (
               <>
                 <div>
@@ -167,7 +167,7 @@ export default function Feedback() {
                   <input id="dr" className={input} {...register('displayRelationship')} />
                   <p className="mt-1 text-sm text-muted">{t('feedback.relationshipHelp')}</p>
                 </div>
-                <label className="flex items-start gap-3"><input type="checkbox" className="mt-1.5 h-5 w-5 accent-tea" {...register('relationshipConsent')} />{t('feedback.relationshipConsent')}</label>
+                <label className="flex items-start gap-3"><input type="checkbox" className="mt-1.5 h-5 w-5 accent-navy" {...register('relationshipConsent')} />{t('feedback.relationshipConsent')}</label>
               </>
             )}
           </div>
@@ -179,8 +179,8 @@ export default function Feedback() {
         </div>
 
         <p className="text-sm text-muted">{t('feedback.privacy')}</p>
-        {serverError && <p role="alert" className="font-semibold text-hibiscus">{serverError}</p>}
-        <button type="submit" disabled={isSubmitting} className="rounded-full bg-turmeric px-8 py-4 font-semibold text-ink transition-colors hover:bg-turmeric-deep disabled:opacity-60">
+        {serverError && <p role="alert" className="font-semibold text-heart">{serverError}</p>}
+        <button type="submit" disabled={isSubmitting} className="rounded-full bg-gold px-8 py-4 font-semibold text-ink transition-colors hover:bg-gold-deep disabled:opacity-60">
           {isSubmitting ? t('feedback.sending') : t('feedback.send')}
         </button>
       </form>

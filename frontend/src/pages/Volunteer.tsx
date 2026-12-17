@@ -79,9 +79,9 @@ export default function Volunteer() {
     void send(e);
   };
 
-  const input = 'mt-1.5 w-full rounded-xl border-2 border-glass-deep bg-white px-4 py-3 focus:border-lagoon';
+  const input = 'mt-1.5 w-full rounded-xl border-2 border-mist-deep bg-white px-4 py-3 focus:border-sky';
   const help = (k: string) => <p className="mt-1 text-sm text-muted">{t(k)}</p>;
-  const err = (m?: string) => m && <p role="alert" className="mt-1 text-sm font-semibold text-hibiscus">{m}</p>;
+  const err = (m?: string) => m && <p role="alert" className="mt-1 text-sm font-semibold text-heart">{m}</p>;
 
   if (done) {
     return (
@@ -100,7 +100,7 @@ export default function Volunteer() {
     <>
       <PageHeader title={t('volunteer.title')} sub={t('volunteer.sub')} />
       <div className="mx-auto max-w-2xl px-5 py-12">
-        <section aria-labelledby="how-h" className="rounded-[2rem] bg-glass p-6">
+        <section aria-labelledby="how-h" className="rounded-[2rem] bg-mist p-6">
           <h2 id="how-h" className="text-2xl">{t('volunteer.how')}</h2>
           <ol className="mt-3 list-decimal space-y-1 pl-6">{steps.map((s) => <li key={s}>{s}</li>)}</ol>
         </section>
@@ -154,19 +154,19 @@ export default function Volunteer() {
             <label htmlFor="v-photo" className="font-semibold">{t('volunteer.photo')}</label>
             <div className="mt-2 flex flex-wrap items-center gap-5">
               {preview
-                ? <img src={preview} alt="" className="h-28 w-28 rounded-full object-cover ring-4 ring-glass-deep" />
-                : <span aria-hidden="true" className="flex h-28 w-28 items-center justify-center rounded-full bg-glass text-4xl text-lagoon">?</span>}
+                ? <img src={preview} alt="" className="h-28 w-28 rounded-full object-cover ring-4 ring-mist-deep" />
+                : <span aria-hidden="true" className="flex h-28 w-28 items-center justify-center rounded-full bg-mist text-4xl text-sky">?</span>}
               <input id="v-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-invalid={!!photoError} aria-describedby="v-photo-help"
                 onChange={(e) => choosePhoto(e.target.files?.[0])}
-                className="max-w-full text-base file:mr-4 file:rounded-full file:border-0 file:bg-tea file:px-5 file:py-2.5 file:font-semibold file:text-white hover:file:bg-tea-soft" />
+                className="max-w-full text-base file:mr-4 file:rounded-full file:border-0 file:bg-navy file:px-5 file:py-2.5 file:font-semibold file:text-white hover:file:bg-navy-soft" />
             </div>
             <p id="v-photo-help" className="mt-1 text-sm text-muted">{t('volunteer.photoHelp')}</p>
             {err(photoError)}
           </div>
 
-          <div className="rounded-[2rem] bg-glass p-6">
+          <div className="rounded-[2rem] bg-mist p-6">
             <label className="flex items-start gap-3 font-semibold">
-              <input type="checkbox" className="mt-1.5 h-5 w-5 shrink-0 accent-tea" aria-describedby="v-consent-help" {...register('photoConsent')} />
+              <input type="checkbox" className="mt-1.5 h-5 w-5 shrink-0 accent-navy" aria-describedby="v-consent-help" {...register('photoConsent')} />
               {t('volunteer.photoConsent')}
             </label>
             <p id="v-consent-help" className="ml-8 mt-1 text-sm text-muted">{t('volunteer.photoConsentHelp')}</p>
@@ -178,15 +178,15 @@ export default function Volunteer() {
           </div>
 
           <p className="text-sm text-muted">{t('volunteer.privacy')}</p>
-          {serverError && <p role="alert" className="font-semibold text-hibiscus">{serverError}</p>}
-          <button type="submit" disabled={isSubmitting} className="rounded-full bg-turmeric px-8 py-4 font-semibold text-ink transition-colors hover:bg-turmeric-deep disabled:opacity-60">
+          {serverError && <p role="alert" className="font-semibold text-heart">{serverError}</p>}
+          <button type="submit" disabled={isSubmitting} className="rounded-full bg-gold px-8 py-4 font-semibold text-ink transition-colors hover:bg-gold-deep disabled:opacity-60">
             {isSubmitting ? t('volunteer.sending') : t('volunteer.send')}
           </button>
         </form>
 
         <p className="mt-10 text-muted">
           {t('volunteer.haveAccount')}{' '}
-          <Link to="/volunteer/login" className="font-semibold text-lagoon underline underline-offset-4">{t('volunteer.signIn')}</Link>
+          <Link to="/volunteer/login" className="font-semibold text-sky underline underline-offset-4">{t('volunteer.signIn')}</Link>
         </p>
       </div>
     </>

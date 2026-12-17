@@ -6,7 +6,7 @@ import type { ProjectMember, ProjectRole, VolunteerItem } from './types';
 
 export const ROLE_LABEL: Record<ProjectRole, string> = { member: 'Member', coordinator: 'Coordinator', secretary: 'Secretary', treasurer: 'Treasurer' };
 const STATUS_LABEL = { requested: 'Asked to join', approved: 'In the team', rejected: 'Not accepted' } as const;
-const STATUS_CLS = { requested: 'bg-turmeric text-ink', approved: 'bg-lagoon text-white', rejected: 'bg-hibiscus text-white' } as const;
+const STATUS_CLS = { requested: 'bg-gold text-ink', approved: 'bg-sky text-white', rejected: 'bg-heart text-white' } as const;
 
 /** The team of one project, inside the project editor. */
 export function ProjectTeam({ projectId }: { projectId: number }) {
@@ -64,16 +64,16 @@ export function ProjectTeam({ projectId }: { projectId: number }) {
       {members.loading && <Spinner />}
       {members.error && <Notice kind="error">{members.error}</Notice>}
       {members.data && (list.length === 0 ? <Notice>Nobody has joined yet. Volunteers can ask to join from their profile, or you can add someone below.</Notice> : (
-        <ul className="divide-y divide-glass-deep">
+        <ul className="divide-y divide-mist-deep">
           {list.map((m) => (
             <li key={m.userId} className="flex flex-wrap items-start gap-4 py-4">
               {m.hasPhoto
                 ? <img src={`/api/admin/volunteers/${m.userId}/photo`} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-full object-cover" />
-                : <span aria-hidden="true" className="h-14 w-14 shrink-0 rounded-full bg-glass" />}
+                : <span aria-hidden="true" className="h-14 w-14 shrink-0 rounded-full bg-mist" />}
               <div className="min-w-0 flex-1">
                 <p className="text-lg font-semibold">{m.name} <span className={`ml-1 inline-block rounded-full px-3 py-0.5 align-middle text-sm ${STATUS_CLS[m.status]}`}>{STATUS_LABEL[m.status]}</span></p>
                 <p className="text-sm text-muted">{m.city} · {m.photoConsent ? 'Shown on the website' : 'Not shown on the website (no permission)'}</p>
-                {m.message && <p className="mt-2 rounded-xl bg-glass px-4 py-2">"{m.message}"</p>}
+                {m.message && <p className="mt-2 rounded-xl bg-mist px-4 py-2">"{m.message}"</p>}
                 {m.status === 'approved' && (
                   <div className="mt-3 max-w-xs">
                     <Field id={`role-${m.userId}`} label="Role in this project">
@@ -95,7 +95,7 @@ export function ProjectTeam({ projectId }: { projectId: number }) {
         </ul>
       ))}
 
-      <div className="mt-6 rounded-2xl border border-glass-deep p-5">
+      <div className="mt-6 rounded-2xl border border-mist-deep p-5">
         <h3 className="text-lg font-semibold">Add a volunteer</h3>
         <p className="mb-3 text-sm text-muted">For someone who asked you in person. Only approved volunteers can be added.</p>
         {canAdd.length === 0 ? <p className="text-muted">No other approved volunteers to add.</p> : (

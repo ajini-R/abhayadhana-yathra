@@ -42,12 +42,15 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     projects: joinRequests.data?.meta.pending ?? 0, // volunteers asking to join a project
   };
   return (
-    <div className="on-dark flex h-full flex-col bg-tea text-white">
+    <div className="on-dark flex h-full flex-col bg-navy text-white">
       <div className="px-5 pb-4 pt-6">
         <div className="flex items-start justify-between gap-2">
-          <div>
-            <p className="font-display text-xl">Abaya Dhana Yathra</p>
-            <p className="mt-1 text-sm text-white/70">Admin area</p>
+          <div className="flex items-center gap-3">
+            <img src="/logo-256.webp" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-full ring-2 ring-white/80" />
+            <div>
+              <p className="font-display text-lg leading-snug">Abaya Dhana Yathra</p>
+              <p className="mt-1 text-sm text-white/70">Admin area</p>
+            </div>
           </div>
           <AdminBell onAny={refreshBadges} />
         </div>
@@ -57,17 +60,17 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           {NAV.map(({ to, label, icon: Icon, ...rest }) => (
             <li key={to}>
               <NavLink to={to} end={'end' in rest} onClick={onNavigate}
-                className={({ isActive }) => `flex items-center gap-3 rounded-2xl px-4 py-3 font-semibold transition-colors ${isActive ? 'bg-white text-tea' : 'text-white/90 hover:bg-white/10'}`}>
+                className={({ isActive }) => `flex items-center gap-3 rounded-2xl px-4 py-3 font-semibold transition-colors ${isActive ? 'bg-white text-navy' : 'text-white/90 hover:bg-white/10'}`}>
                 <Icon size={20} aria-hidden="true" />
                 <span className="flex-1">{label}</span>
-                {'badge' in rest && (counts[rest.badge] ?? 0) > 0 && <span className="rounded-full bg-turmeric px-2.5 py-0.5 text-sm text-ink" aria-label={`${counts[rest.badge]} waiting`}>{counts[rest.badge]}</span>}
+                {'badge' in rest && (counts[rest.badge] ?? 0) > 0 && <span className="rounded-full bg-gold px-2.5 py-0.5 text-sm text-ink" aria-label={`${counts[rest.badge]} waiting`}>{counts[rest.badge]}</span>}
               </NavLink>
             </li>
           ))}
         </ul>
       </nav>
       <div className="space-y-3 border-t border-white/15 p-5">
-        <Link to="/" target="_blank" className="flex items-center gap-2 text-white/90 underline underline-offset-4 hover:text-turmeric"><ExternalLink size={16} aria-hidden="true" /> View public site</Link>
+        <Link to="/" target="_blank" className="flex items-center gap-2 text-white/90 underline underline-offset-4 hover:text-gold"><ExternalLink size={16} aria-hidden="true" /> View public site</Link>
         <p className="text-sm text-white/70">Signed in as {admin?.name}</p>
         <button onClick={logout} className={btn.quiet}>Sign out</button>
       </div>
@@ -96,9 +99,9 @@ export default function AdminLayout() {
   if (!admin) return <Navigate to="/admin/login" replace state={{ from: pathname }} />;
   return (
     <ToastProvider>
-      <div className="print-block min-h-screen bg-glass lg:grid lg:grid-cols-[17rem_1fr]">
+      <div className="print-block min-h-screen bg-mist lg:grid lg:grid-cols-[17rem_1fr]">
         <aside className="no-print sticky top-0 hidden h-screen lg:block"><Sidebar /></aside>
-        <div className="no-print sticky top-0 z-30 flex items-center justify-between bg-tea px-4 py-3 text-white lg:hidden">
+        <div className="no-print sticky top-0 z-30 flex items-center justify-between bg-navy px-4 py-3 text-white lg:hidden">
           <span className="font-display text-lg">Admin</span>
           <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="admin-drawer" aria-label={open ? 'Close menu' : 'Open menu'} className="rounded-full p-2 hover:bg-white/10">{open ? <X /> : <Menu />}</button>
         </div>
