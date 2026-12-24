@@ -5,9 +5,9 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LANGS } from '../i18n';
-import { useSite } from '../lib/SiteContext';
 import { ContactButtons } from './ContactButtons';
 import { FollowUs } from './FollowUs';
+import { BrandName } from './BrandName';
 
 const NAV = [
   ['/about', 'nav.about'],
@@ -19,13 +19,11 @@ const NAV = [
 ] as const;
 
 function Logo() {
-  const { t } = useTranslation();
-  const site = useSite();
   return (
-    <Link to="/" className="flex items-center gap-3 font-display text-xl text-navy">
+    <Link to="/" className="flex items-center gap-3 text-navy">
       {/* The real logo. alt is empty because the site name right next to it already says what the link is. */}
       <img src="/logo-256.webp" alt="" width={48} height={48} className="h-12 w-12 shrink-0" />
-      <span className="whitespace-nowrap">{site?.site.name || t('brand')}</span>
+      <BrandName className="whitespace-nowrap text-[1.7rem] leading-none" />
     </Link>
   );
 }
@@ -106,12 +104,11 @@ function Header() {
 
 function Footer() {
   const { t } = useTranslation();
-  const site = useSite();
   return (
     <footer className="on-dark mt-24 bg-navy text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
-          <p className="font-display text-2xl">{site?.site.name || t('brand')}</p>
+          <p><BrandName className="text-[2.1rem] leading-none" /></p>
           <p className="mt-3 max-w-sm text-white/80">{t('footer.tagline')}</p>
           <p className="mt-3 max-w-sm text-sm text-white/65">{t('footer.notRegistered')}</p>
         </div>
