@@ -28,8 +28,8 @@ export default function Home() {
   return (
     <>
       {/* HERO: one fixed photo that fills the screen (UI/UX plan, feature 1) */}
-      {/* "sticky" keeps the photo still just under the menu bar while the rest of the page slides over it (feature 2) */}
-      <section className="sticky top-[4.75rem] z-0 isolate flex min-h-[calc(100svh-4.75rem)] overflow-hidden bg-[#e9e9e9] xl:top-[7.6rem] xl:min-h-[calc(100svh-7.6rem)]">
+      {/* "sticky" keeps the photo still (behind the see-through header) while the rest of the page slides over it (feature 2) */}
+      <section className="sticky top-0 z-0 isolate flex min-h-svh overflow-hidden bg-[#e9e9e9]">
         <picture>
           <source srcSet="/home/hero-hands.webp" type="image/webp" />
           <img
@@ -41,7 +41,7 @@ export default function Home() {
         </picture>
         {/* Soft white fade so the words stay easy to read on top of the photo */}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-white from-30% via-white/70 via-50% to-white/0 to-70% md:bg-gradient-to-l md:from-white/90 md:via-white/45 md:to-white/0" />
-        <div className="mx-auto flex w-full max-w-6xl items-end px-5 pb-14 pt-40 md:items-center md:justify-end md:py-20">
+        <div className="mx-auto flex w-full max-w-6xl items-end px-5 pb-14 pt-40 md:items-center md:justify-end md:pb-20 md:pt-40">
           <div className="hero-rise min-w-0 max-w-xl text-navy [overflow-wrap:anywhere]">
             <h1 className="text-[2.2rem] leading-[1.1] sm:text-6xl">{site?.site.tagline || t('hero.title')}</h1>
             <p className="mt-6 text-lg text-ink">{t('hero.sub')}</p>

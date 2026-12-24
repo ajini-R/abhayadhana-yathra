@@ -58,7 +58,13 @@ function Header() {
   const link = ({ isActive }: { isActive: boolean }) =>
     `whitespace-nowrap rounded-full px-3.5 py-2 font-semibold transition-colors ${isActive ? 'bg-mist text-navy' : 'text-ink hover:bg-mist'}`;
   return (
-    <header className="sticky top-0 z-40 border-b-[3px] border-gold bg-paper/95 backdrop-blur">
+    // Home page: the header floats see-through over the big photo and scrolls away with the page.
+    // Other pages: the normal solid header that stays at the top.
+    <header
+      className={pathname === '/'
+        ? 'absolute inset-x-0 top-0 z-40 border-b-[3px] border-gold/80 bg-white/45 backdrop-blur-sm'
+        : 'sticky top-0 z-40 border-b-[3px] border-gold bg-paper/95 backdrop-blur'}
+    >
       {/* Wide screens: logo and actions on the top row, the menu on its own row below.
           One row did not fit: Tamil menu words alone are about 870 px wide. */}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3">
