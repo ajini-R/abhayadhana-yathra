@@ -6,9 +6,11 @@ const en = {
     sub: 'Abaya Dhana Yathra is a volunteer-run initiative that brings food, shelter and care to animals and people who have no one else. Every journey starts with someone like you.',
     help: 'Help us help',
     work: 'See our work',
+    photoAlt: 'Two hands holding each other',
     placeholderAlt: 'A doorway shaped frame where photos from our work will appear',
   },
   home: {
+    mission: 'Since 2020, the volunteers of Abaya Dhana Yathra have brought food, safe homes, medicine and care to families, children and animals in need.',
     impactTitle: 'What kindness has already done',
     workTitle: 'Where your help goes',
     workSub: 'Real projects, run by volunteers, with nothing between your kindness and the ones who need it.',

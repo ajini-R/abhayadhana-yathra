@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Arch } from '../components/Arch';
 import { ArticleCard, ProjectCard } from '../components/Cards';
 import { ContactButtons } from '../components/ContactButtons';
+import { CountUp } from '../components/CountUp';
 import { Journey } from '../components/Journey';
 import { useTitle } from '../components/Seo';
 import { ButtonLink } from '../components/States';
@@ -21,46 +21,60 @@ export default function Home() {
   const stories = useApi<Paged<Testimonial>>('/testimonials?limit=3');
   const news = useApi<Paged<Article>>('/articles?limit=3');
 
-  const heroImage = projects.data?.data.find((p) => p.cover?.urls)?.cover ?? null;
   const upcoming = [...(plans.data?.data ?? []), ...(planned.data?.data ?? [])].slice(0, 4);
   const stats = impact.data?.data ?? [];
+  const [mainStat, ...otherStats] = stats;
 
   return (
     <>
-      {/* HERO */}
-      <section className="on-dark relative overflow-hidden bg-navy text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.15fr_0.85fr] md:py-24">
-          <div className="hero-rise">
-            <h1 className="text-[2.6rem] leading-[1.08] sm:text-6xl">{site?.site.tagline || t('hero.title')}</h1>
-            <p className="mt-6 max-w-xl text-lg text-white/85">{t('hero.sub')}</p>
+      {/* HERO: one fixed photo that fills the screen (UI/UX plan, feature 1) */}
+      <section className="relative isolate flex min-h-[calc(100svh-4.75rem)] xl:min-h-[calc(100svh-7.6rem)] overflow-hidden bg-[#e9e9e9]">
+        <picture>
+          <source srcSet="/home/hero-hands.webp" type="image/webp" />
+          <img
+            src="/home/hero-hands.jpg"
+            alt={t('hero.photoAlt')}
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[47%_35%] md:object-[40%_center]"
+            fetchPriority="high"
+          />
+        </picture>
+        {/* Soft white fade so the words stay easy to read on top of the photo */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-white from-30% via-white/70 via-50% to-white/0 to-70% md:bg-gradient-to-l md:from-white/90 md:via-white/45 md:to-white/0" />
+        <div className="mx-auto flex w-full max-w-6xl items-end px-5 pb-14 pt-40 md:items-center md:justify-end md:py-20">
+          <div className="hero-rise min-w-0 max-w-xl text-navy [overflow-wrap:anywhere]">
+            <h1 className="text-[2.2rem] leading-[1.1] sm:text-6xl">{site?.site.tagline || t('hero.title')}</h1>
+            <p className="mt-6 text-lg text-ink">{t('hero.sub')}</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink to="/donate" tone="gold">{t('hero.help')}</ButtonLink>
               <ButtonLink to="/projects" tone="ghost">{t('hero.work')}</ButtonLink>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-sm md:max-w-none">
-            <Arch media={heroImage} size="large" tone="navy" priority className="shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] ring-8 ring-white/10" />
-            <span className="sr-only">{t('hero.placeholderAlt')}</span>
-          </div>
         </div>
       </section>
 
-      {/* IMPACT: only real numbers the admin has entered */}
-      {stats.length > 0 && (
-        <section className="bg-mist" aria-labelledby="impact-h">
-          <div className="mx-auto max-w-6xl px-5 py-16">
-            <h2 id="impact-h" className="mb-10 text-3xl">{t('home.impactTitle')}</h2>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.id}>
-                  <dd className="font-display text-5xl text-navy">{s.value.toLocaleString()}{s.suffix ?? ''}</dd>
-                  <dt className="mt-1 text-muted">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
+      {/* MISSION + THE BIG COUNTING NUMBER (the first impact number from admin, then the others smaller) */}
+      <section className="bg-paper" aria-labelledby="impact-h">
+        <div className="mx-auto max-w-3xl px-5 pb-16 pt-20 text-center">
+          <h2 id="impact-h" className="sr-only">{t('home.impactTitle')}</h2>
+          <p className="text-xl leading-relaxed text-ink sm:text-2xl">{t('home.mission')}</p>
+          {mainStat && (
+            <div className="mt-14">
+              <CountUp value={mainStat.value} suffix={mainStat.suffix ?? ''} className="block font-display text-7xl leading-none text-navy sm:text-8xl" />
+              <p className="mt-3 text-lg text-muted">{mainStat.label}</p>
+            </div>
+          )}
+        </div>
+        {otherStats.length > 0 && (
+          <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-20 text-center md:grid-cols-4">
+            {otherStats.map((s) => (
+              <div key={s.id}>
+                <dd><CountUp value={s.value} suffix={s.suffix ?? ''} className="font-display text-4xl text-navy" /></dd>
+                <dt className="mt-1 text-muted">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
+      </section>
 
       {/* WORK */}
       <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="work-h">
