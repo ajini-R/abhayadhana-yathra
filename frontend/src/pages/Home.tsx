@@ -52,29 +52,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MISSION + THE BIG COUNTING NUMBER (the first impact number from admin, then the others smaller) */}
-      <section className="bg-paper" aria-labelledby="impact-h">
-        <div className="mx-auto max-w-3xl px-5 pb-16 pt-20 text-center">
+      {/* THE BIG COUNTING NUMBER: the first impact number from admin, then the others smaller.
+          Nothing shows here until a number is added in admin (Impact numbers). */}
+      {stats.length > 0 && (
+        <section className="bg-paper" aria-labelledby="impact-h">
           <h2 id="impact-h" className="sr-only">{t('home.impactTitle')}</h2>
-          <p className="text-xl leading-relaxed text-ink sm:text-2xl">{t('home.mission')}</p>
           {mainStat && (
-            <div className="mt-14">
+            <div className="mx-auto max-w-3xl px-5 py-20 text-center">
               <CountUp value={mainStat.value} suffix={mainStat.suffix ?? ''} className="block font-display text-7xl leading-none text-navy sm:text-8xl" />
               <p className="mt-3 text-lg text-muted">{mainStat.label}</p>
             </div>
           )}
-        </div>
-        {otherStats.length > 0 && (
-          <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-20 text-center md:grid-cols-4">
-            {otherStats.map((s) => (
-              <div key={s.id}>
-                <dd><CountUp value={s.value} suffix={s.suffix ?? ''} className="font-display text-4xl text-navy" /></dd>
-                <dt className="mt-1 text-muted">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-        )}
-      </section>
+          {otherStats.length > 0 && (
+            <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-20 text-center md:grid-cols-4">
+              {otherStats.map((s) => (
+                <div key={s.id}>
+                  <dd><CountUp value={s.value} suffix={s.suffix ?? ''} className="font-display text-4xl text-navy" /></dd>
+                  <dt className="mt-1 text-muted">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+        </section>
+      )}
 
       {/* WORK */}
       <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="work-h">

@@ -10,7 +10,6 @@ const en = {
     placeholderAlt: 'A doorway shaped frame where photos from our work will appear',
   },
   home: {
-    mission: 'Since 2020, the volunteers of Abaya Dhana Yathra have brought food, safe homes, medicine and care to families, children and animals in need.',
     impactTitle: 'What kindness has already done',
     workTitle: 'Where your help goes',
     workSub: 'Real projects, run by volunteers, with nothing between your kindness and the ones who need it.',
