@@ -10,6 +10,13 @@ const en = {
     placeholderAlt: 'A doorway shaped frame where photos from our work will appear',
   },
   home: {
+    programmesLabel: 'programmes since 2020',
+    photosLabel: 'Moments from our work',
+    strip1: 'A volunteer hands exercise books to a child',
+    strip2: 'A ceremony at the temple, with people gathered in worship',
+    strip3: 'Banner of the Abhaya Danamaya Pinkama',
+    strip4: 'Volunteers bringing food to a family’s home',
+    strip5: 'Volunteers giving dry rations at a family’s door',
     impactTitle: 'What kindness has already done',
     workTitle: 'Where your help goes',
     workSub: 'Real projects, run by volunteers, with nothing between your kindness and the ones who need it.',

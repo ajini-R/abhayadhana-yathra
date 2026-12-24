@@ -10,6 +10,15 @@ import { useApi } from '../lib/useApi';
 import { useSite } from '../lib/SiteContext';
 import type { Article, ImpactStat, Paged, Plan, Project, Testimonial } from '../lib/types';
 
+/** The 5 small home photos (public/home/strip-N.jpg), in Ajini's order. pos = which part of the photo stays in the tall card. */
+const STRIP = [
+  { n: 1, pos: '45% 50%' },
+  { n: 2, pos: '50% 50%' },
+  { n: 3, pos: '42% 50%' },
+  { n: 4, pos: '48% 50%' },
+  { n: 5, pos: '55% 50%' },
+];
+
 export default function Home() {
   const { t } = useTranslation();
   const site = useSite();
@@ -44,7 +53,6 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-6xl items-end px-5 pb-14 pt-40 md:items-center md:justify-end md:pb-20 md:pt-40">
           <div className="hero-rise min-w-0 max-w-xl text-navy [overflow-wrap:anywhere]">
             <h1 className="text-[2.2rem] leading-[1.1] sm:text-6xl">{site?.site.tagline || t('hero.title')}</h1>
-            <p className="mt-6 text-lg text-ink">{t('hero.sub')}</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink to="/donate" tone="gold">{t('hero.help')}</ButtonLink>
               <ButtonLink to="/projects" tone="ghost">{t('hero.work')}</ButtonLink>
@@ -55,31 +63,53 @@ export default function Home() {
 
       {/* CURTAIN: everything after the photo sits on a solid sheet that scrolls up over the still photo (feature 2) */}
       <div className="relative z-10 bg-paper pb-1 shadow-[0_-24px_48px_-16px_rgba(27,20,100,0.35)]">
-        {/* THE BIG COUNTING NUMBER: the first impact number from admin, then the others smaller.
-            Nothing shows here until a number is added in admin (Impact numbers). */}
-        {stats.length > 0 && (
-          <section className="bg-paper" aria-labelledby="impact-h">
-            <h2 id="impact-h" className="sr-only">{t('home.impactTitle')}</h2>
-            {mainStat && (
-              <div className="mx-auto max-w-3xl px-5 py-20 text-center">
-                <CountUp value={mainStat.value} suffix={mainStat.suffix ?? ''} className="block font-display text-7xl leading-none text-navy sm:text-8xl" />
-                <p className="mt-3 text-lg text-muted">{mainStat.label}</p>
+        {/* THE BIG COUNTING NUMBER + A ROW OF 5 SMALL PHOTOS (UI/UX plan, feature 5).
+          The number is the first impact number from admin; with none saved it shows 650+. */}
+      <section className="bg-paper" aria-labelledby="impact-h">
+        <h2 id="impact-h" className="sr-only">{t('home.impactTitle')}</h2>
+        <div className="mx-auto max-w-3xl px-5 pb-14 pt-20 text-center">
+          <CountUp
+            value={mainStat?.value ?? 650}
+            suffix={mainStat ? mainStat.suffix ?? '' : '+'}
+            className="block font-display text-7xl leading-none text-navy sm:text-8xl"
+          />
+          <p className="mt-3 text-lg text-muted">{mainStat?.label ?? t('home.programmesLabel')}</p>
+        </div>
+        {otherStats.length > 0 && (
+          <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-14 text-center md:grid-cols-4">
+            {otherStats.map((s) => (
+              <div key={s.id}>
+                <dd><CountUp value={s.value} suffix={s.suffix ?? ''} className="font-display text-4xl text-navy" /></dd>
+                <dt className="mt-1 text-muted">{s.label}</dt>
               </div>
-            )}
-            {otherStats.length > 0 && (
-              <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-20 text-center md:grid-cols-4">
-                {otherStats.map((s) => (
-                  <div key={s.id}>
-                    <dd><CountUp value={s.value} suffix={s.suffix ?? ''} className="font-display text-4xl text-navy" /></dd>
-                    <dt className="mt-1 text-muted">{s.label}</dt>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </section>
+            ))}
+          </dl>
         )}
+        {/* Black and white; turns to colour when the mouse is on it (or it gets keyboard focus).
+            On phones the row scrolls sideways. */}
+        <ul
+          aria-label={t('home.photosLabel')}
+          className="mx-auto flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-20 md:grid md:grid-cols-5 md:overflow-visible"
+        >
+          {STRIP.map((p) => (
+            <li key={p.n} className="w-[60%] shrink-0 snap-center sm:w-[38%] md:w-auto">
+              <picture>
+                <source srcSet={`/home/strip-${p.n}.webp`} type="image/webp" />
+                <img
+                  src={`/home/strip-${p.n}.jpg`}
+                  alt={t(`home.strip${p.n}`)}
+                  loading="lazy"
+                  tabIndex={0}
+                  style={{ objectPosition: p.pos }}
+                  className="aspect-[3/4] w-full rounded-3xl object-cover grayscale transition duration-500 hover:grayscale-0 focus:grayscale-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                />
+              </picture>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        {/* WORK */}
+      {/* WORK */}
         <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="work-h">
           <div className="mb-12 max-w-2xl">
             <h2 id="work-h" className="text-3xl sm:text-4xl">{t('home.workTitle')}</h2>
