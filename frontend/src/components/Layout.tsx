@@ -5,8 +5,9 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LANGS } from '../i18n';
-import { ContactButtons } from './ContactButtons';
-import { FollowUs } from './FollowUs';
+import { BrandIcon } from './BrandIcons';
+import { socialLinks } from '../lib/social';
+import { useSite } from '../lib/SiteContext';
 import { BrandName } from './BrandName';
 
 const NAV = [
@@ -102,28 +103,65 @@ function Header() {
   );
 }
 
+// Footer link groups (WFP style): a gold heading, then plain links under it.
+const FOOTER_COLUMNS = [
+  ['footer.whoWeAre', [['/about', 'nav.about'], ['/donors', 'nav.donors'], ['/stories', 'nav.stories']]],
+  ['footer.ourWork', [['/projects', 'nav.projects'], ['/shelter', 'nav.shelter'], ['/plans', 'nav.plans'], ['/gallery', 'nav.gallery'], ['/news', 'nav.news']]],
+  ['footer.getInvolved', [['/donate', 'nav.help'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']]],
+] as const;
+
 function Footer() {
   const { t } = useTranslation();
+  const links = socialLinks(useSite(), t);
   return (
     <footer className="on-dark mt-24 bg-navy text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
-        <div>
-          <p><BrandName className="text-[2.1rem] leading-none" /></p>
-          <p className="mt-3 max-w-sm text-white/80">{t('footer.tagline')}</p>
-        </div>
-        <nav aria-label="Footer">
-          <p className="mb-3 font-semibold">{t('footer.explore')}</p>
-          <ul className="space-y-2 text-white/85">
-            {[...NAV, ['/stories', 'nav.stories'], ['/donors', 'nav.donors'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
-              <li key={to}><Link className="hover:text-gold" to={to!}>{t(key!)}</Link></li>
-            ))}
-          </ul>
+      <div className="mx-auto max-w-6xl px-5 py-14">
+        {/* Top: three columns of links */}
+        <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-3">
+          {FOOTER_COLUMNS.map(([heading, items]) => (
+            <div key={heading}>
+              <h2 className="font-body text-lg font-bold uppercase tracking-wide text-gold">{t(heading)}</h2>
+              <ul className="mt-4 space-y-3 text-white/90">
+                {items.map(([to, key]) => (
+                  <li key={to}><Link className="hover:text-gold hover:underline underline-offset-4" to={to}>{t(key)}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
-        <div>
-          <p className="mb-3 font-semibold">{t('footer.talk')}</p>
-          <ContactButtons variant="dark" />
-          <Link to="/donate" className="mt-4 inline-block font-semibold text-gold underline underline-offset-4">{t('nav.help')}</Link>
-          <div className="mt-8"><FollowUs variant="dark" /></div>
+
+        {/* Bottom: logo and name | follow us icons | donate button */}
+        <div className="mt-14 grid items-center gap-10 border-t border-white/15 pt-10 md:grid-cols-3">
+          <div className="flex items-center gap-4">
+            <img src="/logo-256.webp" alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-full bg-white" />
+            <div>
+              <p><BrandName className="text-[1.9rem] leading-none" /></p>
+              <p className="mt-2 text-sm text-white/75">{t('footer.tagline')}</p>
+            </div>
+          </div>
+          {links.length > 0 && (
+            <div className="md:justify-self-center">
+              <h2 className="font-body text-xl font-bold">{t('follow.title')}</h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {links.map((l) => (
+                  <li key={l.key}>
+                    {/* Icon only; the name is still read out by screen readers and shown on hover. */}
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" title={l.label}
+                      className="grid h-11 w-11 place-items-center rounded-lg text-white transition-colors hover:bg-white/10 hover:text-gold">
+                      <BrandIcon name={l.icon} size={30} />
+                      <span className="sr-only">{l.label} {t('follow.newTab')}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="md:justify-self-end">
+            <h2 className="font-body text-xl font-bold">{t('footer.support')}</h2>
+            <Link to="/donate" className="mt-4 inline-block rounded-xl bg-gold px-10 py-4 text-2xl font-extrabold uppercase text-ink transition-colors hover:bg-gold-deep">
+              {t('footer.donate')}
+            </Link>
+          </div>
         </div>
       </div>
       <div className="border-t border-white/15 py-5 text-center text-sm text-white/60">© {new Date().getFullYear()} {t('footer.rights')}</div>
