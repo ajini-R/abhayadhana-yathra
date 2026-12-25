@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { LANGS } from '../i18n';
 import { BrandIcon } from './BrandIcons';
 import { socialLinks } from '../lib/social';
+import type { SocialKey } from '../lib/types';
 import { useSite } from '../lib/SiteContext';
 import { BrandName } from './BrandName';
 
@@ -110,9 +111,12 @@ const FOOTER_COLUMNS = [
   ['footer.getInvolved', [['/donate', 'nav.help'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']]],
 ] as const;
 
+const FOOTER_SOCIAL: SocialKey[] = ['facebookPage', 'youtube', 'tiktok', 'instagram'];
+
 function Footer() {
   const { t } = useTranslation();
-  const links = socialLinks(useSite(), t);
+  // Footer icons: only the Facebook page, YouTube, and Asanka's TikTok and Instagram (all six stay on the Contact page).
+  const links = socialLinks(useSite(), t).filter((l) => FOOTER_SOCIAL.includes(l.key));
   return (
     <footer className="on-dark mt-24 bg-navy text-white">
       <div className="mx-auto max-w-6xl px-5 py-14">
