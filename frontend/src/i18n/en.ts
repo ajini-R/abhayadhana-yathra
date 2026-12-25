@@ -10,6 +10,8 @@ const en = {
     placeholderAlt: 'A doorway shaped frame where photos from our work will appear',
   },
   home: {
+    prevProjects: 'Previous projects',
+    nextProjects: 'Next projects',
     programmesLabel: 'programmes since 2020',
     photosLabel: 'Moments from our work',
     strip1: 'A volunteer hands exercise books to a child',

@@ -12,6 +12,8 @@ const si: Dict = {
     placeholderAlt: 'අපගේ වැඩවල ඡායාරූප පෙන්වන දොරටු හැඩැති රාමුවක්',
   },
   home: {
+    prevProjects: 'පෙර ව්‍යාපෘති',
+    nextProjects: 'ඊළඟ ව්‍යාපෘති',
     programmesLabel: '2020 සිට වැඩසටහන්',
     photosLabel: 'අපේ සේවයේ මොහොතක්',
     strip1: 'ස්වේච්ඡා සේවකයෙක් දරුවෙකුට අභ්‍යාස පොත් ලබා දෙයි',

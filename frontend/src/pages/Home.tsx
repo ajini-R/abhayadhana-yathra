@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { ArticleCard, ProjectCard } from '../components/Cards';
+import { ArticleCard } from '../components/Cards';
 import { CountUp } from '../components/CountUp';
+import { ProjectCarousel } from '../components/ProjectCarousel';
 import { Journey } from '../components/Journey';
 import { useTitle } from '../components/Seo';
 import { ButtonLink } from '../components/States';
@@ -22,7 +23,7 @@ export default function Home() {
   const { t } = useTranslation();
   const site = useSite();
   useTitle();
-  const projects = useApi<Paged<Project>>('/projects?limit=3');
+  const projects = useApi<Paged<Project>>('/projects?limit=24');
   const impact = useApi<{ data: ImpactStat[] }>('/impact');
   const plans = useApi<Paged<Plan>>('/plans?limit=4&planStatus=ongoing');
   const planned = useApi<Paged<Plan>>('/plans?limit=4&planStatus=planned');
@@ -115,9 +116,7 @@ export default function Home() {
             <p className="mt-3 text-lg text-muted">{t('home.workSub')}</p>
           </div>
           {projects.data && projects.data.data.length > 0 ? (
-            <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.data.data.map((p) => <ProjectCard key={p.id} p={p} />)}
-            </div>
+            <ProjectCarousel projects={projects.data.data} />
           ) : (
             <p className="text-muted">{projects.loading ? t('common.loading') : t('work.empty')}</p>
           )}
