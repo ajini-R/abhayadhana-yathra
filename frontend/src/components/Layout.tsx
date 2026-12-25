@@ -110,7 +110,6 @@ function Footer() {
         <div>
           <p><BrandName className="text-[2.1rem] leading-none" /></p>
           <p className="mt-3 max-w-sm text-white/80">{t('footer.tagline')}</p>
-          <p className="mt-3 max-w-sm text-sm text-white/65">{t('footer.notRegistered')}</p>
         </div>
         <nav aria-label="Footer">
           <p className="mb-3 font-semibold">{t('footer.explore')}</p>

@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ArticleCard, ProjectCard } from '../components/Cards';
-import { ContactButtons } from '../components/ContactButtons';
 import { CountUp } from '../components/CountUp';
 import { Journey } from '../components/Journey';
 import { useTitle } from '../components/Seo';
@@ -163,18 +162,6 @@ export default function Home() {
             <div className="mt-6"><Link to="/news" className="font-semibold text-sky underline underline-offset-4">{t('home.allNews')}</Link></div>
           </section>
         )}
-
-        {/* CLOSING CALL */}
-        <section className="on-dark mx-5 mt-16 overflow-hidden rounded-[2.5rem] bg-navy text-white md:mx-auto md:max-w-6xl">
-          <div className="px-8 py-16 text-center sm:px-16">
-            <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl">{t('home.ctaTitle')}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{t('home.ctaText')}</p>
-            <div className="mt-8 flex flex-col items-center gap-5">
-              <ContactButtons variant="dark" />
-              <ButtonLink to="/donate" tone="gold">{t('nav.help')}</ButtonLink>
-            </div>
-          </div>
-        </section>
       </div>
     </>
   );
