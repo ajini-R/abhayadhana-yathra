@@ -66,8 +66,10 @@ export default function Home() {
         {/* THE BIG COUNTING NUMBER + A ROW OF 5 SMALL PHOTOS (UI/UX plan, feature 5).
           The number is the first impact number from admin; with none saved it shows 650+. */}
       <section className="bg-paper" aria-labelledby="impact-h">
-        <h2 id="impact-h" className="sr-only">{t('home.impactTitle')}</h2>
         <div className="mx-auto max-w-3xl px-5 pb-14 pt-20 text-center">
+          {/* Small heading + one line saying what the number counts */}
+          <h2 id="impact-h" className="font-body text-sm font-bold uppercase tracking-[0.18em] text-gold-deep">{t('home.countKicker')}</h2>
+          <p className="mx-auto mb-8 mt-3 max-w-xl text-lg text-ink/80">{t('home.countIntro')}</p>
           <CountUp
             value={mainStat?.value ?? 650}
             suffix={mainStat ? mainStat.suffix ?? '' : '+'}

@@ -10,6 +10,8 @@ const en = {
     placeholderAlt: 'A doorway shaped frame where photos from our work will appear',
   },
   home: {
+    countKicker: 'Our journey so far',
+    countIntro: 'Each programme is a day our volunteers went out with food, medicine or care for people and animals in need.',
     prevProjects: 'Previous projects',
     nextProjects: 'Next projects',
     programmesLabel: 'programmes since 2020',
