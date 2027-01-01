@@ -9,6 +9,8 @@ import '@fontsource/noto-serif-sinhala/400.css';
 import '@fontsource/noto-sans-tamil/400.css';
 import '@fontsource/noto-sans-tamil/700.css';
 import '@fontsource/noto-serif-tamil/400.css';
+// The site name අභය දාන යාත්‍රා is always written in this font (Noto Serif Sinhala, bold).
+import '@fontsource/noto-serif-sinhala/sinhala-700.css';
 import './i18n';
 import './index.css';
 import App from './App';

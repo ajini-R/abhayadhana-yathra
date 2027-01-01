@@ -6,9 +6,21 @@ const en = {
     sub: 'Abaya Dhana Yathra is a volunteer-run initiative that brings food, shelter and care to animals and people who have no one else. Every journey starts with someone like you.',
     help: 'Help us help',
     work: 'See our work',
+    photoAlt: 'Two hands holding each other',
     placeholderAlt: 'A doorway shaped frame where photos from our work will appear',
   },
   home: {
+    countKicker: 'Our journey so far',
+    countIntro: 'Each programme is a day our volunteers went out with food, medicine or care for people and animals in need.',
+    prevProjects: 'Previous projects',
+    nextProjects: 'Next projects',
+    programmesLabel: 'programmes since 2020',
+    photosLabel: 'Moments from our work',
+    strip1: 'A volunteer hands exercise books to a child',
+    strip2: 'A ceremony at the temple, with people gathered in worship',
+    strip3: 'Banner of the Abhaya Danamaya Pinkama',
+    strip4: 'Volunteers bringing food to a family’s home',
+    strip5: 'Volunteers giving dry rations at a family’s door',
     impactTitle: 'What kindness has already done',
     workTitle: 'Where your help goes',
     workSub: 'Real projects, run by volunteers, with nothing between your kindness and the ones who need it.',
@@ -283,7 +295,7 @@ const en = {
   contact: { title: 'Contact', sub: 'We would love to hear from you.' },
   follow: { title: 'Follow us', sub: 'See videos and news from our work.', facebookPage: 'Facebook page', facebookGroup: 'Facebook group', youtube: 'YouTube', personOn: '{{name}} on {{site}}', founder: 'Our founder', newTab: '(opens in a new tab)' },
   common: { loading: 'Loading', error: 'We could not load this. Check your connection and try again.', retry: 'Try again', back: 'Back', readMore: 'Read more', notFound: 'This page is not here', notFoundText: 'The link may be old, or the page may have moved.', goHome: 'Go to the home page', published: 'Published', chars: 'characters' },
-  footer: { tagline: 'A volunteer-run community initiative in Sri Lanka.', notRegistered: 'We are not a registered organisation and this site never takes payments.', rights: 'Abaya Dhana Yathra', explore: 'Explore', talk: 'Talk to us' },
+  footer: { whoWeAre: 'Who we are', ourWork: 'Our work', getInvolved: 'Get involved', support: 'Support us', donate: 'Donate', tagline: 'A volunteer-run community initiative in Sri Lanka.', notRegistered: 'We are not a registered organisation and this site never takes payments.', rights: 'Abaya Dhana Yathra', explore: 'Explore', talk: 'Talk to us' },
 };
 export default en;
 export type Dict = typeof en;

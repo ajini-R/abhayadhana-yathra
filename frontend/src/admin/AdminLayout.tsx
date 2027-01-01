@@ -6,6 +6,7 @@ import AdminBell from './AdminBell';
 import { useAdminData } from './useAdminData';
 import { ToastProvider, Spinner, btn } from './ui';
 import type { Meta } from './types';
+import { BrandName } from '../components/BrandName';
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: Home, end: true },
@@ -48,7 +49,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <div className="flex items-center gap-3">
             <img src="/logo-256.webp" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-full ring-2 ring-white/80" />
             <div>
-              <p className="font-display text-lg leading-snug">Abaya Dhana Yathra</p>
+              <p><BrandName className="text-2xl leading-snug" /></p>
               <p className="mt-1 text-sm text-white/70">Admin area</p>
             </div>
           </div>
