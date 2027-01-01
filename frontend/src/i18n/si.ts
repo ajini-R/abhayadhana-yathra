@@ -2,7 +2,7 @@ import type { Dict } from './en';
 // DRAFT translation. Please have a native Sinhala speaker review before launch.
 const si: Dict = {
   brand: 'අභයදාන යාත්‍රා',
-  nav: { donors: 'දායකයින්', volunteer: 'ස්වේච්ඡා සේවය', home: 'මුල් පිටුව', about: 'අප ගැන', projects: 'අපේ වැඩ', shelter: 'රැකවරණය', plans: 'ඊළඟට', gallery: 'ගැලරිය', news: 'පුවත්', stories: 'කතන්දර', feedback: 'අදහස් දක්වන්න', contact: 'සම්බන්ධ වන්න', help: 'උදව් කරන හැටි', menu: 'මෙනුව', close: 'වසන්න', skip: 'අන්තර්ගතයට පිවිසෙන්න', language: 'භාෂාව' },
+  nav: { whoWeAre: 'අපි කවුද', helpUs: 'අපට උදව් වන්න', donate: 'පරිත්‍යාග කරන්න', donors: 'දායකයින්', volunteer: 'ස්වේච්ඡා සේවය', home: 'මුල් පිටුව', about: 'අප ගැන', projects: 'අපේ වැඩ', shelter: 'රැකවරණය', plans: 'ඊළඟට', gallery: 'ගැලරිය', news: 'පුවත්', stories: 'කතන්දර', feedback: 'අදහස් දක්වන්න', contact: 'සම්බන්ධ වන්න', help: 'උදව් කරන හැටි', menu: 'මෙනුව', close: 'වසන්න', skip: 'අන්තර්ගතයට පිවිසෙන්න', language: 'භාෂාව' },
   hero: {
     title: 'අද කෙනෙකුට ආරක්ෂාව දැනෙන්නට ඔබ හේතුව වන්න.',
     sub: 'අභයදාන යාත්‍රා යනු ස්වේච්ඡා සේවකයන් විසින් ගෙන යන ව්‍යාපාරයකි. වෙනත් කිසිවෙකු නැති සතුන්ට සහ මිනිසුන්ට ආහාර, නවාතැන් සහ රැකවරණය අපි ලබා දෙන්නෙමු. සෑම ගමනක්ම ආරම්භ වන්නේ ඔබ වැනි කෙනෙකුගෙනි.',

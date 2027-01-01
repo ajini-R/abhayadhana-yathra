@@ -1,6 +1,6 @@
 const en = {
   brand: 'Abaya Dhana Yathra',
-  nav: { donors: 'Supporters', volunteer: 'Volunteer', home: 'Home', about: 'About', projects: 'Our work', shelter: 'Shelter', plans: "What's next", gallery: 'Gallery', news: 'News', stories: 'Stories', feedback: 'Share feedback', contact: 'Contact', help: 'How to help', menu: 'Menu', close: 'Close', skip: 'Skip to content', language: 'Language' },
+  nav: { whoWeAre: 'Who we are', helpUs: 'Help us', donate: 'Donate', donors: 'Supporters', volunteer: 'Volunteer', home: 'Home', about: 'About', projects: 'Our work', shelter: 'Shelter', plans: "What's next", gallery: 'Gallery', news: 'News', stories: 'Stories', feedback: 'Share feedback', contact: 'Contact', help: 'How to help', menu: 'Menu', close: 'Close', skip: 'Skip to content', language: 'Language' },
   hero: {
     title: 'Be the reason someone feels safe today.',
     sub: 'Abaya Dhana Yathra is a volunteer-run initiative that brings food, shelter and care to animals and people who have no one else. Every journey starts with someone like you.',
