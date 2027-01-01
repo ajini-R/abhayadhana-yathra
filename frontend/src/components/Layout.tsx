@@ -11,13 +11,12 @@ import type { SocialKey } from '../lib/types';
 import { useSite } from '../lib/SiteContext';
 import { BrandName } from './BrandName';
 
+// Main menu (Ajini, 1 Jan 2027): only these four. Shelter, What's next and News are still in the footer.
 const NAV = [
-  ['/about', 'nav.about'],
+  ['/about', 'nav.whoWeAre'],
   ['/projects', 'nav.projects'],
-  ['/shelter', 'nav.shelter'],
-  ['/plans', 'nav.plans'],
   ['/gallery', 'nav.gallery'],
-  ['/news', 'nav.news'],
+  ['/volunteer', 'nav.helpUs'],
 ] as const;
 
 function Logo() {
@@ -78,7 +77,7 @@ function Header() {
           <div className="hidden md:block"><LangSwitch /></div>
           <VolunteerBell />
           <Link to="/donate" className="hidden whitespace-nowrap rounded-full bg-gold px-5 py-2.5 font-semibold text-ink transition-colors hover:bg-gold-deep sm:inline-block">
-            {t('nav.help')}
+            {t('nav.donate')}
           </Link>
           <button className="rounded-full p-2.5 text-navy hover:bg-mist xl:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('nav.close') : t('nav.menu')} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
@@ -88,7 +87,7 @@ function Header() {
       {open && (
         <div id="mobile-menu" className="border-t border-mist-deep bg-paper px-5 pb-6 pt-3 xl:hidden">
           <nav className="flex flex-col" aria-label="Mobile">
-            {[['/', 'nav.home'], ...NAV, ['/stories', 'nav.stories'], ['/donors', 'nav.donors'], ['/volunteer', 'nav.volunteer'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
+            {[['/', 'nav.home'], ...NAV, ['/stories', 'nav.stories'], ['/donors', 'nav.donors'], ['/feedback', 'nav.feedback'], ['/contact', 'nav.contact']].map(([to, key]) => (
               <NavLink key={to} to={to!} end={to === '/'} className={({ isActive }) => `border-b border-mist py-3.5 text-lg font-semibold ${isActive ? 'text-sky' : 'text-ink'}`}>
                 {t(key!)}
               </NavLink>
@@ -96,7 +95,7 @@ function Header() {
           </nav>
           <div className="mt-5 flex flex-col gap-4">
             <LangSwitch />
-            <Link to="/donate" className="rounded-full bg-gold px-5 py-3.5 text-center font-semibold text-ink">{t('nav.help')}</Link>
+            <Link to="/donate" className="rounded-full bg-gold px-5 py-3.5 text-center font-semibold text-ink">{t('nav.donate')}</Link>
           </div>
         </div>
       )}
